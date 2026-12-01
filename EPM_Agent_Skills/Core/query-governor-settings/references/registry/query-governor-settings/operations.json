@@ -1,0 +1,70 @@
+{
+  "operations": [
+    {
+      "aliases": [
+        "get essbase query governor time",
+        "show essbase query timeout"
+      ],
+      "category": "essbase",
+      "effect": "read",
+      "id": "infra.essbase.query-governor.get",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_get_query_governor_execution_time.html"
+      ],
+      "subcategory": "query-policy",
+      "summary": "Get the Essbase Query Governor execution time",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "GET",
+          "path": "/interop/rest/v2/config/services/essbaseqrygovexectime",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "set essbase query governor time",
+        "change essbase query timeout"
+      ],
+      "category": "essbase",
+      "dry_run": "local-preview",
+      "effect": "update",
+      "id": "infra.essbase.query-governor.set",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_set_essbase_query_governor_execution_time.html"
+      ],
+      "subcategory": "query-policy",
+      "summary": "Set the Essbase Query Governor execution time",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "PUT",
+          "path": "/interop/rest/v2/config/services/essbaseqrygovexectime",
+          "priority": 200,
+          "required": [
+            "body.qryexectime"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.qryexectime": "string"
+          },
+          "version": "v2"
+        }
+      ],
+      "warnings": [
+        "Oracle accepts values from 0 through 70000 seconds."
+      ]
+    }
+  ],
+  "schema_version": "1.0",
+  "team": {
+    "description": "Workbook-defined Oracle EPM REST group for Planning, FreeForm, FCCS, TRCS, PCMCS, EPCMCS",
+    "display_name": "Query Governor Settings",
+    "id": "query-governor-settings"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "operations": [
+    {
+      "aliases": [
+        "check concurrent usage job status",
+        "poll epm usage simulation"
+      ],
+      "category": "jobs",
+      "effect": "read",
+      "id": "infra.jobs.status.concurrent-v1",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_simulate_concurrent_usage.html"
+      ],
+      "subcategory": "usage-status",
+      "summary": "Get status for a concurrent-usage simulation job",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v1",
+          "method": "GET",
+          "path": "/interop/rest/v1/concurrentusage/jobs/{jobId}",
+          "priority": 100,
+          "response_profile": "migration",
+          "version": "v1"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "simulate concurrent epm usage",
+        "run epm usage test"
+      ],
+      "category": "maintenance",
+      "dry_run": "local-preview",
+      "effect": "execute",
+      "id": "infra.usage.simulate",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_simulate_concurrent_usage.html"
+      ],
+      "subcategory": "usage-simulation",
+      "summary": "Run a concurrent-usage simulation from an uploaded definition file",
+      "variants": [
+        {
+          "default": true,
+          "enums": {
+            "body.testMode": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "id": "interop-v1",
+          "method": "POST",
+          "path": "/interop/rest/v1/concurrentusage/run",
+          "priority": 100,
+          "required": [
+            "body.inputFile"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.inputFile": "string",
+            "body.lagTime": "integer",
+            "body.notificationEmails": "string",
+            "body.numberOfIterations": "integer",
+            "body.reportFile": "string",
+            "body.testMode": "integer",
+            "body.testName": "string"
+          },
+          "version": "v1"
+        }
+      ],
+      "warnings": [
+        "Run only in a test environment. Depending on test mode, this operation can create or delete users and modify application data."
+      ]
+    }
+  ],
+  "schema_version": "1.0",
+  "team": {
+    "description": "Workbook-defined Oracle EPM REST group for Planning, FreeForm, FCCS, TRCS",
+    "display_name": "Simulate Concurrent Usage",
+    "id": "simulate-concurrent-usage"
+  }
+}

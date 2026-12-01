@@ -1,0 +1,16 @@
+{
+  "key": "epm-pbcs-jobs-api:POST:/applications/{application}/jobs",
+  "server": "https://<EPM_BASE_URL>",
+  "pathParameters": {
+    "application": "<APPLICATION_NAME>"
+  },
+  "body": {
+    "jobType": "Rules",
+    "jobName": "Your_Business_Rule_Name",
+    "parameters": {
+      "RTP_Scenario": "Actual",
+      "RTP_Version": "Working",
+      "planType": "Plan1"
+    }
+  }
+}

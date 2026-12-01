@@ -1,0 +1,4 @@
+interface:
+  display_name: "SM Data Exploration"
+  short_description: "Explore SM values, drivers, and scenarios"
+  default_prompt: "Use $epm-strategic-modeling with its data-exploration guide for my selected model."

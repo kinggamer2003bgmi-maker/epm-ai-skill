@@ -1,0 +1,9 @@
+EPM Environment URL: <url>
+EPM Environment Name: epm1
+Username: <username>
+Password: <password>
+
+EPM Environment URL: <url2>
+EPM Environment Name: epm2
+Username: <username2>
+Password: <password2>

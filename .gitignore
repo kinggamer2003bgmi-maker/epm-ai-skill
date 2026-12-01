@@ -1,0 +1,24 @@
+# Oracle EPM credentials and generated authentication sessions
+epm_config.txt
+**/epm_config.txt
+**/environments.json
+**/*.secret
+**/binding.key
+
+# Local approval state and active host policies
+.fccs-*.claimed
+.viscnsl-*.claimed
+*-approval.mjs
+*-request.json
+!*.example.json
+
+# Python and Node generated files
+**/__pycache__/
+*.py[cod]
+node_modules/
+
+# Local editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

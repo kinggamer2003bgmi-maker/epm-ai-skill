@@ -1,0 +1,44 @@
+{
+  "applicable_businesses": [
+    "Planning",
+    "FreeForm",
+    "FCCS",
+    "TRCS",
+    "PCMCS",
+    "EPCMCS",
+    "ARCS",
+    "NR",
+    "EDMCS"
+  ],
+  "executable_operation_count": 18,
+  "group_id": "identity-access-management",
+  "group_name": "Identity & Access Management",
+  "note": "This documentation list mirrors the final workbook mapping. Only reviewed method-path contracts in operations.json are executable; version-discovery, deprecated, and superseded API pages omitted from the workbook are intentionally excluded.",
+  "oracle_documentation_urls": [
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_list_users.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_add_user_to_identity_domain_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_remove_user_from_identity_domain_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_list_groups.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_add_a_batch_of_groups_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_remove_a_batch_of_groups_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_get_available_roles.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_assign_role_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_unassign_role_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_add_user_to_group_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_remove_user_from_group_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_update_users_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_add_user_to_batch_of_groups.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_remove_user_from_batch_of_groups.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_import_user_group_assignments_as_csv.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_update_application_roles_for_groups.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_update_application_roles_for_users.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_update_groups.html"
+  ],
+  "schema_version": "1.0",
+  "source": {
+    "address": "A2:K2",
+    "sheet": "Sheet1",
+    "workbook": "REST API Groups_Latest_With_AccessActivity.xlsx",
+    "workbook_sha256": "6bcf8320ff1debb74458e1b0cdf05071c08f42d9902776650df8489ba3649bdf"
+  }
+}

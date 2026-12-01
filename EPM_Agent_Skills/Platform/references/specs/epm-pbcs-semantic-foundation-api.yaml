@@ -1,0 +1,1444 @@
+openapi: 3.0.1
+info:
+  title: Oracle EPM PBCS Semantic Foundation API
+  version: 1.0.0
+  description: Read-through semantic context assembled from live Planning metadata and semantic overlays.
+servers:
+  - url: 'https://<server>:<port>/HyperionPlanning/rest/v3'
+security:
+  - basicAuth: []
+paths:
+  /applications/{application}/semanticfoundation/pov:
+    post:
+      summary: Resolve an evidence-backed semantic point of view.
+      description: >
+        Uses the request text, explicit POV selections, and live substitution-variable
+        context to propose a conservative semantic POV. The response identifies choices
+        that need clarification and does not retrieve Planning data.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SemanticPovResolveRequest'
+            example:
+              text: Show FY24 total expense
+              locale: en
+              planType: Plan1
+              formName: Expense by Group
+              timeIntent:
+                mode: AUTO
+              pov:
+                Currency: USD
+      responses:
+        '200':
+          description: Semantic POV resolution returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SemanticPovResolution'
+        '400':
+          description: Request body is invalid or text is missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Application was not found or is not accessible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /applications/{application}/semanticfoundation/context:
+    get:
+      summary: Retrieve live Semantic Foundation context.
+      description: >
+        Returns fiscal calendar, plan type, and substitution-variable context from
+        their authoritative Planning sources. Each section includes source and
+        semantic-status metadata so clients can distinguish live system facts from
+        future customer-confirmed, AI-proposed, or derived semantic values.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+      responses:
+        '200':
+          description: Semantic Foundation context returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SemanticFoundationContext'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Application was not found or is not accessible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /applications/{application}/semanticfoundation/forms/action/findbyslices:
+    post:
+      summary: Find readable forms that contain correlated member slices.
+      description: >
+        Searches only forms readable by the caller. Each required slice is a correlated
+        intersection; member selections within a slice must be present together. The
+        request members are first filtered by caller security; the response then reports
+        structural coverage of that caller-secured slice without exposing a form's cached
+        member selections.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FormSliceDiscoveryRequest'
+            example:
+              requiredSlices:
+                - dimensions:
+                    Years: [FY25]
+                    Account: [Sales]
+                    Entity: [USA]
+              preferredSlices:
+                - dimensions:
+                    Entity: [USA]
+              candidateFormNames: [Expense by Group]
+              includeDiagnostics: false
+              headerPreviewLimit: 5
+              headerPreviewFormLimit: 10
+      responses:
+        '200':
+          description: Form-slice discovery completed successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FormSliceDiscoveryResponse'
+        '400':
+          description: The required slices are invalid or contain an unknown member.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Application was not found or is not accessible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /applications/{application}/semanticcontextintersections:
+    get:
+      summary: List Semantic Context Intersections.
+      description: >
+        Returns shared, named semantic context intersections. Parentage is organizational only;
+        child tuples do not inherit or merge with a parent tuple. Identifiers are UUIDs, never
+        database identifiers.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+        - $ref: '#/components/parameters/Offset'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Semantic Context Intersections returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SemanticContextIntersectionCollection'
+        '400':
+          description: Pagination parameters are invalid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Application was not found or is not accessible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    post:
+      summary: Create a Semantic Context Intersection.
+      description: Creates shared semantic context metadata. Only application administrators may create intersections.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SemanticContextIntersectionWriteRequest'
+      responses:
+        '201':
+          description: Semantic Context Intersection created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SemanticContextIntersection'
+        '400':
+          description: Request metadata or tuple members are invalid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Administrator access is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Application was not found or is not accessible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /applications/{application}/semanticcontextintersections/{intersectionId}:
+    get:
+      summary: Get a Semantic Context Intersection.
+      description: Retrieves one shared Semantic Context Intersection by UUID.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+        - $ref: '#/components/parameters/SemanticContextIntersectionId'
+      responses:
+        '200':
+          description: Semantic Context Intersection returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SemanticContextIntersection'
+        '400':
+          description: Intersection UUID is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Application or intersection was not found or is not accessible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    put:
+      summary: Replace a Semantic Context Intersection.
+      description: Replaces metadata and the exact tuple. Omit parentId to make the intersection a root; omit members to clear the tuple. Only administrators may update intersections.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+        - $ref: '#/components/parameters/SemanticContextIntersectionId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SemanticContextIntersectionWriteRequest'
+      responses:
+        '200':
+          description: Semantic Context Intersection replaced successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SemanticContextIntersection'
+        '400':
+          description: Intersection UUID, metadata, or tuple members are invalid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Administrator access is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Application or intersection was not found or is not accessible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    delete:
+      summary: Delete a Semantic Context Intersection.
+      description: Deletes one root or leaf intersection. Deletion is rejected while the intersection has children. Only administrators may delete intersections.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+        - $ref: '#/components/parameters/SemanticContextIntersectionId'
+      responses:
+        '204':
+          description: Semantic Context Intersection deleted successfully.
+        '400':
+          description: Intersection UUID is invalid or the intersection has children.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Administrator access is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Application or intersection was not found or is not accessible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /applications/{application}/semanticfoundation/workbooks/action/export:
+    post:
+      summary: Export governed semantic metadata to a Planning Outbox workbook.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SemanticFoundationWorkbookExportRequest'
+      responses:
+        '200':
+          description: Workbook was written to the Planning Outbox. The v3 workbook uses logical names and paired Existing and Proposed sheets for Business Concepts, Associations, and Semantic Contexts; it never creates outline members.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SemanticFoundationWorkbookResult'
+        '400':
+          description: The requested workbook filename is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Administrator access is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The workbook could not be written because of an internal Planning Outbox error. Internal filesystem details are not returned.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /applications/{application}/semanticfoundation/workbooks/action/import:
+    post:
+      summary: Validate or import governed semantic metadata from a Planning Inbox workbook.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SemanticFoundationWorkbookImportRequest'
+      responses:
+        '200':
+          description: >
+            Workbook was validated or imported. Member-association rows resolve by dimension-qualified logical name;
+            import never creates outline metadata. AttributeDimension, ATTRIBUTE_MEMBER, GROUP, VC_RULE, and ALIAS_TABLE
+            association rows resolve to existing objects of the specified type. Shared-member rows retain their qualified
+            member names so imports resolve the shared instance. Shared members export with their base dimension type (for example ACCOUNT); imports also accept the earlier SHARED_MEMBER type. SubstitutionVariable associations resolve by logical variable name,
+            preferring application scope, then the lowest available plan-type value. Each concept and logical substitution-variable name exports once; conflicting stored association metadata prevents export. Legacy duplicate rows import as one logical association: a single unambiguous edit overrides unchanged duplicates, while conflicting edits produce a diagnostic and preserve that association. UserVariable associations resolve
+            by variable name and validate the defining Dimension when supplied. Variable values are neither exported
+            nor changed. MERGE uses each Existing sheet as its baseline, preserves concurrent server changes and the
+            scopes of existing substitution-variable associations, and reports conflicts. REPLACE is the explicit
+            full-catalog restore operation and resolves substitution-variable associations using the scope preference.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SemanticFoundationWorkbookResult'
+        '400':
+          description: Workbook, path, or import mode is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Administrator access is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The specified workbook does not exist in the Planning Inbox or is not accessible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The workbook could not be read because of an internal Planning Inbox error. Internal filesystem details are not returned.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+  parameters:
+    Application:
+      name: application
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Planning application name.
+      example: Vision
+    Offset:
+      name: offset
+      in: query
+      required: false
+      description: Zero-based result offset.
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+      example: 0
+    Limit:
+      name: limit
+      in: query
+      required: false
+      description: Maximum number of results to return.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 25
+      example: 25
+    SemanticContextIntersectionId:
+      name: intersectionId
+      in: path
+      required: true
+      description: Semantic Context Intersection UUID. Database identifiers are not accepted.
+      schema:
+        type: string
+        format: uuid
+      example: 8fe6b8f5-20e4-4d18-9b75-0a0eb0b99c86
+  schemas:
+    SemanticFoundationWorkbookExportRequest:
+      type: object
+      description: Optional Planning Outbox filename for the generated semantic workbook.
+      properties:
+        fileName:
+          type: string
+          description: Basename no longer than 255 UTF-8 bytes, ending in .xlsx, and containing only letters, digits, underscores, hyphens, periods, or spaces; directory paths are not accepted.
+          example: vision-semantic-foundation.xlsx
+    SemanticFoundationWorkbookImportRequest:
+      type: object
+      description: Planning Inbox workbook and requested import behavior.
+      required: [fileName]
+      properties:
+        fileName:
+          type: string
+          description: Inbox basename no longer than 255 UTF-8 bytes, ending in .xlsx, and containing only letters, digits, underscores, hyphens, periods, or spaces; directory paths are not accepted.
+          example: vision-semantic-foundation.xlsx
+        mode:
+          type: string
+          description: VALIDATE changes no metadata, MERGE applies only Proposed changes that do not conflict with the Existing baseline, and REPLACE replaces the governed catalog as an explicit restore.
+          enum: [VALIDATE, MERGE, REPLACE]
+          default: VALIDATE
+          example: MERGE
+        confirmReplace:
+          type: boolean
+          description: Must be true when mode is REPLACE.
+          example: false
+    SemanticFoundationWorkbookResult:
+      type: object
+      description: Result summary for semantic workbook export, validation, or import.
+      properties:
+        fileName:
+          type: string
+          description: Planning Inbox or Outbox workbook basename.
+          example: vision-semantic-foundation.xlsx
+        mode:
+          type: string
+          description: Completed operation mode.
+          example: MERGE
+        businessConceptCount:
+          type: integer
+          description: Number of Business Concept rows processed.
+          example: 24
+        associationCount:
+          type: integer
+          description: Number of logical association rows exported or valid Proposed association rows processed. Scope-specific associations for the same concept and substitution-variable name count as one logical row.
+          example: 58
+        semanticContextIntersectionCount:
+          type: integer
+          description: Number of Semantic Context Intersection rows processed.
+          example: 6
+        warnings:
+          type: array
+          description: Non-blocking workbook compatibility warnings. For example, a member row can be resolved by its valid Object Type when its Dimension is stale.
+          items:
+            type: string
+          example: ["Proposed Associations row 8: ASSOCIATION_TARGET_TYPE_DIMENSION_MISMATCH - Object Type and Dimension differed; resolved the member using Object Type."]
+        diagnostics:
+          type: array
+          description: Bounded row diagnostics. VALIDATE reports all resolvable row issues without mutation; MERGE skips invalid rows and imports valid rows.
+          items:
+            $ref: '#/components/schemas/SemanticFoundationWorkbookDiagnostic'
+    SemanticFoundationWorkbookDiagnostic:
+      type: object
+      description: Safe diagnostic for one workbook row.
+      properties:
+        sheet:
+          type: string
+          example: Associations
+        row:
+          type: integer
+          example: 4
+        code:
+          type: string
+          example: UNRESOLVED_ASSOCIATION
+        message:
+          type: string
+          example: Association references an unavailable object.
+    SemanticContextIntersectionWriteRequest:
+      type: object
+      description: Metadata and an optional exact tuple for a shared Semantic Context Intersection.
+      required: [name]
+      properties:
+        name:
+          type: string
+          description: Unique human-readable name within the application.
+          example: Approved FY26 Plan
+        description:
+          type: string
+          nullable: true
+          description: Optional explanation of the intersection's business purpose.
+          example: Approved annual plan context for FY26.
+        parentId:
+          type: string
+          format: uuid
+          nullable: true
+          description: Optional parent Semantic Context Intersection UUID used only for organization.
+          example: 8fe6b8f5-20e4-4d18-9b75-0a0eb0b99c86
+        source:
+          type: string
+          nullable: true
+          enum: [CUSTOMER, ORACLE, INFERRED]
+          description: Provenance category for the semantic metadata.
+          example: CUSTOMER
+        status:
+          type: string
+          nullable: true
+          enum: [DRAFT, CONFIRMED, RETIRED]
+          description: Governance lifecycle state for the intersection.
+          example: CONFIRMED
+        provenance:
+          type: string
+          nullable: true
+          description: Optional concise record of how the intersection was defined or refreshed.
+          example: Confirmed by FP&A on 2026-09-01.
+        members:
+          type: array
+          nullable: true
+          description: Optional exact tuple. Each dimension may appear only once; input array order defines tuple order.
+          items:
+            $ref: '#/components/schemas/SemanticContextIntersectionMemberWrite'
+          example:
+            - dimension: Years
+              memberName: FY26
+            - dimension: Scenario
+              memberName: OEP_Plan
+    SemanticContextIntersectionMemberWrite:
+      type: object
+      description: One tuple selection, resolved by member UUID first and by dimension-scoped name when UUID is omitted.
+      required: [dimension]
+      properties:
+        dimension:
+          type: string
+          description: Planning dimension name containing the member.
+          example: Years
+        memberId:
+          type: string
+          format: uuid
+          nullable: true
+          description: Durable member UUID. When present it must resolve in the specified dimension.
+          example: 97dc8c9e-53f6-4a4e-9c90-6df2a5b15c21
+        memberName:
+          type: string
+          nullable: true
+          description: Portable dimension-scoped member name, used when memberId is omitted or to validate the supplied UUID.
+          example: FY26
+    SemanticContextIntersection:
+      type: object
+      description: Shared named semantic metadata with an optional exact Planning tuple.
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Semantic Context Intersection UUID.
+          example: 8fe6b8f5-20e4-4d18-9b75-0a0eb0b99c86
+        name:
+          type: string
+          description: Unique human-readable intersection name.
+          example: Approved FY26 Plan
+        description:
+          type: string
+          nullable: true
+          description: Optional business explanation.
+          example: Approved annual plan context for FY26.
+        parentId:
+          type: string
+          format: uuid
+          nullable: true
+          description: Optional organizational parent UUID; its tuple is not inherited.
+          example: 2c49d1c0-5db4-4697-8fc5-4faf6c39ba88
+        parentName:
+          type: string
+          nullable: true
+          description: Optional organizational parent name.
+          example: Annual Planning Contexts
+        source:
+          type: string
+          enum: [CUSTOMER, ORACLE, INFERRED]
+          description: Provenance category for the intersection.
+          example: CUSTOMER
+        status:
+          type: string
+          enum: [DRAFT, CONFIRMED, RETIRED]
+          description: Governance lifecycle state.
+          example: CONFIRMED
+        provenance:
+          type: string
+          nullable: true
+          description: Optional source or refresh note.
+          example: Confirmed by FP&A on 2026-09-01.
+        members:
+          type: array
+          description: Exact dimension/member tuple in array order.
+          items:
+            $ref: '#/components/schemas/SemanticContextIntersectionMember'
+          example:
+            - dimension: Years
+              memberId: 97dc8c9e-53f6-4a4e-9c90-6df2a5b15c21
+              memberName: FY26
+    SemanticContextIntersectionMember:
+      type: object
+      description: A resolved dimension/member tuple selection.
+      properties:
+        dimension:
+          type: string
+          description: Planning dimension name.
+          example: Years
+        memberId:
+          type: string
+          format: uuid
+          nullable: true
+          description: Member UUID; no database identifier is exposed.
+          example: 97dc8c9e-53f6-4a4e-9c90-6df2a5b15c21
+        memberName:
+          type: string
+          description: Dimension-scoped member name.
+          example: FY26
+    SemanticContextIntersectionCollection:
+      type: object
+      description: Paged Semantic Context Intersection results.
+      properties:
+        items:
+          type: array
+          description: Page of intersections.
+          items:
+            $ref: '#/components/schemas/SemanticContextIntersection'
+        totalResults:
+          type: integer
+          description: Total intersections before pagination.
+          example: 3
+        hasMore:
+          type: boolean
+          description: Whether a later page is available.
+          example: false
+    FormSliceDiscoveryRequest:
+      type: object
+      description: Correlated hard member slices and an optional caller-readable form-name scope.
+      required: [requiredSlices]
+      properties:
+        requiredSlices:
+          type: array
+          description: One or more correlated required intersections. A match must cover every required slice; dimensions within each slice are combined.
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/FormSlice'
+          example:
+            - dimensions: { Years: [FY25], Account: [Sales], Entity: [USA] }
+        preferredSlices:
+          type: array
+          nullable: true
+          description: Optional correlated soft intersections used only to rank confirmed matches. They never exclude a hard match.
+          items:
+            $ref: '#/components/schemas/FormSlice'
+          example:
+            - dimensions: { Entity: [USA], Account: [Sales] }
+        candidateFormNames:
+          type: array
+          nullable: true
+          description: Optional form-name scope. Names the caller cannot read are silently omitted to avoid disclosure.
+          items:
+            type: string
+          example: [Expense by Group]
+        includeDiagnostics:
+          type: boolean
+          default: false
+          description: When true, returns readable-form diagnostics for no-match and indeterminate results; false returns only confirmed matches and summary counts.
+          example: false
+        headerPreviewLimit:
+          type: integer
+          minimum: 0
+          maximum: 100
+          default: 0
+          description: Optional maximum runtime row and column header tuples per confirmed caller-readable structural match. Zero omits previews.
+          example: 5
+        headerPreviewFormLimit:
+          type: integer
+          minimum: 0
+          maximum: 50
+          default: 10
+          description: Maximum confirmed caller-readable structural matches for which a bounded runtime header preview is materialized.
+          example: 10
+    FormSlice:
+      type: object
+      description: One correlated intersection of Planning dimension member names.
+      required: [dimensions]
+      properties:
+        dimensions:
+          type: object
+          minProperties: 1
+          description: Dimension-member selections in the intersection. Every listed dimension must have at least one member name.
+          additionalProperties:
+            type: array
+            minItems: 1
+            items:
+              type: string
+          example: { Years: [FY25], Account: [Sales], Entity: [USA] }
+    FormSliceDiscoveryResponse:
+      type: object
+      description: Read-only form-slice discovery result. Confirmed matches are returned by default; diagnostics are opt-in.
+      properties:
+        matches:
+          type: array
+          description: Confirmed caller-readable structural form matches.
+          items:
+            $ref: '#/components/schemas/FormSliceMatch'
+        summary:
+          allOf:
+            - $ref: '#/components/schemas/FormSliceDiscoverySummary'
+          description: Compact counts across the readable candidate forms.
+        diagnostics:
+          type: array
+          nullable: true
+          description: Optional no-match and indeterminate diagnostics, returned only when includeDiagnostics is true.
+          items:
+            $ref: '#/components/schemas/FormSliceDiagnostic'
+    FormSliceMatch:
+      type: object
+      description: Confirmed caller-readable structural form match. Runtime materialization can still require access to fixed form members outside the requested slice.
+      properties:
+        formName:
+          type: string
+          description: Readable form name.
+          example: Expense by Group
+        outcome:
+          type: string
+          description: Result of structurally evaluating the caller's security-filtered required slices against a caller-readable form.
+          enum: [MATCH]
+          example: MATCH
+        determinedBy:
+          type: string
+          description: Evidence source that conclusively established the match.
+          enum: [STATIC]
+          example: STATIC
+        preferenceScore:
+          type: integer
+          nullable: true
+          description: Number of preferred slices structurally covered by this confirmed caller-readable match. Matches are ordered by this score when preferredSlices is supplied.
+          example: 1
+        headerPreview:
+          allOf:
+            - $ref: '#/components/schemas/FormSliceHeaderPreview'
+          nullable: true
+          description: Optional bounded runtime header evidence, returned only for a confirmed caller-readable structural match when requested.
+          example: { pov: [USA, FY25], rows: [[Sales, Product1]], columns: [[Actual, YearTotal]], rowsTruncated: false, columnsTruncated: false }
+    FormSliceDiscoverySummary:
+      type: object
+      description: Compact outcome counts for the readable candidate forms.
+      properties:
+        candidateForms:
+          type: integer
+          description: Number of distinct readable forms evaluated.
+          example: 200
+        matchedForms:
+          type: integer
+          description: Number of confirmed caller-readable structural matches.
+          example: 3
+        noMatchForms:
+          type: integer
+          description: Number of forms conclusively determined not to cover the required slices for the caller.
+          example: 170
+        indeterminateForms:
+          type: integer
+          description: Number of forms that could not be classified safely.
+          example: 27
+    FormSliceDiagnostic:
+      type: object
+      description: Opt-in result for a readable form that was not a confirmed match.
+      properties:
+        formName:
+          type: string
+          description: Readable form name.
+          example: OPF Overhead Assumptions
+        outcome:
+          type: string
+          description: Caller-facing non-match result.
+          enum: [NO_MATCH, INDETERMINATE]
+          example: NO_MATCH
+        determinedBy:
+          type: string
+          nullable: true
+          description: Evidence source for a conclusive no-match; omitted when evaluation is indeterminate.
+          enum: [STATIC]
+          example: STATIC
+        reasonCode:
+          type: string
+          description: Stable compact explanation code.
+          enum: [FORM_SHAPE_DOES_NOT_COVER_REQUIRED_SLICES, REQUIRED_SLICES_NOT_COVERED, FORM_SHAPE_UNCHECKED]
+          example: REQUIRED_SLICES_NOT_COVERED
+        reason:
+          type: string
+          nullable: true
+          description: Optional human-readable explanation, principally for an indeterminate form shape.
+          example: The form uses an MDX-backed row axis that is not statically indexed.
+    FormSliceHeaderPreview:
+      type: object
+      description: Runtime form headers after applying the requested-member filter. No data cells or form definition selections are returned.
+      properties:
+        pov:
+          type: array
+          description: Effective POV and selected page members used for the preview.
+          example: [USA, FY25]
+          items:
+            type: string
+        rows:
+          type: array
+          description: Row-header tuples, limited by headerPreviewLimit.
+          example: [[Sales, Product1]]
+          items:
+            type: array
+            items:
+              type: string
+        columns:
+          type: array
+          description: Column-header tuples, limited by headerPreviewLimit.
+          example: [[Actual, FY25, YearTotal]]
+          items:
+            type: array
+            items:
+              type: string
+        rowsTruncated:
+          type: boolean
+          description: Whether additional row tuples were omitted by the configured limit.
+          example: true
+        columnsTruncated:
+          type: boolean
+          description: Whether additional column tuples were omitted by the configured limit.
+          example: false
+    SemanticPovResolveRequest:
+      type: object
+      description: Text and optional caller selections used to resolve a semantic POV.
+      required: [text]
+      properties:
+        text:
+          type: string
+          description: Natural-language exploration request.
+          example: Show FY24 total expense
+        locale:
+          type: string
+          nullable: true
+          description: Locale used to interpret the request text.
+          example: en
+        planType:
+          type: string
+          nullable: true
+          description: Requested plan type or cube context.
+          example: Plan1
+        formName:
+          type: string
+          nullable: true
+          description: Selected readable form whose security-filtered, materialized columns can validate correlated time tuples.
+          example: Expense by Group
+        timeIntent:
+          allOf:
+            - $ref: '#/components/schemas/SemanticPovTimeIntent'
+          nullable: true
+          description: Optional caller direction for interpreting fiscal-year intent.
+        pov:
+          type: object
+          nullable: true
+          description: Explicit dimension/member selections that override semantic defaults.
+          additionalProperties:
+            type: string
+          example: { Currency: USD }
+    SemanticPovResolution:
+      type: object
+      description: Conservative semantic POV proposal with evidence and unresolved choices.
+      properties:
+        status:
+          type: string
+          description: Whether the proposal is complete enough to bind to a Planning grid.
+          enum: [PROPOSED, NEEDS_CLARIFICATION, INSUFFICIENT_CONTEXT]
+          example: PROPOSED
+        timeResolution:
+          allOf:
+            - $ref: '#/components/schemas/SemanticPovTimeResolution'
+          nullable: true
+          description: Explainable fiscal-year interpretation derived from the request and live current-year context.
+        selections:
+          type: object
+          description: Proposed selections keyed by Planning dimension name.
+          additionalProperties:
+            $ref: '#/components/schemas/SemanticPovSelection'
+        timeTuples:
+          type: array
+          nullable: true
+          description: Ordered, correlated member selections that must be used together and must not be expanded into a Cartesian product.
+          items:
+            $ref: '#/components/schemas/SemanticPovTuple'
+        tupleValidationStatus:
+          type: string
+          nullable: true
+          description: Whether returned tuples were validated from the selected form route.
+          enum: [ROUTE_PROPOSED, FORM_VALIDATED, FORM_PARTIALLY_VALIDATED]
+          example: FORM_VALIDATED
+        formContextStatus:
+          type: string
+          description: >
+            Reports how optional form context affected resolution. NOT_REQUESTED means no
+            form was supplied. UNAVAILABLE_OR_INACCESSIBLE means the supplied form could
+            not be used; missing and inaccessible forms intentionally share this value to
+            avoid disclosing existence. EVALUATED_NO_APPLICABLE_TUPLES means the readable
+            form was evaluated but supplied no tuples applicable to the request. APPLIED
+            means form tuple evidence contributed to the response.
+          enum: [NOT_REQUESTED, UNAVAILABLE_OR_INACCESSIBLE, EVALUATED_NO_APPLICABLE_TUPLES, APPLIED]
+          example: APPLIED
+        contextIntersectionCandidates:
+          type: array
+          nullable: true
+          description: Administrator-confirmed correlated context evidence related to the request. Candidates are not applied automatically and must not be merged into a Cartesian POV.
+          items:
+            $ref: '#/components/schemas/SemanticContextIntersectionCandidate'
+        scenarioTimeRangeEvidence:
+          type: array
+          nullable: true
+          description: Bounded Scenario Time Range evidence that covers the requested Year or Years. It is not a Scenario or Version recommendation.
+          items:
+            $ref: '#/components/schemas/ScenarioTimeRange'
+        scenarioTimeRangeEvidenceCount:
+          type: integer
+          nullable: true
+          description: Total configured Scenario Time Range evidence rows that cover every requested Year.
+          example: 3
+        scenarioTimeRangeEvidenceTruncated:
+          type: boolean
+          nullable: true
+          description: Whether the returned Scenario Time Range evidence was bounded below its total count.
+          example: false
+        reasons:
+          type: array
+          description: Explainable policy and precedence decisions.
+          items:
+            type: string
+          example: [Historical fiscal year policy selects Actual.]
+        unresolvedDimensions:
+          type: array
+          description: Dimensions or intent that need caller clarification.
+          items:
+            type: string
+          example: [Scenario, Version]
+        caveats:
+          type: array
+          description: Validation requirements before querying Planning data.
+          items:
+            type: string
+          example: [Semantic values must be bound to valid members for the selected form or cube.]
+    SemanticPovSelection:
+      type: object
+      description: One proposed dimension member and its source evidence.
+      properties:
+        member:
+          type: string
+          description: Semantic member value proposed for the dimension.
+          example: Actual
+        members:
+          type: array
+          nullable: true
+          description: Every requested member when the question compares members in one dimension.
+          items:
+            type: string
+          example: [FY24, FY25]
+        source:
+          type: string
+          description: Authority that supplied the selection.
+          enum: [USER_EXPLICIT, SUBSTITUTION_VARIABLE, SYSTEM_POLICY, FORM_VALIDATED]
+          example: SYSTEM_POLICY
+        evidence:
+          type: string
+          description: Safe explanation for the selection.
+          example: Historical fiscal year policy selects Actual.
+    SemanticContextIntersectionCandidate:
+      type: object
+      description: A confirmed named context intersection returned as semantic evidence, not an implicit selection.
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Context Intersection UUID.
+          example: 8fe6b8f5-20e4-4d18-9b75-0a0eb0b99c86
+        name:
+          type: string
+          description: Administrator-defined context name.
+          example: FY24 Actual Final
+        members:
+          type: object
+          description: Correlated member selections that must remain together.
+          additionalProperties:
+            type: string
+          example: { Years: FY24, Scenario: OEP_Actual, Version: Final }
+        matchedMembers:
+          type: array
+          description: Candidate members compatible with explicit, semantic, or form-validated request evidence.
+          items:
+            type: string
+          example: [Years=FY24, Scenario=OEP_Actual, Version=Final]
+        matchScore:
+          type: integer
+          description: Relative compatibility score used only to rank returned candidates.
+          example: 73
+        matchReasons:
+          type: array
+          description: Explainable member-overlap and optional governed-association evidence that linked the context to the request.
+          items:
+            type: string
+          example: ['Business Concept: ORACLE.SCENARIO.ACTUAL']
+        provenance:
+          type: string
+          nullable: true
+          description: Optional administrator-recorded source or refresh note.
+          example: Confirmed by FP&A on 2026-09-01.
+    SemanticPovTuple:
+      type: object
+      description: One ordered set of correlated member selections for a form or export time slice.
+      properties:
+        members:
+          type: object
+          description: Members that must be used together in this tuple.
+          additionalProperties:
+            type: string
+          example: { Years: FY25, Scenario: PM2, Period: YearTotal, Version: OEP_Working }
+        source:
+          type: string
+          description: Authority that supplied the tuple.
+          enum: [USER_EXPLICIT, SUBSTITUTION_VARIABLE, SYSTEM_POLICY, FORM_VALIDATED]
+          example: FORM_VALIDATED
+        evidence:
+          type: array
+          description: Safe explanations for the tuple correlation.
+          items:
+            type: string
+          example: [Security-filtered materialized column in the selected form.]
+    SemanticPovTimeIntent:
+      type: object
+      description: Optional caller direction for semantic fiscal-year interpretation. EXPLICIT requires unique valid years; AUTO must omit years.
+      properties:
+        mode:
+          type: string
+          nullable: true
+          description: Whether the service should derive time from text or use supplied fiscal years. When omitted, supplied years imply EXPLICIT; otherwise the service derives time from text.
+          enum: [AUTO, EXPLICIT]
+          example: AUTO
+        years:
+          type: array
+          nullable: true
+          description: Ordered fiscal years that take precedence over relative time phrases.
+          items:
+            type: string
+          example: [FY21, FY22, FY23, FY24, FY25]
+    SemanticPovTimeResolution:
+      type: object
+      description: Explainable interpretation of fiscal-year intent for one semantic POV request.
+      properties:
+        status:
+          type: string
+          description: Whether the requested fiscal-year range was resolved from available context.
+          enum: [PROPOSED, NEEDS_CLARIFICATION, INSUFFICIENT_CONTEXT]
+          example: PROPOSED
+        intent:
+          type: string
+          description: Classification of the fiscal-year request.
+          enum: [EXPLICIT_YEARS, PRIOR_YEAR, TRAILING_YEARS, UNSPECIFIED]
+          example: TRAILING_YEARS
+        requestedCount:
+          type: integer
+          nullable: true
+          description: Number of fiscal years requested or inferred.
+          example: 5
+        years:
+          type: array
+          nullable: true
+          description: Ordered fiscal years resolved for the request.
+          items:
+            type: string
+          example: [FY21, FY22, FY23, FY24, FY25]
+        anchorYear:
+          type: string
+          nullable: true
+          description: Fiscal year used as the anchor for relative time interpretation.
+          example: FY25
+        anchorSource:
+          type: string
+          nullable: true
+          description: Authority that supplied the relative-time anchor.
+          enum: [USER_EXPLICIT, SUBSTITUTION_VARIABLE, SYSTEM_POLICY, FORM_VALIDATED]
+          example: SUBSTITUTION_VARIABLE
+        evidence:
+          type: array
+          nullable: true
+          description: Safe explanation of the fiscal-year interpretation.
+          items:
+            type: string
+          example: [Interpreted trailing-year intent using the current-year substitution variable.]
+    SemanticFoundationContext:
+      type: object
+      description: Live Planning context used to ground semantic exploration.
+      properties:
+        application:
+          type: string
+          description: Planning application that supplied the context.
+          example: Vision
+        fiscalCalendar:
+          $ref: '#/components/schemas/FiscalCalendarValue'
+        planTypes:
+          $ref: '#/components/schemas/PlanTypesValue'
+        substitutionVariables:
+          $ref: '#/components/schemas/SubstitutionVariablesValue'
+        scenarioTimeRanges:
+          $ref: '#/components/schemas/ScenarioTimeRangesValue'
+    FiscalCalendarValue:
+      allOf:
+        - $ref: '#/components/schemas/SemanticFoundationValue'
+        - type: object
+          properties:
+            value:
+              $ref: '#/components/schemas/FiscalCalendar'
+    PlanTypesValue:
+      allOf:
+        - $ref: '#/components/schemas/SemanticFoundationValue'
+        - type: object
+          properties:
+            value:
+              type: array
+              description: Plan types defined in the application.
+              items:
+                $ref: '#/components/schemas/PlanType'
+    SubstitutionVariablesValue:
+      allOf:
+        - $ref: '#/components/schemas/SemanticFoundationValue'
+        - type: object
+          properties:
+            value:
+              type: array
+              description: Application and plan-type substitution variables safe for semantic processing. Variables whose names indicate credential-like values are omitted; use established substitution-variable administration and LCM APIs for complete backup and restore.
+              items:
+                $ref: '#/components/schemas/SubstitutionVariable'
+    ScenarioTimeRangesValue:
+      allOf:
+        - $ref: '#/components/schemas/SemanticFoundationValue'
+        - type: object
+          properties:
+            value:
+              type: array
+              description: Scenario Time Range metadata visible to the caller. This is a validity signal, not a scenario-selection policy.
+              items:
+                $ref: '#/components/schemas/ScenarioTimeRange'
+    ScenarioTimeRange:
+      type: object
+      description: The configured valid Year and Period range for one Scenario.
+      properties:
+        scenario:
+          type: string
+          description: Scenario member name.
+          example: OEP_Plan
+        startYear:
+          type: string
+          description: First valid Year member name.
+          example: FY25
+        startPeriod:
+          type: string
+          description: First valid Period member name.
+          example: Jan
+        endYear:
+          type: string
+          description: Last valid Year member name.
+          example: FY27
+        endPeriod:
+          type: string
+          description: Last valid Period member name.
+          example: Dec
+    SemanticFoundationValue:
+      type: object
+      description: Value together with source and semantic governance state.
+      properties:
+        source:
+          type: string
+          description: Authoritative source category for the value.
+          enum: [APPLICATION_METADATA, FISCAL_CALENDAR, SUBSTITUTION_VARIABLE, BUSINESS_CONCEPT, SEMANTIC_OVERLAY, DERIVED]
+          example: FISCAL_CALENDAR
+        sourceObject:
+          type: string
+          description: Product object or metadata family supplying the value.
+          example: HspCalendar
+        semanticStatus:
+          type: string
+          description: Governance state of the semantic value.
+          enum: [SYSTEM, CUSTOMER_CONFIRMED, AI_PROPOSED, DERIVED]
+          example: SYSTEM
+        customerConfirmed:
+          type: boolean
+          description: Whether a customer has explicitly confirmed the value.
+          example: false
+    FiscalCalendar:
+      type: object
+      description: Current fiscal calendar configuration.
+      properties:
+        firstFiscalYear:
+          type: integer
+          description: First fiscal year in the calendar.
+          example: 2024
+        lastFiscalYear:
+          type: integer
+          description: Last fiscal year in the calendar.
+          example: 2028
+        numYears:
+          type: integer
+          description: Number of fiscal years in the calendar.
+          example: 5
+        firstPeriod:
+          type: integer
+          description: First fiscal period in a fiscal year.
+          example: 1
+        firstCalanderYear:
+          type: integer
+          description: First calendar year in the fiscal calendar. The property name preserves the existing Planning REST spelling.
+          example: 2024
+        fiscalYearStart:
+          type: string
+          description: Fiscal-year start convention configured for the application.
+          enum: [Same Calendar Year, Previous Calendar Year]
+          example: Same Calendar Year
+        basePeriodType:
+          type: string
+          description: Base period type configured for the fiscal calendar.
+          enum: [Custom, 13 Months, 12 Months, Quarters, Years, Weeks, Half Years]
+          example: 12 Months
+        currentYear:
+          type: string
+          description: Current fiscal year member name.
+          example: FY26
+        currentTimePeriod:
+          type: string
+          description: Current time period member name.
+          example: Jan
+    PlanType:
+      type: object
+      description: Planning plan type and backing cube metadata.
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Stable UUID of the backing cube.
+          example: 33333333-3333-4333-8333-333333333333
+        planTypeName:
+          type: string
+          description: Plan type name.
+          example: Plan1
+        planType:
+          type: integer
+          description: Internal plan type number for this application.
+          example: 1
+        cubeName:
+          type: string
+          description: Backing cube name.
+          example: Plan1
+        displayCubeName:
+          type: string
+          description: Localized cube display name.
+          example: Plan1
+        numDimensions:
+          type: integer
+          description: Number of dimensions in this plan type.
+          example: 8
+        cubeType:
+          type: integer
+          description: Product cube type identifier.
+          example: 0
+        description:
+          type: string
+          nullable: true
+          description: Customer-defined plan type description.
+          example: Financial planning cube.
+        locationAlias:
+          type: string
+          nullable: true
+          description: Location alias configured for the backing cube, when applicable.
+          example: FINANCE_CUBE
+        ptLockOpts:
+          type: integer
+          nullable: true
+          description: Plan-type locking options represented by the product option bit mask.
+          example: 0
+        appName:
+          type: string
+          nullable: true
+          description: Planning application that owns the plan type.
+          example: Vision
+        serverId:
+          type: integer
+          nullable: true
+          description: Read-only identifier of the server hosting the plan type.
+          example: 1
+        outOfSync:
+          type: boolean
+          nullable: true
+          description: Read-only indicator that the backing cube is out of sync with Planning metadata.
+          example: false
+    SubstitutionVariable:
+      type: object
+      description: Planning substitution variable and scope.
+      properties:
+        name:
+          type: string
+          description: Substitution variable name.
+          example: OEP_PlanStartYr
+        value:
+          type: string
+          description: Current substitution variable value.
+          example: FY26
+        planType:
+          type: string
+          description: Plan type scope, or ALL for an application-level variable.
+          example: ALL
+    ErrorResponse:
+      type: object
+      description: Localized REST error response returned when a Semantic Foundation operation cannot be completed.
+      properties:
+        status:
+          type: integer
+          format: int32
+          description: HTTP status code returned for the failed operation.
+          example: 404
+        detail:
+          type: string
+          nullable: true
+          description: Safe localized failure detail.
+          example: The requested resource does not exist or you do not have access to it.
+        message:
+          type: string
+          nullable: true
+          description: Safe localized failure message.
+          example: The requested resource does not exist or you do not have access to it.
+        localizedMessage:
+          type: string
+          nullable: true
+          description: Localized variant of the failure message supplied by the REST exception mapper.
+          example: The requested resource does not exist or you do not have access to it.

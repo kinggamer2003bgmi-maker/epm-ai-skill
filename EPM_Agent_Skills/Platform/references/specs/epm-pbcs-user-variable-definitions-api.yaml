@@ -1,0 +1,478 @@
+openapi: 3.0.1
+info:
+  title: Oracle EPM PBCS User Variable Definitions API
+  version: "1.0.0"
+  description: |
+    APIs for listing, retrieving, creating, updating, and deleting user variable
+    definitions in an Oracle EPM PBCS application.
+
+    Notes:
+    - These APIs manage user variable definitions, not per-user selected values.
+    - `displayName` is returned in GET responses and is derived from localized
+      user-variable labels. If no localized label exists, it falls back to `name`.
+    - `displayName` is response-only. Create and update requests continue to use
+      `name`, `dimension`, `definition`, and `useContext`.
+    - `aliasTableName` is supported only on the single-definition GET API.
+
+servers:
+  - url: https://<server>:<port>/HyperionPlanning
+
+security:
+  - basicAuth: []
+
+tags:
+  - name: User Variable Definitions
+    description: User variable definition operations
+
+paths:
+  /rest/v3/applications/{application}/uservariables:
+    get:
+      tags:
+        - User Variable Definitions
+      summary: Get user variable definitions
+      description: Returns all user variable definitions in the specified application.
+      parameters:
+        - $ref: "#/components/parameters/ApplicationPathParam"
+        - $ref: "#/components/parameters/OffsetQueryParam"
+        - $ref: "#/components/parameters/LimitQueryParam"
+      responses:
+        "200":
+          description: User variable definitions returned successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserVariableDefinitionCollection"
+              examples:
+                listDefinitions:
+                  summary: User variable definitions
+                  value:
+                    items:
+                      - id: "3bbd16df-4da0-4e04-0000-0003c846b761"
+                        dimension: "Entity"
+                        name: "Entity View"
+                        displayName: "Entity View"
+                        definition: ""
+                        useContext: false
+                      - id: "29e76e76-e79e-4af6-0000-0006cfc98fb2"
+                        dimension: "Period"
+                        name: "Period"
+                        displayName: "Period"
+                        definition: "Jan,Feb,Mar"
+                        useContext: false
+                    links:
+                      - rel: "self"
+                        href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/Vision/uservariables?limit=25"
+                        action: "GET"
+                    totalResults: 2
+                    hasMore: false
+                localizedDisplayName:
+                  summary: Localized display name differs from internal name
+                  value:
+                    items:
+                      - id: "29e76e76-e79e-4af6-0000-002ac4e2a558"
+                        dimension: "Entity"
+                        name: "OEP_Entity View"
+                        displayName: "Entity View"
+                        definition: "Total Entity,No Entity"
+                        useContext: false
+                    totalResults: 1
+                    hasMore: false
+        "400":
+          description: The request is invalid or the user does not have permission for the operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Authentication failed
+        "500":
+          description: Internal server error
+    post:
+      tags:
+        - User Variable Definitions
+      summary: Create or update user variable definitions
+      description: |
+        Creates or updates one or more user variable definitions.
+
+        If an item omits `id`, the server creates a new user variable definition.
+        If an item includes `id`, the server updates the existing definition.
+        Updates can change only `definition` and `useContext`.
+      parameters:
+        - $ref: "#/components/parameters/ApplicationPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserVariableDefinitionRequestCollection"
+            examples:
+              createDefinitions:
+                summary: Create user variable definitions
+                value:
+                  items:
+                    - dimension: "Entity"
+                      name: "SalesEntity1"
+                      definition: "Children(\"Sales USA\"), \"No Entity\""
+                      useContext: false
+                    - dimension: "Account"
+                      name: "Account View"
+                      definition: "Sale Date,Grade,Salary"
+                      useContext: true
+              updateDefinitions:
+                summary: Update user variable definitions
+                value:
+                  items:
+                    - id: "29e76e76-e79e-4af6-0000-002ac4e2a558"
+                      definition: "Children(\"Sales USA\"), \"No Entity\""
+                      useContext: true
+                    - id: "39e76e76-e79e-4af6-0000-002ac4e2a550"
+                      definition: "Jan,Feb,Mar"
+                      useContext: false
+      responses:
+        "201":
+          description: All user variable definitions were created or updated successfully
+        "400":
+          description: One or more user variable definitions failed validation or update
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ObjectActionStatusCollection"
+              examples:
+                validationFailure:
+                  summary: Invalid dimension
+                  value:
+                    items:
+                      - id: "Entity View"
+                        details: "The dimension Demo_Dimension is invalid."
+                missingName:
+                  summary: Missing required name
+                  value:
+                    items:
+                      - id: ""
+                        details: "One or more required parameters for this operation are missing: name"
+        "401":
+          description: Authentication failed
+        "500":
+          description: Internal server error
+
+  /rest/v3/applications/{application}/uservariables/{id}:
+    get:
+      tags:
+        - User Variable Definitions
+      summary: Get a user variable definition by id
+      description: |
+        Returns the user variable definition identified by the specified UUID.
+        When `aliasTableName` is provided, the response can include alias-derived
+        definition fields in addition to the base `definition`.
+      parameters:
+        - $ref: "#/components/parameters/ApplicationPathParam"
+        - $ref: "#/components/parameters/UserVariableIdPathParam"
+        - $ref: "#/components/parameters/AliasTableNameQueryParam"
+      responses:
+        "200":
+          description: User variable definition returned successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserVariableDefinition"
+              examples:
+                byId:
+                  summary: User variable definition
+                  value:
+                    links:
+                      - rel: "self"
+                        href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/Vision/uservariables/29e76e76-e79e-4af6-0000-0006cfc98fb2"
+                        action: "GET"
+                    id: "29e76e76-e79e-4af6-0000-0006cfc98fb2"
+                    dimension: "Period"
+                    name: "Period"
+                    displayName: "Period"
+                    definition: "Jan,Feb,Mar"
+                    useContext: false
+                withAliases:
+                  summary: User variable definition with alias fields
+                  value:
+                    id: "29e76e76-e79e-4af6-0000-002ac4e2a558"
+                    dimension: "Account"
+                    name: "Account View With Alias"
+                    displayName: "Account View With Alias"
+                    definition: "Price,Units Sold"
+                    definitionWithAlias: "Price Test Alias,Units Sold Test Alias"
+                    definitionWithNameAliasMapping: "Price:Price Test Alias,Units Sold:Units Sold Test Alias"
+                    definitionWithAliasNameMapping: "Price Test Alias:Price,Units Sold Test Alias:Units Sold"
+                    useContext: false
+        "400":
+          description: The user variable id is invalid or no matching user variable definition exists
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                notFound:
+                  summary: User variable definition not found
+                  value:
+                    status: 400
+                    detail: "Unable to find a user variable with the specified ID: 29e76e76-e79e-4af6-0000-0006cfc98fb. Try again with a valid user variable ID."
+                    message: "Unable to find a user variable with the specified ID: 29e76e76-e79e-4af6-0000-0006cfc98fb. Try again with a valid user variable ID."
+                    localizedMessage: "Unable to find a user variable with the specified ID: 29e76e76-e79e-4af6-0000-0006cfc98fb. Try again with a valid user variable ID."
+        "401":
+          description: Authentication failed
+        "500":
+          description: Internal server error
+    delete:
+      tags:
+        - User Variable Definitions
+      summary: Delete a user variable definition by id
+      description: Deletes the user variable definition identified by the specified UUID.
+      parameters:
+        - $ref: "#/components/parameters/ApplicationPathParam"
+        - $ref: "#/components/parameters/UserVariableIdPathParam"
+      responses:
+        "204":
+          description: User variable definition deleted successfully
+        "400":
+          description: The user variable id is invalid, cannot be deleted, or no matching definition exists
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Authentication failed
+        "500":
+          description: Internal server error
+
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+
+  parameters:
+    ApplicationPathParam:
+      name: application
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Name of the EPM application.
+      example: Vision
+    UserVariableIdPathParam:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: UUID of the user variable definition. Raw database IDs are not exposed.
+      example: "29e76e76-e79e-4af6-0000-0006cfc98fb2"
+    AliasTableNameQueryParam:
+      name: aliasTableName
+      in: query
+      required: false
+      schema:
+        type: string
+      description: Optional alias table name used to populate alias-derived definition fields.
+      example: "Default"
+    OffsetQueryParam:
+      name: offset
+      in: query
+      required: false
+      schema:
+        type: integer
+        format: int32
+        default: 0
+      description: Zero-based index of the first record to return. Negative values are treated as 0.
+      example: 0
+    LimitQueryParam:
+      name: limit
+      in: query
+      required: false
+      schema:
+        type: integer
+        format: int32
+        default: 25
+      description: Maximum number of records to return. Values less than or equal to 0 return all remaining records.
+      example: 25
+
+  schemas:
+    EpmLink:
+      type: object
+      description: Hypermedia link returned with REST resources.
+      properties:
+        rel:
+          type: string
+          description: Link relation.
+          example: "self"
+        href:
+          type: string
+          description: Absolute URL for the link.
+          example: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/Vision/uservariables"
+        action:
+          type: string
+          description: HTTP method for the link target.
+          example: "GET"
+
+    UserVariableDefinition:
+      type: object
+      description: User variable definition returned by the REST API.
+      properties:
+        links:
+          type: array
+          description: Hypermedia links for this response.
+          items:
+            $ref: "#/components/schemas/EpmLink"
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+          description: UUID of the user variable definition.
+          example: "29e76e76-e79e-4af6-0000-0006cfc98fb2"
+        name:
+          type: string
+          description: Internal user variable name.
+          example: "OEP_Entity View"
+        displayName:
+          type: string
+          readOnly: true
+          description: Localized display name for the user variable. Falls back to `name` when no localized name exists.
+          example: "Entity View"
+        dimension:
+          type: string
+          description: Dimension associated with the user variable definition.
+          example: "Entity"
+        definition:
+          type: string
+          description: Member selection expression for the user variable definition.
+          example: "Total Entity,No Entity"
+        useContext:
+          type: boolean
+          description: Whether the user variable definition is context sensitive.
+          example: false
+        definitionWithAlias:
+          type: string
+          readOnly: true
+          description: Member selection expression with aliases substituted where available. Returned only when `aliasTableName` is provided.
+          example: "Price Test Alias,Units Sold Test Alias"
+        definitionWithNameAliasMapping:
+          type: string
+          readOnly: true
+          description: Comma-separated member-to-alias mapping. Returned only when `aliasTableName` is provided.
+          example: "Price:Price Test Alias,Units Sold:Units Sold Test Alias"
+        definitionWithAliasNameMapping:
+          type: string
+          readOnly: true
+          description: Comma-separated alias-to-member mapping. Returned only when `aliasTableName` is provided.
+          example: "Price Test Alias:Price,Units Sold Test Alias:Units Sold"
+
+    UserVariableDefinitionCollection:
+      type: object
+      description: Paginated collection of user variable definitions.
+      properties:
+        items:
+          type: array
+          description: User variable definitions in the current page.
+          items:
+            $ref: "#/components/schemas/UserVariableDefinition"
+        links:
+          type: array
+          description: Hypermedia links for the collection.
+          items:
+            $ref: "#/components/schemas/EpmLink"
+        totalResults:
+          type: integer
+          format: int32
+          description: Total number of matching user variable definitions before pagination.
+          example: 15
+        hasMore:
+          type: boolean
+          description: Whether additional records are available after the current page.
+          example: false
+
+    UserVariableDefinitionRequestItem:
+      type: object
+      description: |
+        Request item used to create or update a user variable definition.
+
+        Omit `id` to create a new user variable definition. For create, `dimension`
+        and `name` are required. Include `id` to update an existing definition.
+        For update, only `definition` and `useContext` are applied.
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: UUID of the user variable definition to update. Omit this field when creating a definition.
+          example: "29e76e76-e79e-4af6-0000-002ac4e2a558"
+        dimension:
+          type: string
+          description: Dimension associated with the user variable definition. Required when creating a definition.
+          example: "Entity"
+        name:
+          type: string
+          description: Internal name of the user variable definition. Required when creating a definition.
+          example: "SalesEntity1"
+        definition:
+          type: string
+          description: Member selection expression. Send an empty string to clear the member selection during update.
+          example: "Children(\"Sales USA\"), \"No Entity\""
+        useContext:
+          type: boolean
+          description: Whether the user variable definition is context sensitive. Defaults to false when omitted.
+          example: false
+
+    UserVariableDefinitionRequestCollection:
+      type: object
+      description: Batch create or update request for user variable definitions.
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          description: User variable definition create or update items.
+          items:
+            $ref: "#/components/schemas/UserVariableDefinitionRequestItem"
+
+    ObjectActionStatus:
+      type: object
+      description: Itemized status for a failed create, update, or delete operation.
+      properties:
+        id:
+          type: string
+          nullable: true
+          description: User variable definition UUID or name associated with the failure.
+          example: "Entity View"
+        details:
+          type: string
+          description: Details describing the failure.
+          example: "An object with the name Entity View already exists."
+
+    ObjectActionStatusCollection:
+      type: object
+      description: Collection of itemized operation failures.
+      properties:
+        items:
+          type: array
+          description: Failed item statuses.
+          items:
+            $ref: "#/components/schemas/ObjectActionStatus"
+
+    ErrorResponse:
+      type: object
+      description: Error response returned when the operation cannot be completed.
+      properties:
+        status:
+          type: integer
+          format: int32
+          description: HTTP status code.
+          example: 400
+        detail:
+          type: string
+          description: Detailed error message.
+          example: "Unable to find a user variable with the specified ID."
+        message:
+          type: string
+          description: Error message.
+          example: "Unable to find a user variable with the specified ID."
+        localizedMessage:
+          type: string
+          description: Localized error message.
+          example: "Unable to find a user variable with the specified ID."

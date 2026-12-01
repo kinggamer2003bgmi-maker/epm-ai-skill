@@ -1,0 +1,360 @@
+{
+  "operations": [
+    {
+      "aliases": [
+        "check v2 group audit job status",
+        "poll group assignment audit job"
+      ],
+      "category": "jobs",
+      "effect": "read",
+      "id": "infra.jobs.status.report-v2",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_group_assignment_audit_report.html"
+      ],
+      "subcategory": "report-status",
+      "summary": "Get status for a v2 group assignment audit report job",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "GET",
+          "path": "/interop/rest/v2/jobs/{jobId}",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "export group assignment audit report",
+        "create group membership audit csv"
+      ],
+      "category": "reports",
+      "dry_run": "local-preview",
+      "effect": "export",
+      "id": "infra.reports.group-assignment-audit.export",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_group_assignment_audit_report.html"
+      ],
+      "subcategory": "access-control-audit",
+      "summary": "Generate a group assignment audit report file",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/reports/groupaudit",
+          "priority": 200,
+          "required": [
+            "body.fileName",
+            "body.from_date",
+            "body.to_date"
+          ],
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ],
+      "warnings": [
+        "Oracle's parameter table says filename but its payload examples and cURL use case-sensitive fileName; this contract follows the examples."
+      ]
+    },
+    {
+      "aliases": [
+        "export invalid login report",
+        "create failed login audit csv"
+      ],
+      "category": "reports",
+      "dry_run": "local-preview",
+      "effect": "export",
+      "id": "infra.reports.invalid-login.export",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_invalid_login_report.html"
+      ],
+      "subcategory": "identity-audit",
+      "summary": "Generate an invalid login report file",
+      "variants": [
+        {
+          "body_encoding": "form",
+          "content_type": "application/x-www-form-urlencoded",
+          "default": true,
+          "id": "security-v1",
+          "method": "POST",
+          "path": "/interop/rest/security/v1/invalidloginreport",
+          "priority": 100,
+          "required": [
+            "body.from_date",
+            "body.to_date",
+            "body.filename"
+          ],
+          "response_profile": "migration",
+          "version": "v1"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "export role assignment audit report",
+        "create role changes audit csv"
+      ],
+      "category": "reports",
+      "dry_run": "local-preview",
+      "effect": "export",
+      "id": "infra.reports.role-assignment-audit.export",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_role_assignment_audit_report.html"
+      ],
+      "subcategory": "access-control-audit",
+      "summary": "Generate a role assignment audit report file",
+      "variants": [
+        {
+          "body_encoding": "form",
+          "content_type": "application/x-www-form-urlencoded",
+          "default": true,
+          "id": "security-v1",
+          "method": "POST",
+          "path": "/interop/rest/security/v1/roleassignmentauditreport",
+          "priority": 100,
+          "required": [
+            "body.from_date",
+            "body.to_date",
+            "body.filename"
+          ],
+          "response_profile": "migration",
+          "version": "v1"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "read group role assignment report",
+        "query roles assigned to groups"
+      ],
+      "category": "reports",
+      "effect": "read",
+      "id": "infra.reports.role-assignment-groups.read",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_role_assignment_report_for_groups.html"
+      ],
+      "subcategory": "access-control",
+      "summary": "Return role assignments for groups as JSON",
+      "variants": [
+        {
+          "default": true,
+          "id": "security-v2",
+          "method": "GET",
+          "path": "/interop/rest/security/v2/report/roleassignmentreport/group",
+          "priority": 200,
+          "response_profile": "sync-zero",
+          "types": {
+            "query.groupname": "string",
+            "query.rolename": "string"
+          },
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "read user role assignment report",
+        "query roles assigned to users"
+      ],
+      "category": "reports",
+      "effect": "read",
+      "id": "infra.reports.role-assignment-users.read",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_role_assignment_report_for_users.html"
+      ],
+      "subcategory": "access-control",
+      "summary": "Return role assignments for users as JSON",
+      "variants": [
+        {
+          "default": true,
+          "id": "security-v2",
+          "method": "GET",
+          "path": "/interop/rest/security/v2/report/roleassignmentreport/user",
+          "priority": 200,
+          "response_profile": "sync-zero",
+          "types": {
+            "query.rolename": "string",
+            "query.userattribute": "string",
+            "query.userlogin": "string"
+          },
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "export role assignment report",
+        "create epm role assignment csv"
+      ],
+      "category": "reports",
+      "dry_run": "local-preview",
+      "effect": "export",
+      "id": "infra.reports.role-assignment.export",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_role_assignment_report.html"
+      ],
+      "subcategory": "access-control",
+      "summary": "Generate a role assignment report file",
+      "variants": [
+        {
+          "body_encoding": "form",
+          "content_type": "application/x-www-form-urlencoded",
+          "default": true,
+          "id": "security-v1",
+          "method": "POST",
+          "path": "/interop/rest/security/v1/roleassignmentreport",
+          "priority": 100,
+          "required": [
+            "body.filename"
+          ],
+          "response_profile": "migration",
+          "version": "v1"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "export user access report",
+        "create epm provisioning report"
+      ],
+      "category": "reports",
+      "dry_run": "local-preview",
+      "effect": "export",
+      "id": "infra.reports.user-access.export",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_provision_report_v2.html"
+      ],
+      "subcategory": "access-control",
+      "summary": "Generate a user access report file",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "open_objects": [
+            "body.parameters"
+          ],
+          "path": "/interop/rest/v2/reports/useraccess",
+          "priority": 200,
+          "required": [
+            "body.fileName"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.fileName": "string",
+            "body.parameters": "object"
+          },
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "read user group report",
+        "query user group assignments",
+        "show users in groups report"
+      ],
+      "category": "reports",
+      "effect": "read",
+      "id": "infra.reports.user-groups.read",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_user_group_report_v2.html"
+      ],
+      "subcategory": "access-control",
+      "summary": "Return user-to-group assignments as JSON",
+      "variants": [
+        {
+          "default": true,
+          "id": "security-v2",
+          "method": "GET",
+          "path": "/interop/rest/security/v2/report/usergroupreport",
+          "priority": 200,
+          "response_profile": "sync-zero",
+          "types": {
+            "query.groupname": "string",
+            "query.userattribute": "string",
+            "query.userlogin": "string"
+          },
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "export user login report",
+        "create epm login history csv"
+      ],
+      "category": "reports",
+      "dry_run": "local-preview",
+      "effect": "export",
+      "id": "infra.reports.user-login.export",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_user_login_report.html"
+      ],
+      "subcategory": "identity-audit",
+      "summary": "Generate a user login report CSV in the repository",
+      "variants": [
+        {
+          "default": true,
+          "id": "security-v1-csv",
+          "method": "GET",
+          "path": "/interop/rest/security/v1/report/userloginreport",
+          "priority": 100,
+          "required": [
+            "query.report_name"
+          ],
+          "response_profile": "sync-zero",
+          "types": {
+            "query.from_date": "string",
+            "query.report_name": "string",
+            "query.to_date": "string",
+            "query.userlogin": "string"
+          },
+          "version": "v1"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "read user login report",
+        "query epm login history"
+      ],
+      "category": "reports",
+      "effect": "read",
+      "id": "infra.reports.user-login.read",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_user_login_report.html"
+      ],
+      "subcategory": "identity-audit",
+      "summary": "Return the user login report as JSON without creating a file",
+      "variants": [
+        {
+          "default": true,
+          "forbidden": [
+            "query.report_name"
+          ],
+          "id": "security-v1-json",
+          "method": "GET",
+          "path": "/interop/rest/security/v1/report/userloginreport",
+          "priority": 100,
+          "response_profile": "sync-zero",
+          "types": {
+            "query.from_date": "string",
+            "query.to_date": "string",
+            "query.userlogin": "string"
+          },
+          "version": "v1"
+        }
+      ]
+    }
+  ],
+  "schema_version": "1.0",
+  "team": {
+    "description": "Workbook-defined Oracle EPM REST group for Planning, FreeForm, FCCS, TRCS, PCMCS, EPCMCS, ARCS, NR, EDMCS",
+    "display_name": "Access Control & Identity Reports",
+    "id": "access-control-identity-reports"
+  }
+}

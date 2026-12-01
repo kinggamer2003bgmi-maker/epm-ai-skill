@@ -1,0 +1,4 @@
+EPM Environment URL: https://epm11391-demoepm1391.epm.eu-frankfurt-1.ocs.oraclecloud.com
+EPM Environment Name: FCCS
+Username: demoadmin
+Password: GBt8qtEm?o7#C

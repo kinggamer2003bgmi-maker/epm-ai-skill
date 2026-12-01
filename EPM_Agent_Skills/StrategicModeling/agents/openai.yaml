@@ -1,0 +1,4 @@
+interface:
+  display_name: "Oracle EPM Strategic Modeling"
+  short_description: "Explore models and review inherited SM scenarios"
+  default_prompt: "Use $epm-strategic-modeling to explore my selected model through the shared Auth session."

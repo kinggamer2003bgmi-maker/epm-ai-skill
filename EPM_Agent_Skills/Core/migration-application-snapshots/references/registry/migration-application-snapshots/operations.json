@@ -1,0 +1,3040 @@
+{
+  "operations": [
+    {
+      "aliases": [
+        "copy archived epm backup",
+        "retrieve archived environment backup",
+        "restore backup snapshot to repository"
+      ],
+      "category": "backups",
+      "dry_run": "local-preview",
+      "effect": "transfer",
+      "id": "infra.backups.copy-to-environment",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_restore_backup_oci.html"
+      ],
+      "subcategory": "restore",
+      "summary": "Copy an Oracle-archived backup snapshot into the current environment repository",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "open_objects": [
+            "body.parameters"
+          ],
+          "path": "/interop/rest/v2/backups/restore",
+          "priority": 200,
+          "required": [
+            "body.backupName"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.backupName": "string",
+            "body.parameters": "object"
+          },
+          "version": "v2"
+        }
+      ],
+      "warnings": [
+        "This operation copies an archived backup into the repository; it does not restore the running environment."
+      ]
+    },
+    {
+      "aliases": [
+        "list epm backups",
+        "show environment backups"
+      ],
+      "category": "backups",
+      "effect": "read",
+      "id": "infra.backups.list",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_list_backups_oci.html"
+      ],
+      "subcategory": "inventory",
+      "summary": "List available environment backups",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "GET",
+          "path": "/interop/rest/v2/backups/list",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "clean up v2 epm download",
+        "delete staged snapshot download"
+      ],
+      "category": "files",
+      "dry_run": "local-preview",
+      "effect": "delete",
+      "id": "infra.files.download-v2.cleanup",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/download_application_snapshot_v2.html"
+      ],
+      "subcategory": "download-workflow",
+      "summary": "Delete a v2 temporary file-download resource",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "DELETE",
+          "path": "/interop/rest/v2/files/download/{jobId}",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "fetch completed v2 epm download",
+        "save staged snapshot binary"
+      ],
+      "category": "files",
+      "effect": "read",
+      "id": "infra.files.download-v2.fetch",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/download_application_snapshot_v2.html"
+      ],
+      "subcategory": "download-workflow",
+      "summary": "Fetch the binary produced by a completed v2 file-download job",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2-binary",
+          "max_response_bytes": 1099511627776,
+          "method": "GET",
+          "path": "/interop/rest/v2/files/download/{jobId}",
+          "priority": 200,
+          "response_media_types": [
+            "application/octet-stream",
+            "application/zip",
+            "application/x-zip-compressed"
+          ],
+          "response_mode": "binary-file",
+          "response_profile": "http-only",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "start v2 epm file download",
+        "start staged snapshot download"
+      ],
+      "category": "files",
+      "dry_run": "local-preview",
+      "effect": "export",
+      "id": "infra.files.download-v2.start",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/download_application_snapshot_v2.html"
+      ],
+      "subcategory": "download-workflow",
+      "summary": "Start a v2 staged file-download job",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/files/download",
+          "priority": 200,
+          "required": [
+            "body.fileName"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.fileName": "string"
+          },
+          "version": "v2"
+        }
+      ],
+      "warnings": [
+        "This creates a temporary download job; poll it, fetch the binary, and then delete the temporary resource."
+      ]
+    },
+    {
+      "aliases": [
+        "check v2 epm download status",
+        "poll staged snapshot download"
+      ],
+      "category": "files",
+      "effect": "read",
+      "id": "infra.files.download-v2.status",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/download_application_snapshot_v2.html"
+      ],
+      "subcategory": "download-workflow",
+      "summary": "Get v2 staged file-download status",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "GET",
+          "path": "/interop/rest/v2/status/download/{jobId}",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "send v2 epm upload chunk",
+        "patch staged snapshot upload"
+      ],
+      "category": "files",
+      "dry_run": "local-preview",
+      "effect": "update",
+      "id": "infra.files.upload-v2.chunk",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/upload_application_snapshot_v2.html"
+      ],
+      "subcategory": "upload-workflow",
+      "summary": "Send one chunk to a v2 staged file-upload job",
+      "variants": [
+        {
+          "allowed_headers": [
+            "Chunk-Range"
+          ],
+          "body_encoding": "raw",
+          "content_type": "application/octet-stream",
+          "default": true,
+          "file_bindings": [
+            {
+              "allow_empty": false,
+              "content_type": "application/octet-stream",
+              "name": "chunk",
+              "required": true
+            }
+          ],
+          "id": "interop-v2",
+          "method": "PATCH",
+          "path": "/interop/rest/v2/files/upload/{jobId}",
+          "priority": 200,
+          "required": [
+            "headers.Chunk-Range"
+          ],
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "complete v2 epm file upload",
+        "extract staged snapshot upload"
+      ],
+      "category": "files",
+      "dry_run": "local-preview",
+      "effect": "execute",
+      "id": "infra.files.upload-v2.complete",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/upload_application_snapshot_v2.html"
+      ],
+      "subcategory": "upload-workflow",
+      "summary": "Complete and extract a v2 staged file-upload job",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/files/upload/{jobId}/complete",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "start v2 epm file upload",
+        "create staged snapshot upload"
+      ],
+      "category": "files",
+      "dry_run": "local-preview",
+      "effect": "create",
+      "id": "infra.files.upload-v2.start",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/upload_application_snapshot_v2.html"
+      ],
+      "subcategory": "upload-workflow",
+      "summary": "Create a v2 staged file-upload job",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/files/upload",
+          "priority": 200,
+          "required": [
+            "body.fileName",
+            "body.fileSize"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.fileName": "string",
+            "body.fileSize": "integer"
+          },
+          "version": "v2"
+        }
+      ],
+      "warnings": [
+        "This only creates the staged upload job; upload chunks and complete the job with the returned ID."
+      ]
+    },
+    {
+      "aliases": [
+        "check interop v2 job status",
+        "poll general v2 epm job"
+      ],
+      "category": "jobs",
+      "effect": "read",
+      "id": "infra.jobs.status.v2",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/upload_application_snapshot_v2.html"
+      ],
+      "subcategory": "general-status",
+      "summary": "Get status from the general Interop v2 job namespace",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "GET",
+          "path": "/interop/rest/v2/status/jobs/{jobId}",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "list updated migration artifacts",
+        "get lcm artifact updates"
+      ],
+      "category": "migration",
+      "effect": "read",
+      "id": "infra.migration.artifact-updates.list",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_artifact_updates.html"
+      ],
+      "subcategory": "artifact-audit",
+      "summary": "List artifacts updated within selected Migration categories",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/artifactupdates",
+          "priority": 200,
+          "required": [
+            "body.categories"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.artifactName": "string",
+            "body.artifactType": "string",
+            "body.categories": "array",
+            "body.endDate": "string",
+            "body.modifiedBy": "string",
+            "body.startDate": "string"
+          },
+          "version": "v2"
+        },
+        {
+          "id": "negative-probe-lcm-047-bad-date",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/artifactupdates",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-047-bad-date"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-047-bad-date; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "startDate": "not-a-date",
+            "endDate": "2026-08-21",
+            "categories": [
+              "Groups and Membership"
+            ]
+          }
+        },
+        {
+          "id": "negative-probe-lcm-047-categories-empty-array",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/artifactupdates",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-047-categories-empty-array"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-047-categories-empty-array; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "startDate": "2026-08-20",
+            "endDate": "2026-08-21",
+            "categories": []
+          }
+        },
+        {
+          "id": "negative-probe-lcm-047-categories-missing",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/artifactupdates",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-047-categories-missing"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-047-categories-missing; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "startDate": "2026-08-20",
+            "endDate": "2026-08-21"
+          }
+        },
+        {
+          "id": "negative-probe-lcm-047-categories-null",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/artifactupdates",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-047-categories-null"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-047-categories-null; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "startDate": "2026-08-20",
+            "endDate": "2026-08-21",
+            "categories": null
+          }
+        },
+        {
+          "id": "negative-probe-lcm-047-categories-object",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/artifactupdates",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-047-categories-object"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-047-categories-object; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "startDate": "2026-08-20",
+            "endDate": "2026-08-21",
+            "categories": {}
+          }
+        },
+        {
+          "id": "negative-probe-lcm-047-categories-string",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/artifactupdates",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-047-categories-string"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-047-categories-string; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "startDate": "2026-08-20",
+            "endDate": "2026-08-21",
+            "categories": "Groups and Membership"
+          }
+        },
+        {
+          "id": "negative-probe-lcm-047-impossible-date",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/artifactupdates",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-047-impossible-date"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-047-impossible-date; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "startDate": "2026-02-30",
+            "endDate": "2026-08-21",
+            "categories": [
+              "Groups and Membership"
+            ]
+          }
+        },
+        {
+          "id": "negative-probe-lcm-047-invalid-category",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/artifactupdates",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-047-invalid-category"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-047-invalid-category; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "categories": [
+              "Groups and Membership-INVALID"
+            ]
+          }
+        },
+        {
+          "id": "negative-probe-lcm-047-reversed-range",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/artifactupdates",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-047-reversed-range"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-047-reversed-range; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "startDate": "2026-08-21",
+            "endDate": "2026-08-20",
+            "categories": [
+              "Groups and Membership"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "list migration categories",
+        "show lcm artifact categories"
+      ],
+      "category": "migration",
+      "effect": "read",
+      "id": "infra.migration.categories.list",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_get_categories.html"
+      ],
+      "subcategory": "artifact-discovery",
+      "summary": "List Migration artifact categories",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "GET",
+          "path": "/interop/rest/v2/migration/categories/list",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "export selected migration artifacts",
+        "export lcm categories to snapshot",
+        "create selective artifact snapshot"
+      ],
+      "category": "migration",
+      "dry_run": "local-preview",
+      "effect": "export",
+      "id": "infra.migration.category-artifacts.export",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_export_artifact_s.html"
+      ],
+      "subcategory": "selective-export",
+      "summary": "Export selected Migration categories or artifacts to a snapshot",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "item_rules": [
+            {
+              "path": "body.categories",
+              "required": [
+                "categoryName"
+              ],
+              "types": {
+                "categoryName": "string",
+                "selectedArtifacts": "array"
+              }
+            }
+          ],
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/export",
+          "priority": 200,
+          "required": [
+            "body.snapshotName",
+            "body.categories"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.categories": "array",
+            "body.snapshotName": "string"
+          },
+          "version": "v2"
+        },
+        {
+          "id": "negative-probe-lcm-020-array",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/export",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-020-array"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-020-array; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": [],
+            "categories": [
+              {
+                "categoryName": "Data Management",
+                "selectedArtifacts": [
+                  "//"
+                ]
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.categories",
+              "fields": [
+                "categoryName",
+                "selectedArtifacts"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-020-empty",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/export",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-020-empty"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-020-empty; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "",
+            "categories": [
+              {
+                "categoryName": "Data Management",
+                "selectedArtifacts": [
+                  "//"
+                ]
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.categories",
+              "fields": [
+                "categoryName",
+                "selectedArtifacts"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-020-missing",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/export",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-020-missing"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-020-missing; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "categories": [
+              {
+                "categoryName": "Data Management",
+                "selectedArtifacts": [
+                  "//"
+                ]
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.categories",
+              "fields": [
+                "categoryName",
+                "selectedArtifacts"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-020-null",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/export",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-020-null"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-020-null; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": null,
+            "categories": [
+              {
+                "categoryName": "Data Management",
+                "selectedArtifacts": [
+                  "//"
+                ]
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.categories",
+              "fields": [
+                "categoryName",
+                "selectedArtifacts"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-020-object",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/export",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-020-object"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-020-object; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": {},
+            "categories": [
+              {
+                "categoryName": "Data Management",
+                "selectedArtifacts": [
+                  "//"
+                ]
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.categories",
+              "fields": [
+                "categoryName",
+                "selectedArtifacts"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-020-spaces",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/export",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-020-spaces"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-020-spaces; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "   ",
+            "categories": [
+              {
+                "categoryName": "Data Management",
+                "selectedArtifacts": [
+                  "//"
+                ]
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.categories",
+              "fields": [
+                "categoryName",
+                "selectedArtifacts"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-021-empty-array",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/export",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-021-empty-array"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-021-empty-array; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_LCM021_EMPTY_ARRAY_20260821",
+            "categories": []
+          }
+        },
+        {
+          "id": "negative-probe-lcm-021-item-missing-category-name",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/export",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-021-item-missing-category-name"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-021-item-missing-category-name; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_LCM021_ITEM_MISSING_CATEGORY_NAME_20260821",
+            "categories": [
+              {
+                "selectedArtifacts": [
+                  "//"
+                ]
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.categories",
+              "fields": [
+                "categoryName",
+                "selectedArtifacts"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-021-missing",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/export",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-021-missing"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-021-missing; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_LCM021_MISSING_20260821"
+          }
+        },
+        {
+          "id": "negative-probe-lcm-021-null",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/export",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-021-null"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-021-null; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_LCM021_NULL_20260821",
+            "categories": null
+          }
+        },
+        {
+          "id": "negative-probe-lcm-021-object",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/export",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-021-object"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-021-object; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_LCM021_OBJECT_20260821",
+            "categories": {}
+          }
+        },
+        {
+          "id": "negative-probe-lcm-021-string",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/export",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-021-string"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-021-string; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_LCM021_STRING_20260821",
+            "categories": "Data Management"
+          }
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "list artifacts in migration category",
+        "show lcm category artifacts"
+      ],
+      "category": "migration",
+      "effect": "read",
+      "id": "infra.migration.category-artifacts.list",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_list_groups_memberships.html"
+      ],
+      "subcategory": "artifact-discovery",
+      "summary": "List artifacts in one Migration category",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/list",
+          "priority": 200,
+          "required": [
+            "body.categoryName"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.categoryName": "string"
+          },
+          "version": "v2"
+        },
+        {
+          "id": "negative-probe-lcm-010-array",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/list",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-010-array"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-010-array; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "categoryName": []
+          }
+        },
+        {
+          "id": "negative-probe-lcm-010-boolean",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/list",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-010-boolean"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-010-boolean; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "categoryName": true
+          }
+        },
+        {
+          "id": "negative-probe-lcm-010-empty",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/list",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-010-empty"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-010-empty; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "categoryName": ""
+          }
+        },
+        {
+          "id": "negative-probe-lcm-010-missing",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/list",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-010-missing"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-010-missing; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "body_encoding": "fixed-raw",
+          "fixed_raw_body": "{}",
+          "content_type": "application/json"
+        },
+        {
+          "id": "negative-probe-lcm-010-null",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/list",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-010-null"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-010-null; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "categoryName": null
+          }
+        },
+        {
+          "id": "negative-probe-lcm-010-number",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/list",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-010-number"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-010-number; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "categoryName": 17
+          }
+        },
+        {
+          "id": "negative-probe-lcm-010-object",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/list",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-010-object"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-010-object; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "categoryName": {}
+          }
+        },
+        {
+          "id": "negative-probe-lcm-011-malformed-json",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/list",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-011-malformed-json"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-011-malformed-json; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "body_encoding": "fixed-raw",
+          "fixed_raw_body": "{\"categoryName\":",
+          "content_type": "application/json"
+        },
+        {
+          "id": "negative-probe-lcm-011-put",
+          "version": "v2",
+          "method": "PUT",
+          "path": "/interop/rest/v2/migration/categories/artifacts/list",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-011-put"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-011-put; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "categoryName": "Data Management"
+          },
+          "approval_required": true
+        },
+        {
+          "id": "negative-probe-lcm-011-text-plain",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/categories/artifacts/list",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-011-text-plain"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-011-text-plain; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "categoryName": "Data Management"
+          },
+          "content_type": "text/plain"
+        },
+        {
+          "id": "negative-probe-lcm-011-v999",
+          "version": "v999",
+          "method": "POST",
+          "path": "/interop/rest/v999/migration/categories/artifacts/list",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-011-v999"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-011-v999; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "categoryName": "Data Management"
+          }
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "repeat lcm snapshot export",
+        "refresh migration snapshot export",
+        "reexport artifact snapshot in place"
+      ],
+      "category": "migration",
+      "dry_run": "local-preview",
+      "effect": "export",
+      "id": "infra.migration.export",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_export_v2.html"
+      ],
+      "subcategory": "snapshot-export",
+      "summary": "Repeat an LCM export using settings previously saved for a snapshot",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/snapshots/export",
+          "priority": 200,
+          "required": [
+            "body.snapshotName"
+          ],
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "list migration history",
+        "get migration status report"
+      ],
+      "category": "migration",
+      "effect": "read",
+      "id": "infra.migration.history.list",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_generate_status_report.html"
+      ],
+      "subcategory": "status-history",
+      "summary": "List completed and in-progress Migration history",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "GET",
+          "path": "/interop/rest/v2/migration/status",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "import lcm snapshot",
+        "import migration snapshot",
+        "import artifact snapshot"
+      ],
+      "category": "migration",
+      "dry_run": "local-preview",
+      "effect": "import",
+      "id": "infra.migration.import",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_import_v2.html"
+      ],
+      "subcategory": "snapshot-import",
+      "summary": "Import an LCM snapshot into the environment",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "open_objects": [
+            "body.parameters"
+          ],
+          "path": "/interop/rest/v2/snapshots/import",
+          "priority": 200,
+          "required": [
+            "body.snapshotName"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.parameters": "object",
+            "body.snapshotName": "string"
+          },
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "list migration import options",
+        "get lcm group import mode"
+      ],
+      "category": "migration",
+      "effect": "read",
+      "id": "infra.migration.import-options.list",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_get_import_options__snapshots.html"
+      ],
+      "subcategory": "import-options",
+      "summary": "List supported Migration import options",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "GET",
+          "path": "/interop/rest/v2/migration/options/import/list",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "set migration import mode",
+        "change groups and membership import option"
+      ],
+      "category": "migration",
+      "dry_run": "local-preview",
+      "effect": "update",
+      "id": "infra.migration.import-options.set",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_set_import_options.html"
+      ],
+      "subcategory": "import-options",
+      "summary": "Set the Groups and Membership Migration import mode",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "item_rules": [
+            {
+              "path": "body.options",
+              "required": [
+                "optionName",
+                "optionValue"
+              ],
+              "types": {
+                "optionName": "string",
+                "optionValue": "string"
+              }
+            }
+          ],
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/options/import/save",
+          "priority": 200,
+          "required": [
+            "body.options"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.options": "array"
+          },
+          "version": "v2"
+        },
+        {
+          "id": "negative-probe-lcm-072-value-array",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/options/import/save",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-072-value-array"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-072-value-array; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "options": [
+              {
+                "optionName": "Groups and Membership - Import Mode",
+                "optionValue": []
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.options",
+              "fields": [
+                "optionName",
+                "optionValue"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-072-value-blank",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/options/import/save",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-072-value-blank"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-072-value-blank; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "options": [
+              {
+                "optionName": "Groups and Membership - Import Mode",
+                "optionValue": ""
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.options",
+              "fields": [
+                "optionName",
+                "optionValue"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-072-value-boolean",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/options/import/save",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-072-value-boolean"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-072-value-boolean; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "options": [
+              {
+                "optionName": "Groups and Membership - Import Mode",
+                "optionValue": true
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.options",
+              "fields": [
+                "optionName",
+                "optionValue"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-072-value-create-or-update",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/options/import/save",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-072-value-create-or-update"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-072-value-create-or-update; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "options": [
+              {
+                "optionName": "Groups and Membership - Import Mode",
+                "optionValue": "Create or Update"
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.options",
+              "fields": [
+                "optionName",
+                "optionValue"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-072-value-lowercase",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/options/import/save",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-072-value-lowercase"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-072-value-lowercase; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "options": [
+              {
+                "optionName": "Groups and Membership - Import Mode",
+                "optionValue": "create/update"
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.options",
+              "fields": [
+                "optionName",
+                "optionValue"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-072-value-null",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/options/import/save",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-072-value-null"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-072-value-null; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "options": [
+              {
+                "optionName": "Groups and Membership - Import Mode",
+                "optionValue": null
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.options",
+              "fields": [
+                "optionName",
+                "optionValue"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-072-value-number",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/options/import/save",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-072-value-number"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-072-value-number; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "options": [
+              {
+                "optionName": "Groups and Membership - Import Mode",
+                "optionValue": 17
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.options",
+              "fields": [
+                "optionName",
+                "optionValue"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-072-value-object",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/options/import/save",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-072-value-object"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-072-value-object; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "options": [
+              {
+                "optionName": "Groups and Membership - Import Mode",
+                "optionValue": {}
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.options",
+              "fields": [
+                "optionName",
+                "optionValue"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-072-value-unknown",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/options/import/save",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-072-value-unknown"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-072-value-unknown; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "options": [
+              {
+                "optionName": "Groups and Membership - Import Mode",
+                "optionValue": "LCM_INVALID_VALUE"
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.options",
+              "fields": [
+                "optionName",
+                "optionValue"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-072-wrong-option-name",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/options/import/save",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-072-wrong-option-name"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-072-wrong-option-name; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "options": [
+              {
+                "optionName": "LCM_INVALID_OPTION",
+                "optionValue": "Create/Update"
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.options",
+              "fields": [
+                "optionName",
+                "optionValue"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-073-duplicate-conflict",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/options/import/save",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-073-duplicate-conflict"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-073-duplicate-conflict; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "options": [
+              {
+                "optionName": "Groups and Membership - Import Mode",
+                "optionValue": "Create/Update"
+              },
+              {
+                "optionName": "Groups and Membership - Import Mode",
+                "optionValue": "Delete"
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.options",
+              "fields": [
+                "optionName",
+                "optionValue"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-073-empty-array",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/options/import/save",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-073-empty-array"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-073-empty-array; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "options": []
+          }
+        },
+        {
+          "id": "negative-probe-lcm-073-item-missing-name",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/options/import/save",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-073-item-missing-name"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-073-item-missing-name; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "options": [
+              {
+                "optionValue": "Create/Update"
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.options",
+              "fields": [
+                "optionName",
+                "optionValue"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-073-item-missing-value",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/options/import/save",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-073-item-missing-value"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-073-item-missing-value; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "options": [
+              {
+                "optionName": "Groups and Membership - Import Mode"
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.options",
+              "fields": [
+                "optionName",
+                "optionValue"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-073-malformed-json",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/options/import/save",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-073-malformed-json"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-073-malformed-json; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "body_encoding": "fixed-raw",
+          "fixed_raw_body": "{\"options\":[",
+          "content_type": "application/json"
+        },
+        {
+          "id": "negative-probe-lcm-073-missing",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/options/import/save",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-073-missing"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-073-missing; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "body_encoding": "fixed-raw",
+          "fixed_raw_body": "{}",
+          "content_type": "application/json"
+        },
+        {
+          "id": "negative-probe-lcm-073-null",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/options/import/save",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-073-null"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-073-null; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "options": null
+          }
+        },
+        {
+          "id": "negative-probe-lcm-073-object",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/options/import/save",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-073-object"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-073-object; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "options": {}
+          }
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "get migration job task details",
+        "show lcm migration errors"
+      ],
+      "category": "jobs",
+      "effect": "read",
+      "id": "infra.migration.job.details",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_import_v2.html"
+      ],
+      "subcategory": "migration-details",
+      "summary": "Get paginated messages for one v2 Migration job task",
+      "variants": [
+        {
+          "default": true,
+          "enums": {
+            "query.msgtype": [
+              "error",
+              "warn",
+              "warning",
+              "info"
+            ]
+          },
+          "id": "interop-v2",
+          "method": "GET",
+          "path": "/interop/rest/v2/status/migration/{jobId}/{taskIndex}/details",
+          "priority": 200,
+          "response_profile": "migration",
+          "types": {
+            "query.limit": "integer",
+            "query.offset": "integer"
+          },
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "check migration job status",
+        "poll lcm migration job"
+      ],
+      "category": "jobs",
+      "effect": "read",
+      "id": "infra.migration.job.status",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_import_v2.html"
+      ],
+      "subcategory": "migration-status",
+      "summary": "Get status for one v2 Migration job",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "GET",
+          "path": "/interop/rest/v2/status/migration/{jobId}",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "import selected snapshot artifacts",
+        "import lcm category from snapshot"
+      ],
+      "category": "migration",
+      "dry_run": "local-preview",
+      "effect": "import",
+      "id": "infra.migration.snapshot-artifacts.import",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_import_artifact_snapshot.html"
+      ],
+      "subcategory": "selective-import",
+      "summary": "Import selected categories or artifacts from a Migration snapshot",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "item_rules": [
+            {
+              "path": "body.categories",
+              "required": [
+                "categoryName"
+              ],
+              "types": {
+                "categoryName": "string",
+                "selectedArtifacts": "array"
+              }
+            }
+          ],
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/import",
+          "priority": 200,
+          "required": [
+            "body.snapshotName",
+            "body.categories"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.categories": "array",
+            "body.snapshotName": "string"
+          },
+          "version": "v2"
+        },
+        {
+          "id": "negative-probe-lcm-093-empty-categories",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/import",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-093-empty-categories"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-093-empty-categories; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_EXP_ONE_LEAF",
+            "categories": []
+          }
+        },
+        {
+          "id": "negative-probe-lcm-093-malformed-json",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/import",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-093-malformed-json"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-093-malformed-json; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "body_encoding": "fixed-raw",
+          "fixed_raw_body": "{\"snapshotName\":",
+          "content_type": "application/json"
+        },
+        {
+          "id": "negative-probe-lcm-093-missing-categories",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/import",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-093-missing-categories"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-093-missing-categories; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_EXP_ONE_LEAF"
+          }
+        },
+        {
+          "id": "negative-probe-lcm-093-missing-snapshot",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/import",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-093-missing-snapshot"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-093-missing-snapshot; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "categories": [
+              {
+                "categoryName": "Groups and Membership",
+                "selectedArtifacts": [
+                  "/Native Directory/Users"
+                ]
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.categories",
+              "fields": [
+                "categoryName",
+                "selectedArtifacts"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-093-non-admin",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/import",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-093-non-admin"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-093-non-admin; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_EXP_ONE_LEAF",
+            "categories": [
+              {
+                "categoryName": "Groups and Membership",
+                "selectedArtifacts": [
+                  "/Native Directory/Users"
+                ]
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.categories",
+              "fields": [
+                "categoryName",
+                "selectedArtifacts"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-093-text-plain",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/import",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-093-text-plain"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-093-text-plain; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_EXP_ONE_LEAF",
+            "categories": [
+              {
+                "categoryName": "Groups and Membership",
+                "selectedArtifacts": [
+                  "/Native Directory/Users"
+                ]
+              }
+            ]
+          },
+          "content_type": "text/plain",
+          "item_rules": [
+            {
+              "path": "body.categories",
+              "fields": [
+                "categoryName",
+                "selectedArtifacts"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "negative-probe-lcm-093-wrong-categories-type",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/import",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-093-wrong-categories-type"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-093-wrong-categories-type; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_EXP_ONE_LEAF",
+            "categories": {}
+          }
+        },
+        {
+          "id": "negative-probe-lcm-093-wrong-snapshot-type",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/import",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-093-wrong-snapshot-type"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-093-wrong-snapshot-type; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": [],
+            "categories": [
+              {
+                "categoryName": "Groups and Membership",
+                "selectedArtifacts": [
+                  "/Native Directory/Users"
+                ]
+              }
+            ]
+          },
+          "item_rules": [
+            {
+              "path": "body.categories",
+              "fields": [
+                "categoryName",
+                "selectedArtifacts"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "list artifacts in migration snapshot",
+        "show snapshot category contents"
+      ],
+      "category": "migration",
+      "effect": "read",
+      "id": "infra.migration.snapshot-artifacts.list",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_get_category_artifacts.html"
+      ],
+      "subcategory": "artifact-discovery",
+      "summary": "List artifacts from one category inside a Migration snapshot",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/list/",
+          "priority": 200,
+          "required": [
+            "body.snapshotName",
+            "body.categoryName"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.categoryName": "string",
+            "body.snapshotName": "string"
+          },
+          "version": "v2"
+        },
+        {
+          "id": "negative-probe-lcm-062-category-array",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/list/",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-062-category-array"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-062-category-array; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_EXP_ONE_LEAF",
+            "categoryName": []
+          }
+        },
+        {
+          "id": "negative-probe-lcm-062-category-boolean",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/list/",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-062-category-boolean"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-062-category-boolean; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_EXP_ONE_LEAF",
+            "categoryName": true
+          }
+        },
+        {
+          "id": "negative-probe-lcm-062-category-missing",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/list/",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-062-category-missing"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-062-category-missing; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_EXP_ONE_LEAF"
+          }
+        },
+        {
+          "id": "negative-probe-lcm-062-category-null",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/list/",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-062-category-null"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-062-category-null; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_EXP_ONE_LEAF",
+            "categoryName": null
+          }
+        },
+        {
+          "id": "negative-probe-lcm-062-category-number",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/list/",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-062-category-number"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-062-category-number; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_EXP_ONE_LEAF",
+            "categoryName": 17
+          }
+        },
+        {
+          "id": "negative-probe-lcm-062-category-object",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/list/",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-062-category-object"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-062-category-object; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_EXP_ONE_LEAF",
+            "categoryName": {}
+          }
+        },
+        {
+          "id": "negative-probe-lcm-062-invalid-category",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/list/",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-062-invalid-category"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-062-invalid-category; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_EXP_ONE_LEAF",
+            "categoryName": "LCM062_INVALID_CATEGORY"
+          }
+        },
+        {
+          "id": "negative-probe-lcm-062-invalid-snapshot",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/list/",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-062-invalid-snapshot"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-062-invalid-snapshot; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_LCM062_DOES_NOT_EXIST",
+            "categoryName": "Groups and Membership"
+          }
+        },
+        {
+          "id": "negative-probe-lcm-062-mismatch",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/list/",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-062-mismatch"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-062-mismatch; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_EXP_ONE_LEAF",
+            "categoryName": "Calculation Manager"
+          }
+        },
+        {
+          "id": "negative-probe-lcm-062-snapshot-array",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/list/",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-062-snapshot-array"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-062-snapshot-array; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": [],
+            "categoryName": "Groups and Membership"
+          }
+        },
+        {
+          "id": "negative-probe-lcm-062-snapshot-boolean",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/list/",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-062-snapshot-boolean"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-062-snapshot-boolean; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": true,
+            "categoryName": "Groups and Membership"
+          }
+        },
+        {
+          "id": "negative-probe-lcm-062-snapshot-missing",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/list/",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-062-snapshot-missing"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-062-snapshot-missing; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "categoryName": "Groups and Membership"
+          }
+        },
+        {
+          "id": "negative-probe-lcm-062-snapshot-null",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/list/",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-062-snapshot-null"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-062-snapshot-null; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": null,
+            "categoryName": "Groups and Membership"
+          }
+        },
+        {
+          "id": "negative-probe-lcm-062-snapshot-number",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/list/",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-062-snapshot-number"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-062-snapshot-number; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": 17,
+            "categoryName": "Groups and Membership"
+          }
+        },
+        {
+          "id": "negative-probe-lcm-062-snapshot-object",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/list/",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-062-snapshot-object"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-062-snapshot-object; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": {},
+            "categoryName": "Groups and Membership"
+          }
+        },
+        {
+          "id": "negative-probe-lcm-063-no-trailing-slash",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/artifacts/list",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-063-no-trailing-slash"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-063-no-trailing-slash; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "Artifact Snapshot",
+            "categoryName": "Calculation Manager"
+          }
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "get snapshot modification history",
+        "show lcm snapshot changes"
+      ],
+      "category": "migration",
+      "effect": "read",
+      "id": "infra.migration.snapshot-modification-history",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_modification_history.html"
+      ],
+      "subcategory": "artifact-audit",
+      "summary": "Get artifact modification history for a Migration snapshot",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/modificationhistory",
+          "priority": 200,
+          "required": [
+            "body.snapshotName"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.snapshotName": "string"
+          },
+          "version": "v2"
+        },
+        {
+          "id": "negative-probe-lcm-056-array",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/modificationhistory",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-056-array"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-056-array; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": []
+          }
+        },
+        {
+          "id": "negative-probe-lcm-056-blank",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/modificationhistory",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-056-blank"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-056-blank; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": ""
+          }
+        },
+        {
+          "id": "negative-probe-lcm-056-malformed-json",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/modificationhistory",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-056-malformed-json"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-056-malformed-json; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "body_encoding": "fixed-raw",
+          "fixed_raw_body": "{\"snapshotName\":",
+          "content_type": "application/json"
+        },
+        {
+          "id": "negative-probe-lcm-056-missing",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/modificationhistory",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-056-missing"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-056-missing; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "body_encoding": "fixed-raw",
+          "fixed_raw_body": "{}",
+          "content_type": "application/json"
+        },
+        {
+          "id": "negative-probe-lcm-056-null",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/modificationhistory",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-056-null"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-056-null; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": null
+          }
+        },
+        {
+          "id": "negative-probe-lcm-056-number",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/modificationhistory",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-056-number"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-056-number; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": 17
+          }
+        },
+        {
+          "id": "negative-probe-lcm-056-object",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/modificationhistory",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-056-object"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-056-object; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": {}
+          }
+        },
+        {
+          "id": "negative-probe-lcm-056-text-plain",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/modificationhistory",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-056-text-plain"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-056-text-plain; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "Artifact Snapshot"
+          },
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "repeat snapshot export to new name",
+        "clone lcm export settings into new snapshot"
+      ],
+      "category": "migration",
+      "dry_run": "local-preview",
+      "effect": "export",
+      "id": "infra.migration.snapshot.repeat-export",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_repeat_export_snapshot.html"
+      ],
+      "subcategory": "repeat-export",
+      "summary": "Create a new snapshot by repeating an existing snapshot export",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/repeatexport",
+          "priority": 200,
+          "required": [
+            "body.snapshotName",
+            "body.targetSnapshotName"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.snapshotName": "string",
+            "body.targetSnapshotName": "string"
+          },
+          "version": "v2"
+        },
+        {
+          "id": "negative-probe-lcm-099-blank-source",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/repeatexport",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-099-blank-source"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-099-blank-source; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "",
+            "targetSnapshotName": "QA_LCM099_BLANK_SOURCE_20260821"
+          }
+        },
+        {
+          "id": "negative-probe-lcm-099-blank-target",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/repeatexport",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-099-blank-target"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-099-blank-target; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_EXP_ALL_DEFAULT",
+            "targetSnapshotName": ""
+          }
+        },
+        {
+          "id": "negative-probe-lcm-099-malformed-json",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/repeatexport",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-099-malformed-json"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-099-malformed-json; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "body_encoding": "fixed-raw",
+          "fixed_raw_body": "{\"snapshotName\":",
+          "content_type": "application/json"
+        },
+        {
+          "id": "negative-probe-lcm-099-missing-source",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/repeatexport",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-099-missing-source"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-099-missing-source; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "targetSnapshotName": "QA_LCM099_MISSING_SOURCE_20260821"
+          }
+        },
+        {
+          "id": "negative-probe-lcm-099-missing-target",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/repeatexport",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-099-missing-target"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-099-missing-target; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_EXP_ALL_DEFAULT"
+          }
+        },
+        {
+          "id": "negative-probe-lcm-099-null-source",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/repeatexport",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-099-null-source"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-099-null-source; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": null,
+            "targetSnapshotName": "QA_LCM099_NULL_SOURCE_20260821"
+          }
+        },
+        {
+          "id": "negative-probe-lcm-099-null-target",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/repeatexport",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-099-null-target"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-099-null-target; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_EXP_ALL_DEFAULT",
+            "targetSnapshotName": null
+          }
+        },
+        {
+          "id": "negative-probe-lcm-099-wrong-type-source",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/repeatexport",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-099-wrong-type-source"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-099-wrong-type-source; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": [],
+            "targetSnapshotName": "QA_LCM099_TYPE_SOURCE_20260821"
+          }
+        },
+        {
+          "id": "negative-probe-lcm-099-wrong-type-target",
+          "version": "v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/migration/snapshots/repeatexport",
+          "priority": 1000,
+          "when": {
+            "negative_probe": "lcm-099-wrong-type-target"
+          },
+          "response_profile": "migration",
+          "warnings": [
+            "Registered fixed negative-wire probe lcm-099-wrong-type-target; the request contract cannot be overridden.",
+            "A response that accepts or starts work must be treated as a possible side effect and reconciled before any further probe."
+          ],
+          "fixed_body": {
+            "snapshotName": "QA_EXP_ALL_DEFAULT",
+            "targetSnapshotName": []
+          }
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "list migration snapshot details",
+        "show detailed lcm snapshots",
+        "list lcm snapshots",
+        "show lcm snapshots",
+        "get lcm snapshots",
+        "list lcm migration snapshots",
+        "show lcm migration snapshots",
+        "get lcm migration snapshots",
+        "list migration snapshots",
+        "show migration snapshots",
+        "get migration snapshots",
+        "list lifecycle management snapshots",
+        "show lifecycle management snapshots",
+        "get lifecycle management snapshots"
+      ],
+      "category": "migration",
+      "effect": "read",
+      "id": "infra.migration.snapshots.details",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_get_snapshot_list.html"
+      ],
+      "subcategory": "snapshot-discovery",
+      "summary": "List detailed Migration snapshot records",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "GET",
+          "path": "/interop/rest/v2/migration/snapshots/list",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "copy snapshot from another epm instance",
+        "transfer application snapshot between instances"
+      ],
+      "category": "snapshots",
+      "dry_run": "local-preview",
+      "effect": "transfer",
+      "id": "infra.snapshots.copy-from-instance",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_copy_application_snapshot_v2.html"
+      ],
+      "subcategory": "cross-instance-copy",
+      "summary": "Copy an application snapshot from another Cloud EPM instance",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/snapshots/copyfrominstance",
+          "priority": 200,
+          "required": [
+            "body.snapshotName",
+            "body.userName",
+            "body.fpwd",
+            "body.sourceURL"
+          ],
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "get application snapshot details",
+        "inspect one epm snapshot",
+        "show snapshot capabilities"
+      ],
+      "category": "snapshots",
+      "effect": "read",
+      "id": "infra.snapshots.get",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/get_information_about_a_specific_application_snapshot.html"
+      ],
+      "subcategory": "details",
+      "summary": "Get details and supported actions for one application snapshot",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-original",
+          "method": "GET",
+          "path": "/interop/rest/11.1.2.3.600/applicationsnapshots/{applicationSnapshotName}",
+          "priority": 100,
+          "response_profile": "migration",
+          "version": "11.1.2.3.600"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "list application snapshots",
+        "show artifact snapshots",
+        "get snapshot inventory"
+      ],
+      "category": "snapshots",
+      "effect": "read",
+      "id": "infra.snapshots.list",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/get_information_about_all_application_snapshots.html"
+      ],
+      "subcategory": "inventory",
+      "summary": "List application snapshots and repository artifacts",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-original",
+          "method": "GET",
+          "path": "/interop/rest/11.1.2.3.600/applicationsnapshots",
+          "priority": 100,
+          "response_profile": "migration",
+          "version": "11.1.2.3.600"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "rename application snapshot",
+        "rename artifact snapshot"
+      ],
+      "category": "snapshots",
+      "dry_run": "local-preview",
+      "effect": "update",
+      "id": "infra.snapshots.rename",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_rename_application_snapshot_v2.html"
+      ],
+      "subcategory": "rename",
+      "summary": "Rename an application snapshot",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "PUT",
+          "path": "/interop/rest/v2/snapshots/rename",
+          "priority": 200,
+          "required": [
+            "body.snapshotName",
+            "body.newSnapshotName"
+          ],
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    }
+  ],
+  "schema_version": "1.0",
+  "team": {
+    "description": "Workbook-defined Oracle EPM REST group for Planning, FreeForm, FCCS, TRCS, PCMCS, EPCMCS, ARCS, EDMCS",
+    "display_name": "Migration & Application Snapshots",
+    "id": "migration-application-snapshots"
+  }
+}

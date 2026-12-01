@@ -1,0 +1,4 @@
+interface:
+  display_name: "Oracle EPM Planning"
+  short_description: "Explore Planning data and find REST API contracts"
+  default_prompt: "Use $epm-planning to answer my Planning application question using shared Auth."

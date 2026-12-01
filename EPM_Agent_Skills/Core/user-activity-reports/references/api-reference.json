@@ -1,0 +1,337 @@
+{
+  "schema_version": "1.0",
+  "reference_type": "epm-user-activity-api-contracts",
+  "source_document": {
+    "file": "DIAG_REST_API_User_Guide.pdf",
+    "title": "DIAG REST API Reference: Access Logs / Activity Reports",
+    "date": "2026-10-06",
+    "sha256": "0ead060fd5703ae7e8b58299242095fc68f7a4919bbb5d46f49e99322ddfe2fa",
+    "public_documentation_urls": []
+  },
+  "common": {
+    "source_pages": [
+      1,
+      8,
+      9,
+      10
+    ],
+    "base_path": "/interop/rest/v2",
+    "method": "POST",
+    "effect": "read",
+    "request_content_type": "application/json",
+    "empty_request_body": {},
+    "permissions": {
+      "list": "file-list",
+      "content": "file-download"
+    },
+    "dates": {
+      "format": "RFC3339 with timezone offset (Z or +/-HH:MM)",
+      "bounds": "inclusive and independently optional",
+      "range_rule": "fromDate <= toDate",
+      "list_scope": "report timestamp",
+      "records_scope": "record Date and Time interpreted using associated Activity Report timezone"
+    },
+    "request_validation": {
+      "unknown_fields": "reject",
+      "null_field_values": "reject",
+      "invalid_types": "reject",
+      "empty_input": "send {}; server also accepts whole-body null or absent body",
+      "pagination": "not documented"
+    },
+    "identifiers": {
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "origin": "use IDs from the corresponding list API",
+      "namespaces": "accessLogId and reportId are separate",
+      "not_identifiers": [
+        "filename",
+        "repository path",
+        "storage URL",
+        "SUBID"
+      ],
+      "expiry": "retention expiry or identifier-secret changes may invalidate IDs"
+    },
+    "responses": {
+      "json_media_type": "application/json; optional UTF-8 charset",
+      "csv_media_type": "text/csv; charset=UTF-8",
+      "cache_headers": {
+        "Cache-Control": "no-store, private",
+        "Pragma": "no-cache",
+        "Expires": "0",
+        "X-Content-Type-Options": "nosniff"
+      }
+    },
+    "csv": {
+      "safety": "formula-leading field values prefixed with apostrophe",
+      "stored_file": "unchanged",
+      "size": "stored byte count may differ from response; quoting and line endings may differ",
+      "transfer": "chunked or container-computed Content-Length",
+      "streaming_failure": "parsing, output-limit or I/O failure can interrupt HTTP 200 after streaming starts; JSON error cannot then be guaranteed",
+      "verification": "require successful HTTP status, CSV Content-Type and completed stream; do not claim partial output is complete"
+    },
+    "errors": {
+      "media_type": "application/json, including CSV endpoints",
+      "envelope_fields": [
+        "status",
+        "details",
+        "message",
+        "type"
+      ],
+      "status": -1,
+      "authentication": "401/403 retain existing Interop error format",
+      "http_status": {
+        "400": "invalid body, parameter, timestamp, range or identifier",
+        "401": "missing or invalid authentication",
+        "403": "insufficient permission",
+        "404": "requested or latest artifact unavailable",
+        "405": "unsupported method; Allow lists supported methods",
+        "406": "unsupported Accept",
+        "415": "unsupported request Content-Type",
+        "500": "repository or content failure before streaming",
+        "503": "configured size or concurrency limit before streaming"
+      },
+      "type_prefixes": [
+        "EPM_ACCESS_LOG_",
+        "EPM_ACTIVITY_REPORT_",
+        "EPM_REST_"
+      ]
+    }
+  },
+  "apis": {
+    "infra.access-logs.list": {
+      "source_pages": [
+        2
+      ],
+      "path": "/interop/rest/v2/accesslogs/list",
+      "summary": "Lists Access Log metadata and opaque accessLogId values, optionally bounded by report timestamps and sorted asc or desc (default desc). Empty items means no matching logs.",
+      "permission": "file-list",
+      "accept": "application/json",
+      "parameters": {
+        "body.fromDate": {
+          "type": "string",
+          "required": false
+        },
+        "body.toDate": {
+          "type": "string",
+          "required": false
+        },
+        "body.sortOrder": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "default": "desc"
+        }
+      },
+      "response": {
+        "status": 0,
+        "items": "metadata array",
+        "links": "self",
+        "no_matches": "HTTP 200 with items: []",
+        "item_fields": [
+          "accessLogId",
+          "reportDate",
+          "displayName",
+          "fileName",
+          "lastModifiedTime",
+          "formattedLastModifiedTime",
+          "size"
+        ],
+        "size_type": "integer byte count",
+        "lastModifiedTime_unit": "epoch milliseconds"
+      },
+      "file_selection": {
+        "names": [
+          "ALR_<SUBID>_yyyy_MM_dd_HH_mm_ss.csv",
+          "access_log.csv"
+        ],
+        "precedence": "newest valid ALR file within a report directory wins over legacy access_log.csv"
+      }
+    },
+    "infra.access-logs.download": {
+      "source_pages": [
+        3
+      ],
+      "path": "/interop/rest/v2/accesslogs/{accessLogId}",
+      "summary": "Downloads the complete selected Access Log as spreadsheet-safe CSV using an opaque accessLogId from List Access Logs. Sends an empty JSON object.",
+      "permission": "file-download",
+      "accept": "text/csv",
+      "parameters": {
+        "path.accessLogId": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "response": {
+        "status": "HTTP 200",
+        "body": "complete logical CSV records",
+        "attachment_filename": "selected artifact filename"
+      }
+    },
+    "infra.access-logs.records": {
+      "source_pages": [
+        4
+      ],
+      "path": "/interop/rest/v2/accesslogs/records",
+      "summary": "Returns CSV records from one Access Log; omitting accessLogId selects the newest available CSV. Optional timestamp, user, status, URI, screen, action and object filters are combined with AND.",
+      "permission": "file-download",
+      "accept": "text/csv",
+      "parameters": {
+        "body.accessLogId": {
+          "type": "string",
+          "required": false
+        },
+        "body.fromDate": {
+          "type": "string",
+          "required": false
+        },
+        "body.toDate": {
+          "type": "string",
+          "required": false
+        },
+        "body.user": {
+          "type": "string",
+          "required": false
+        },
+        "body.uri": {
+          "type": "string",
+          "required": false
+        },
+        "body.screen": {
+          "type": "string",
+          "required": false
+        },
+        "body.action": {
+          "type": "string",
+          "required": false
+        },
+        "body.object": {
+          "type": "string",
+          "required": false
+        },
+        "body.status": {
+          "type": "integer",
+          "required": false,
+          "minimum": 100,
+          "maximum": 599
+        }
+      },
+      "selection": "one Access Log only; omitted accessLogId selects newest available CSV",
+      "filters": {
+        "combine": "AND",
+        "text": "exact, case-sensitive",
+        "uri": "includes query string"
+      },
+      "response": {
+        "status": "HTTP 200",
+        "body": "filtered CSV",
+        "attachment_filename": "access_log_records.csv",
+        "no_matches": "CSV header only",
+        "empty_input": "all records from newest available CSV"
+      }
+    },
+    "infra.activity-reports.list": {
+      "source_pages": [
+        5
+      ],
+      "path": "/interop/rest/v2/activityreports/list",
+      "summary": "Lists Activity Report metadata and opaque reportId values, optionally bounded by report timestamps and sorted asc or desc (default desc). The size field is a string byte count; no matches returns empty items.",
+      "permission": "file-list",
+      "accept": "application/json",
+      "parameters": {
+        "body.fromDate": {
+          "type": "string",
+          "required": false
+        },
+        "body.toDate": {
+          "type": "string",
+          "required": false
+        },
+        "body.sortOrder": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "default": "desc"
+        }
+      },
+      "response": {
+        "status": 0,
+        "items": "metadata array",
+        "links": "self",
+        "no_matches": "HTTP 200 with items: []",
+        "item_fields": [
+          "reportId",
+          "reportDate",
+          "displayName",
+          "lastModifiedTime",
+          "formattedLastModifiedTime",
+          "size"
+        ],
+        "size_type": "string byte count",
+        "lastModifiedTime_unit": "epoch milliseconds"
+      }
+    },
+    "infra.activity-reports.latest": {
+      "source_pages": [
+        6
+      ],
+      "path": "/interop/rest/v2/activityreports/latest",
+      "summary": "Returns the complete latest Activity Report JSON under items[].activityReport, selected by normalized reportDate. Sends an empty JSON object; HTTP 404 means no report is available.",
+      "permission": "file-download",
+      "accept": "application/json",
+      "parameters": {},
+      "response": {
+        "status": 0,
+        "items": [
+          {
+            "reportId": "opaque ID",
+            "reportDate": "report timestamp",
+            "displayName": "report display name",
+            "activityReport": "complete generated JSON object; properties vary by report"
+          }
+        ],
+        "links": [
+          "self",
+          "list"
+        ],
+        "unavailable": "HTTP 404"
+      },
+      "selection": "newest by normalized reportDate"
+    },
+    "infra.activity-reports.get": {
+      "source_pages": [
+        7
+      ],
+      "path": "/interop/rest/v2/activityreports/{reportId}",
+      "summary": "Returns the complete selected Activity Report JSON under items[].activityReport using a reportId from List Activity Reports. Sends an empty JSON object.",
+      "permission": "file-download",
+      "accept": "application/json",
+      "parameters": {
+        "path.reportId": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "response": {
+        "status": 0,
+        "items": [
+          {
+            "reportId": "opaque ID",
+            "reportDate": "report timestamp",
+            "displayName": "report display name",
+            "activityReport": "complete generated JSON object; properties vary by report"
+          }
+        ],
+        "links": [
+          "self",
+          "list"
+        ],
+        "unavailable": "HTTP 404"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "applicable_businesses": [
+    "Planning",
+    "FreeForm",
+    "FCCS",
+    "TRCS",
+    "PCMCS",
+    "EPCMCS",
+    "ARCS",
+    "NR",
+    "EDMCS"
+  ],
+  "executable_operation_count": 11,
+  "group_id": "files-object-storage-sftp",
+  "group_name": "Files, Object Storage & SFTP",
+  "note": "This documentation list mirrors the final workbook mapping. Only reviewed method-path contracts in operations.json are executable; version-discovery, deprecated, and superseded API pages omitted from the workbook are intentionally excluded.",
+  "oracle_documentation_urls": [
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/list_files_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/delete_files_v3.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/delete_folders_v3.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_copy_from_object_store_v3.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_copy_to_object_store_v3.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/upload.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/download.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_copy_file_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/copy_to_sftp.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/copy_from_sftp.html"
+  ],
+  "schema_version": "1.0",
+  "source": {
+    "address": "A10:K10",
+    "sheet": "Sheet1",
+    "workbook": "REST API Groups_Latest_With_AccessActivity.xlsx",
+    "workbook_sha256": "6bcf8320ff1debb74458e1b0cdf05071c08f42d9902776650df8489ba3649bdf"
+  }
+}

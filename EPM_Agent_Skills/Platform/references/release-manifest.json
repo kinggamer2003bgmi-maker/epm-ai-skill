@@ -1,0 +1,482 @@
+{
+  "package": "epm-planning",
+  "version": "0.1.15-shared-auth.3-rc.1",
+  "acceptance": "OFFLINE_INTEGRATION_TESTS_ONLY",
+  "files": [
+    {
+      "path": "Platform-SKILL.md",
+      "bytes": 2499,
+      "sha256": "c1f82653117b24ab7b3482952ef659853d410acead8bbee86fcba2a2d01f6e2f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3881,
+      "sha256": "61ab29da58da4d366fa102061aecb5fc6d82b80e69879aca41fb8a723889cd18"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "bytes": 222,
+      "sha256": "d7a14178f6efb888ad12ea36f388797b3cce5e1e8e1c389f6d84499d4b1b36c4"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 301,
+      "sha256": "193b433faedaacddbfd32990d75bdcbfd66dffca492e615ca610d17cb462b4c9"
+    },
+    {
+      "path": "package.json",
+      "bytes": 491,
+      "sha256": "79bf88c6649fb2978d27d8c2687b6aa8d4caa1cb314cc7448a5fb23fb35256f4"
+    },
+    {
+      "path": "references/DESIGN.md",
+      "bytes": 1346,
+      "sha256": "49442b6ca1756f2b98914ebc4803ed998b571e085d52d1236c1635c727406eb2"
+    },
+    {
+      "path": "references/HOST-INTEGRATION.md",
+      "bytes": 3091,
+      "sha256": "8f4a7c3b94da868f33424b2e7f729e9e5efd5712aebba651f8048555d81731b2"
+    },
+    {
+      "path": "references/RELEASE-POLICY.md",
+      "bytes": 1653,
+      "sha256": "e29ee148aea685073d13638c03b20d12d96e04c869b65582efd0f87cf1786774"
+    },
+    {
+      "path": "references/SUPPORT-RUNBOOK.md",
+      "bytes": 1081,
+      "sha256": "d9e179f157da42061175a0e42bbac1a977c079595ce7c789e6a0dc4d95f9c1aa"
+    },
+    {
+      "path": "references/VALIDATION.md",
+      "bytes": 1179,
+      "sha256": "cfabc5969853f7348d896dd7f3c9c688c3a15c0cb34920677a5367b763fd39fb"
+    },
+    {
+      "path": "references/direct-curl.md",
+      "bytes": 2025,
+      "sha256": "aa68f8f02e94ce4c164229761e7e7faef82e80f8d4894c3017b2a8c4493b046d"
+    },
+    {
+      "path": "references/examples/direct.mjs",
+      "bytes": 663,
+      "sha256": "8398ff2495b1dd492857754a57527f4f41d3f8f846a7a898912fd033dac6e802"
+    },
+    {
+      "path": "references/examples/provider.mjs",
+      "bytes": 701,
+      "sha256": "e0e8b665dececcbf4d936a72f45c87699ad610900e8eb92df35f8417edc81104"
+    },
+    {
+      "path": "references/planning-rest-workflow.md",
+      "bytes": 3987,
+      "sha256": "2049b50e3b12daf6dd005372efc7c8d9cb54dfed5aff543d009021178c037e62"
+    },
+    {
+      "path": "references/sbom.cdx.json",
+      "bytes": 517,
+      "sha256": "45e99c245f182286cb60cc376e67c3768afc4133e6e119d614bb8a6dfe2ff5a2"
+    },
+    {
+      "path": "references/specs/README.md",
+      "bytes": 1684,
+      "sha256": "9d6f068d9cda7361be05c67ea2891f95094995fe325273c3c44d1b2405460a30"
+    },
+    {
+      "path": "references/specs/endpoint-catalog.json",
+      "bytes": 418769,
+      "sha256": "1703540b3afd9ab77229b32a45bb6db0161864e7158f562c14d62b6c6ecc34cb"
+    },
+    {
+      "path": "references/specs/endpoint-index.md",
+      "bytes": 49338,
+      "sha256": "98fe22a721c7aef2f7f1211b4894c6e5bfad871c01558b82eb1e98b92b672568"
+    },
+    {
+      "path": "references/specs/epm-pbcs-applications-api.yaml",
+      "bytes": 238393,
+      "sha256": "759efbe2a72147ff763c53ba68168178a3de2b2418b404e16313b7d813fc5cf4"
+    },
+    {
+      "path": "references/specs/epm-pbcs-business-concepts-api.yaml",
+      "bytes": 67188,
+      "sha256": "d647e304130d8b0463830b86966a7ccb825d25ac0559f8f35e04ee0c051e0ce0"
+    },
+    {
+      "path": "references/specs/epm-pbcs-calcmgr-artifacts-api.yaml",
+      "bytes": 42468,
+      "sha256": "45570c02df7cc20c7a82a1e65e0b2b8837aa2d45f9efa482c87d88e2ce0509cb"
+    },
+    {
+      "path": "references/specs/epm-pbcs-createapplication-api.yaml",
+      "bytes": 47306,
+      "sha256": "5000c92859f4c9e6621f88be2032a33bcbfd2e41544cb4243c5a8caa8e3a243c"
+    },
+    {
+      "path": "references/specs/epm-pbcs-deleteapplication-api.yaml",
+      "bytes": 2138,
+      "sha256": "29209000d2965c8e023247282c55dfbecfc380f09c4fda920d70257a6a314481"
+    },
+    {
+      "path": "references/specs/epm-pbcs-dimension-api.yaml",
+      "bytes": 66702,
+      "sha256": "4f1e859fdc5c74ee3f145b41e8006178b122b3205c701f1b87491fa8460b2de7"
+    },
+    {
+      "path": "references/specs/epm-pbcs-dimensions-api.yaml",
+      "bytes": 45673,
+      "sha256": "006e7bfa1c8a4e3367b8562c86dfd2558200807cc59410dfd855c3eab1c536b0"
+    },
+    {
+      "path": "references/specs/epm-pbcs-insights-api.yaml",
+      "bytes": 84799,
+      "sha256": "77fb4e9beeb8a180f56c31ab069044b710beb448a50d39b32e648aa6148b3ac9"
+    },
+    {
+      "path": "references/specs/epm-pbcs-ipm-calendar-api.yaml",
+      "bytes": 16495,
+      "sha256": "b65b3d0f49e500439021e0bf920f6eb56b73ecc8b368f1af2c92b165c2a7a009"
+    },
+    {
+      "path": "references/specs/epm-pbcs-jobs-api.yaml",
+      "bytes": 26744,
+      "sha256": "190c0289f037933c6231ae31514304205bd1bdb41e81ac8ebb8ed9ced4e47088"
+    },
+    {
+      "path": "references/specs/epm-pbcs-objects-api.yaml",
+      "bytes": 18962,
+      "sha256": "59e98f964da546905a8cbc34d28d6ae82687d7fc4714323e72409c6279ece211"
+    },
+    {
+      "path": "references/specs/epm-pbcs-planning-units-api.yaml",
+      "bytes": 35157,
+      "sha256": "2383c821796a7d4dbbce7054a91cba9e82088ea00fa970627f748948e54d921b"
+    },
+    {
+      "path": "references/specs/epm-pbcs-plantypes-api.yaml",
+      "bytes": 49058,
+      "sha256": "cd6a822231d39bdaa56d8824f6ed4727bbadc59da8d64325bc517e08c4dbb2f9"
+    },
+    {
+      "path": "references/specs/epm-pbcs-semantic-foundation-api.yaml",
+      "bytes": 57390,
+      "sha256": "17145ac113042cba0151114bc2d8128b3fbf00e7d3636bd79e3001145f3c4752"
+    },
+    {
+      "path": "references/specs/epm-pbcs-service-connections-api.yaml",
+      "bytes": 26921,
+      "sha256": "84c742606d64fa1da88da4fd3c461626f9a858f8b2f03d43ac830b674b2ae7c2"
+    },
+    {
+      "path": "references/specs/epm-pbcs-signals-api.yaml",
+      "bytes": 39753,
+      "sha256": "12eef0ee713b7b6352d746a8befeefc663fb23248059304dfd349597b7247384"
+    },
+    {
+      "path": "references/specs/epm-pbcs-substitution-variables-api.yaml",
+      "bytes": 24373,
+      "sha256": "991cc0618f97a0324823d0042fd553de3eb557aaa17dd842503c0a9a88596399"
+    },
+    {
+      "path": "references/specs/epm-pbcs-user-preferences-api.yaml",
+      "bytes": 51872,
+      "sha256": "96664f410c443aa175d5f226c699db91d363fb3f320d32fd01aabd0aee268017"
+    },
+    {
+      "path": "references/specs/epm-pbcs-user-variable-definitions-api.yaml",
+      "bytes": 18652,
+      "sha256": "1dbd157a05f039672fd2d18a535f53354296b0f68f5dd5ce92dede56e6353b7e"
+    },
+    {
+      "path": "references/specs/epm-pbcs-user-variable-values-api.yaml",
+      "bytes": 15258,
+      "sha256": "3c92acc4eb1ff270a293e0d7da68ff425b22f298c16223f7b4c18b014363c309"
+    },
+    {
+      "path": "references/specs/epm-pbcs-users-api.yaml",
+      "bytes": 25693,
+      "sha256": "ad782f8f60c5c90a856f9dc34a3e39e5cbb163a9f8bf72ebadcd2b4f629925d8"
+    },
+    {
+      "path": "scripts/archive.js",
+      "bytes": 4011,
+      "sha256": "581fd0de6bfbfa0101028f44a572084b8f91c5c9b6e12d407a394a9432838c33"
+    },
+    {
+      "path": "scripts/doctor.js",
+      "bytes": 605,
+      "sha256": "73030b0a7b16ac8d189f22f14d8cb97d5f6f488cb5f7fdb509f7252193b56f5d"
+    },
+    {
+      "path": "scripts/epm_planning.js",
+      "bytes": 7777,
+      "sha256": "fdb7c87664c113e54bfaccccd504533ccfb47ea71d1c559b55bfd9fc3f3ea546"
+    },
+    {
+      "path": "scripts/epm_planning_core/auth_bridge.js",
+      "bytes": 2781,
+      "sha256": "b1f4b4677a085e900ca73130e4a7c2063cdad672d9621f3d23a03ba7140f0d36"
+    },
+    {
+      "path": "scripts/epm_planning_core/config.js",
+      "bytes": 588,
+      "sha256": "da233e71d524140c21898957ae6da1d667040c18948443f2513375c40cacce33"
+    },
+    {
+      "path": "scripts/epm_planning_core/connection-binding.js",
+      "bytes": 5146,
+      "sha256": "421c81817c5ca07cee4153c213983bfe30db4e764fe40ed0d604874883cb5c00"
+    },
+    {
+      "path": "scripts/epm_planning_core/context.js",
+      "bytes": 1583,
+      "sha256": "d40fb9b69ca4d155c794cd2779aa30589048658720aa5fd963eb0407cacc8611"
+    },
+    {
+      "path": "scripts/epm_planning_core/contract-generation.js",
+      "bytes": 5773,
+      "sha256": "e1b91ccc3f7c68419aa2f6d2d2cc4a50dc855101c42210dc4dac9cf9130087ad"
+    },
+    {
+      "path": "scripts/epm_planning_core/epm.js",
+      "bytes": 22509,
+      "sha256": "02c29e8c7be361793a1a5ab00143baa5557b19e4e44594691a39d7a60bf170fd"
+    },
+    {
+      "path": "scripts/epm_planning_core/exploration-performance.js",
+      "bytes": 9422,
+      "sha256": "f0577aaf4468e65af4fb20e8c45ea11796b19d234b284cce690df88201717fe4"
+    },
+    {
+      "path": "scripts/epm_planning_core/exploration-tools.js",
+      "bytes": 15047,
+      "sha256": "c326e52948231598cb9a3f4812d54b9519592020433f1256eb497f343a8cbd0d"
+    },
+    {
+      "path": "scripts/epm_planning_core/export-data.js",
+      "bytes": 4179,
+      "sha256": "59f3d9f2a41b491d3b77519a69cd28e1acead3979d873301711516646dc2bd7e"
+    },
+    {
+      "path": "scripts/epm_planning_core/form-context.js",
+      "bytes": 1971,
+      "sha256": "75f7d741daffd7918f3dad0ce0824dc81c17c6cd963b694d52dc7f97682cc6c3"
+    },
+    {
+      "path": "scripts/epm_planning_core/form-data.js",
+      "bytes": 4829,
+      "sha256": "fe94df37b7892bad170cdfede27ef5a9fa96323f8745277e062f44f30c391728"
+    },
+    {
+      "path": "scripts/epm_planning_core/form-patch.js",
+      "bytes": 1345,
+      "sha256": "051a6ed5a36999fb9998b0453241ee545d970ae45358431c77df789033c592d7"
+    },
+    {
+      "path": "scripts/epm_planning_core/guidance.js",
+      "bytes": 9235,
+      "sha256": "5afb1a0c559a9eba95553bba75291fa7620920ffc29715bcb0bc899eec605d58"
+    },
+    {
+      "path": "scripts/epm_planning_core/host-connections.js",
+      "bytes": 13140,
+      "sha256": "928e4e1c2d5aa1ca7a00d80440af735576065e715e9eca011a51e32c6950a3ad"
+    },
+    {
+      "path": "scripts/epm_planning_core/index.js",
+      "bytes": 18783,
+      "sha256": "c2e3c7311102fae71395c5ec820f25acd426b4a6edb9a5bc5f1787b3ce379ad9"
+    },
+    {
+      "path": "scripts/epm_planning_core/input-schema.js",
+      "bytes": 10721,
+      "sha256": "4aa9a195f55593d6ed1c68121149ae43f4610276d7fca3cb39ea159c5d2076be"
+    },
+    {
+      "path": "scripts/epm_planning_core/member-search.js",
+      "bytes": 4501,
+      "sha256": "6d0fc4fd0549e2d1a8722fdd597c70327d6613afb908be6974d3cdbb7d2888bd"
+    },
+    {
+      "path": "scripts/epm_planning_core/operation-policy.js",
+      "bytes": 8202,
+      "sha256": "02c2932f8114049e231c8e8bab563ec6a5f3aefb17219d30c361e3a46b39ec56"
+    },
+    {
+      "path": "scripts/epm_planning_core/operations.js",
+      "bytes": 76013,
+      "sha256": "ba4bd3c75cce577da78a88ad24909d5ccb2d0353f8e32fedf6407cf1063f9fc1"
+    },
+    {
+      "path": "scripts/epm_planning_core/output-files.js",
+      "bytes": 4295,
+      "sha256": "9ac828f7db55b689443d0886e24ac0319d076e05ba9816f1f9f7ad7e1981a9ae"
+    },
+    {
+      "path": "scripts/epm_planning_core/performance-benchmark.js",
+      "bytes": 2835,
+      "sha256": "a58a3013956069d7fe9936dbcb2e91a16081d542a656fded0a9ff688f447fe29"
+    },
+    {
+      "path": "scripts/epm_planning_core/public-errors.js",
+      "bytes": 7543,
+      "sha256": "a4f4ce1496e6640fad68a02312e4e122b6d21936b33c32bb2bbf8d6237a26074"
+    },
+    {
+      "path": "scripts/epm_planning_core/registry.js",
+      "bytes": 2442,
+      "sha256": "90668d10de5da594af44665d353ca1eebe2eef9523d104bad07092bbcfb5e2ae"
+    },
+    {
+      "path": "scripts/epm_planning_core/request-context.js",
+      "bytes": 1979,
+      "sha256": "990d590074d576027da6e8cf3c6733b0791418dc91ec796144f119c7f8f4fbb3"
+    },
+    {
+      "path": "scripts/epm_planning_core/request-deadline.js",
+      "bytes": 4164,
+      "sha256": "8d887c2b4d5891880f875fab6c7c8b88e1b71ffa7fba62d359d017c48ee5cb97"
+    },
+    {
+      "path": "scripts/epm_planning_core/response-limits.js",
+      "bytes": 1046,
+      "sha256": "c8d68d1a78309cb729e24688d76475478f066fd4aa06962feeb04f8ddada67a8"
+    },
+    {
+      "path": "scripts/epm_planning_core/rest-connection.js",
+      "bytes": 227,
+      "sha256": "42dc41228f5f943416e079c0afd107f8fa2a82e675fd5250aac3e09261aef9f3"
+    },
+    {
+      "path": "scripts/epm_planning_core/runtime-capabilities.js",
+      "bytes": 1290,
+      "sha256": "0f2064df15ac292b0d90d0d07cb1be19beb1e98b8f5f023c58b77be67f2f679f"
+    },
+    {
+      "path": "scripts/epm_planning_core/runtime.js",
+      "bytes": 545,
+      "sha256": "27d3d0011fb586438a030007661717e5c19977492beeec91f8ea271d86c736fa"
+    },
+    {
+      "path": "scripts/epm_planning_core/timings.js",
+      "bytes": 1986,
+      "sha256": "9588f3ee77a0976db5c8b7e9a8f4f914fa808a68fad3d9dea41ff64c2ef9675c"
+    },
+    {
+      "path": "scripts/run-library.mjs",
+      "bytes": 5772,
+      "sha256": "11cabd0d05e995b6a154ca2a6dc57804ac88d2678fa23f17dbb3344093545938"
+    },
+    {
+      "path": "scripts/run-planning-rest.mjs",
+      "bytes": 14244,
+      "sha256": "018fe0067445d4a26be9ce094e324a9e21c26dd75a92cbb24e3c23b9c34a2f4a"
+    },
+    {
+      "path": "scripts/verify-release.js",
+      "bytes": 3492,
+      "sha256": "00d33251567a1373a4851f0296f06a0adc26cccfe25d00d41cf766128991cb62"
+    },
+    {
+      "path": "skills/data-exploration/WORKFLOW.md",
+      "bytes": 30255,
+      "sha256": "a88936b912b249828139e0104e90943088cd9762f53a599c300ef7c170e9915e"
+    },
+    {
+      "path": "skills/data-exploration/agents/openai.yaml",
+      "bytes": 226,
+      "sha256": "e1f3663292488b2c080cb63415c619de1d509e8560e3aceed9cec9ed97be9a21"
+    },
+    {
+      "path": "skills/data-exploration/references/answer-shape-selection.md",
+      "bytes": 4183,
+      "sha256": "11dbdeb0ea1127ccf85759447fdd024873b611f63c9d877f9a57e32186fc1968"
+    },
+    {
+      "path": "skills/data-exploration/references/business-concepts-operations.md",
+      "bytes": 8040,
+      "sha256": "73c32328c9e4ec0450ead78e3f14e712b51c67772fc70124847f6ddf6ffea27c"
+    },
+    {
+      "path": "skills/data-exploration/references/business-context.md",
+      "bytes": 8768,
+      "sha256": "7dc571694e45c588980d6db2da5f4f07ad2013b851d5260f5c38d33eb67df487"
+    },
+    {
+      "path": "skills/data-exploration/references/checksums.sha256",
+      "bytes": 1805,
+      "sha256": "96df03f746d73ca91d27fe0ca965c3f44928acbdec1384a1955a73d46abd1d05"
+    },
+    {
+      "path": "skills/data-exploration/references/client-access-boundary.md",
+      "bytes": 1175,
+      "sha256": "93d3ee6927c9f3c5010b889c558f88c522cc49bef38ebd13dfca22f7d27dba18"
+    },
+    {
+      "path": "skills/data-exploration/references/client-library-contract.md",
+      "bytes": 23880,
+      "sha256": "57d19857c6a695fef16916d7980e932eea13a6ef4e73e688b3d4b99374302ef2"
+    },
+    {
+      "path": "skills/data-exploration/references/functional-contract.md",
+      "bytes": 4622,
+      "sha256": "fcd2c0903249d5f185a7c346bcbda8b571039fecd8a99c3a29edaea1be8c1f4f"
+    },
+    {
+      "path": "skills/data-exploration/references/host-packaging.md",
+      "bytes": 1128,
+      "sha256": "d38fdc1a3500bbfe023207fddc79fa9403017a35604858dacb53169982ecfa05"
+    },
+    {
+      "path": "skills/data-exploration/references/local-library-launch.md",
+      "bytes": 1829,
+      "sha256": "893437b7763ffcd98a0bacb37ee183735ec9e9d5b5ae185600c3ad6c1ba113ba"
+    },
+    {
+      "path": "skills/data-exploration/references/manifest.json",
+      "bytes": 682,
+      "sha256": "e0a0a48856dbac09e5f08792ad521591089fb352a80681210112354ca81e737d"
+    },
+    {
+      "path": "skills/data-exploration/references/member-search-and-hierarchy-contract.md",
+      "bytes": 7557,
+      "sha256": "811ec674610f39976eac03d532ecb10d29669347aa96d84e593b49b1c6ff78ae"
+    },
+    {
+      "path": "skills/data-exploration/references/performance-and-benchmarking.md",
+      "bytes": 15022,
+      "sha256": "f74e02a7c491aaae36844f150d0e9094194ccaa1a92784f336c96b9141ae37d3"
+    },
+    {
+      "path": "skills/data-exploration/references/release-manifest.json",
+      "bytes": 3357,
+      "sha256": "179ac7fc3a8f808bdb651c0fc01214c1123b561082918e41fd0eb47d8f638dce"
+    },
+    {
+      "path": "skills/data-exploration/references/release-metadata.md",
+      "bytes": 947,
+      "sha256": "910b1c42be45e4c401596d8ccdcb03225b8f7ccbd8cc47dd9b216d3a6f120e0f"
+    },
+    {
+      "path": "skills/data-exploration/references/result-contract.md",
+      "bytes": 16052,
+      "sha256": "2904d6faffb7c545bcd8c0546b5ce6b2d78b8ae43bc2527e08aebdb73d6eb6e2"
+    },
+    {
+      "path": "skills/data-exploration/references/semantic-and-data-workflow.md",
+      "bytes": 21587,
+      "sha256": "b57c8ea82fe45bb030e102257a42a0f7e6e56cfc3f0ff3831d4a91b266cda1e7"
+    },
+    {
+      "path": "skills/data-exploration/references/semantic-reasoning-and-calculations.md",
+      "bytes": 4856,
+      "sha256": "86742ffa773fa7e2fcba2ce4232915a3f7090855841e68388280aa0c25579248"
+    },
+    {
+      "path": "skills/data-exploration/references/slice-resolution.md",
+      "bytes": 5276,
+      "sha256": "01ad6ac26c5ab51986a33861e7fdb8faf649fde268db5141ed8a7276798780fd"
+    }
+  ]
+}

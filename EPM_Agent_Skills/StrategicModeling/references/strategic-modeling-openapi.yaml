@@ -1,0 +1,3664 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Strategic Modeling external REST API \u2014 source snapshot release/26.11",
+    "version": "v1",
+    "description": "Derived from active registered JAX-RS resources and Java DTO getters. Only implemented external routes are included. Source audit, not a runtime certification. Authentication is supplied by the Planning deployment; no Basic/Bearer scheme is inferred. Enum lists show canonical request values unless described otherwise. Error bodies differ between the filter and registered exception mappers and are deliberately not given an invented common schema. Customer reference: developer-local checkout paths removed; operation contracts unchanged. Inclusion does not imply every operation is enabled by the SM skill."
+  },
+  "servers": [
+    {
+      "url": "/HyperionPlanning/rest/sm",
+      "description": "weblogic.xml context-root HyperionPlanning + web.xml servlet mapping /rest/sm/*"
+    }
+  ],
+  "x-source-revisions": {
+    "strategicmodeling": {
+      "branch": "release/26.11",
+      "commit": "7378810a0e70904ee9a07837dffef97690211a73",
+      "external-directory-dirty": false
+    },
+    "pbcs": {
+      "ref": "release/26.11",
+      "commit": "a08ad9052fa9e0cdef12000bd15ec48a3ea74384"
+    }
+  },
+  "x-deployment-evidence": [
+    "pbcs:planning/web/WEB-INF/web.xml:195-200 filter and mapping",
+    "pbcs:planning/web/WEB-INF/web.xml:409-418 REST application and servlet mapping",
+    "pbcs:planning/web/WEB-INF/weblogic.xml:112 context-root",
+    "external/rest/StrategicModelingRestApplication.java registers StrategicModelingRestResource",
+    "external/rest/StrategicModelingRestResource.java v1/applications/{application} locator"
+  ],
+  "x-excluded-commented-routes": [
+    "GET models/{model}/fundingoptions",
+    "GET models/{model}/fundingoptions/details",
+    "POST models/{model}/fundingoptions/revolvingdebt",
+    "GET models/{model}/accounts/{account}/inputs"
+  ],
+  "paths": {
+    "/v1/applications/{application}/models": {
+      "get": {
+        "operationId": "StrategicModeling_getModels",
+        "summary": "Get models",
+        "tags": [
+          "Application"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100,
+              "minimum": 1
+            },
+            "description": "Requested page size. Server caps effective size at 200."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtifactSummaryResponseCollection"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/StrategicModelingRestResourceV1.java",
+          "method": "getModels",
+          "line": 50
+        }
+      }
+    },
+    "/v1/applications/{application}/rollups": {
+      "get": {
+        "operationId": "StrategicModeling_getRollups",
+        "summary": "Get rollups",
+        "tags": [
+          "Application"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100,
+              "minimum": 1
+            },
+            "description": "Requested page size. Server caps effective size at 200."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtifactSummaryResponseCollection"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/StrategicModelingRestResourceV1.java",
+          "method": "getRollups",
+          "line": 80
+        }
+      }
+    },
+    "/v1/applications/{application}/templates": {
+      "get": {
+        "operationId": "StrategicModeling_getTemplates",
+        "summary": "Get templates",
+        "tags": [
+          "Application"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100,
+              "minimum": 1
+            },
+            "description": "Requested page size. Server caps effective size at 200."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtifactSummaryResponseCollection"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/StrategicModelingRestResourceV1.java",
+          "method": "getTemplates",
+          "line": 114
+        }
+      }
+    },
+    "/v1/applications/{application}/models/{model}": {
+      "get": {
+        "operationId": "Model_getModelProperties",
+        "summary": "Get model properties",
+        "tags": [
+          "Models"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated field names; parser trims and lowercases tokens. Response can omit unselected fields."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFModelPropertiesResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ModelRestResourceV1.java",
+          "method": "getModelProperties",
+          "line": 95
+        }
+      }
+    },
+    "/v1/applications/{application}/models/{model}/accounts": {
+      "get": {
+        "operationId": "Model_getAccounts",
+        "summary": "Get accounts",
+        "tags": [
+          "Models"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "JSON object with accounts: array of account strings. URL-encode the JSON. Without q, lists accounts; with q and no pagination arguments, uses an unpaged collection."
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated field names; parser trims and lowercases tokens. Response can omit unselected fields."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100,
+              "minimum": 1
+            },
+            "description": "Requested page size. Server caps effective size at 200."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFAccountDetailResponseCollection"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ModelRestResourceV1.java",
+          "method": "getAccounts",
+          "line": 123
+        }
+      }
+    },
+    "/v1/applications/{application}/models/{model}/accounts/{account}": {
+      "get": {
+        "operationId": "Model_getAccountDetail",
+        "summary": "Get account detail",
+        "tags": [
+          "Models"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "account",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated field names; parser trims and lowercases tokens. Response can omit unselected fields."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFAccountDetailResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ModelRestResourceV1.java",
+          "method": "getAccountDetail",
+          "line": 163
+        }
+      }
+    },
+    "/v1/applications/{application}/models/{model}/accounts/{account}/audittrail": {
+      "get": {
+        "operationId": "Model_getAuditTrail",
+        "summary": "Get audit trail",
+        "tags": [
+          "Models"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "account",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "scenario",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "zeroSuppress",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFAuditTrailBasicResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ModelRestResourceV1.java",
+          "method": "getAuditTrail",
+          "line": 183
+        }
+      }
+    },
+    "/v1/applications/{application}/models/{model}/action/calculate": {
+      "post": {
+        "operationId": "Model_calculateScenario",
+        "summary": "Calculate scenario",
+        "tags": [
+          "Models"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Completed; no response body."
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ModelRestResourceV1.java",
+          "method": "calculateScenario",
+          "line": 206
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HSFCalculateActionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/applications/{application}/models/{model}/action/goalseek": {
+      "post": {
+        "operationId": "Model_executeGoalSeek",
+        "summary": "Execute goal seek",
+        "tags": [
+          "Models"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFGoalSeekResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ModelRestResourceV1.java",
+          "method": "executeGoalSeek",
+          "line": 223
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HSFGoalSeekRequest"
+              }
+            }
+          }
+        },
+        "description": "Runs on OPEN_AS_COPY and returns proposed changes without saving the model. Nonconvergence returns HTTP 200 with converged=false and message. There is no importDataSliceParams property in the implemented response DTO, despite a stale resource comment."
+      }
+    },
+    "/v1/applications/{application}/models/{model}/customdimensions": {
+      "get": {
+        "operationId": "Model_getCustomDimensions",
+        "summary": "Get custom dimensions",
+        "tags": [
+          "Models"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional JSON object with account: string. Without q returns dimensions; with q returns dimensions and dimensional account members associated with that account."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100,
+              "minimum": 1
+            },
+            "description": "Requested page size. Server caps effective size at 200."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ArtifactSummaryResponseCollection"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HSFAccountDimensionDetailResponse"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ModelRestResourceV1.java",
+          "method": "getCustomDimensions",
+          "line": 235
+        }
+      }
+    },
+    "/v1/applications/{application}/models/{model}/customdimensions/{dimension}": {
+      "get": {
+        "operationId": "Model_getCustomDimensionDetail",
+        "summary": "Get custom dimension detail",
+        "tags": [
+          "Models"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dimension",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100,
+              "minimum": 1
+            },
+            "description": "Requested page size. Server caps effective size at 200."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFDimensionDetail"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ModelRestResourceV1.java",
+          "method": "getCustomDimensionDetail",
+          "line": 260
+        }
+      }
+    },
+    "/v1/applications/{application}/models/{model}/periods": {
+      "get": {
+        "operationId": "Model_getTimePeriods",
+        "summary": "Get time periods",
+        "tags": [
+          "Models"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated field names; parser trims and lowercases tokens. Response can omit unselected fields."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100,
+              "minimum": 1
+            },
+            "description": "Requested page size. Server caps effective size at 200."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFPeriodDetailResponseCollection"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ModelRestResourceV1.java",
+          "method": "getTimePeriods",
+          "line": 277
+        }
+      }
+    },
+    "/v1/applications/{application}/models/{model}/periods/{period}": {
+      "get": {
+        "operationId": "Model_getTimePeriodDetail",
+        "summary": "Get time period detail",
+        "tags": [
+          "Models"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "period",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated field names; parser trims and lowercases tokens. Response can omit unselected fields."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFPeriodDetailResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ModelRestResourceV1.java",
+          "method": "getTimePeriodDetail",
+          "line": 291
+        }
+      }
+    },
+    "/v1/applications/{application}/models/{model}/reports": {
+      "get": {
+        "operationId": "Model_getReports",
+        "summary": "Get reports",
+        "tags": [
+          "Models"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100,
+              "minimum": 1
+            },
+            "description": "Requested page size. Server caps effective size at 200."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtifactSummaryResponseCollection"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ModelRestResourceV1.java",
+          "method": "getReports",
+          "line": 304
+        }
+      }
+    },
+    "/v1/applications/{application}/models/{model}/reports/{report}": {
+      "get": {
+        "operationId": "Model_getReportData",
+        "summary": "Get report data",
+        "tags": [
+          "Models"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "report",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFReportResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ModelRestResourceV1.java",
+          "method": "getReportData",
+          "line": 316
+        }
+      }
+    },
+    "/v1/applications/{application}/models/{model}/scenarios": {
+      "get": {
+        "operationId": "Model_getScenarios",
+        "summary": "Get scenarios",
+        "tags": [
+          "Models"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated field names; parser trims and lowercases tokens. Response can omit unselected fields."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100,
+              "minimum": 1
+            },
+            "description": "Requested page size. Server caps effective size at 200."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFScenarioDetailResponseCollection"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ModelRestResourceV1.java",
+          "method": "getScenarios",
+          "line": 335
+        }
+      },
+      "post": {
+        "operationId": "Model_createScenario",
+        "summary": "Create scenario",
+        "tags": [
+          "Models"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtifactSummaryResponse"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Created resource URL."
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ModelRestResourceV1.java",
+          "method": "createScenario",
+          "line": 347
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HSFScenarioPropertiesRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/applications/{application}/models/{model}/scenarios/{scenario}": {
+      "get": {
+        "operationId": "Model_getScenario",
+        "summary": "Get scenario",
+        "tags": [
+          "Models"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "scenario",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated field names; parser trims and lowercases tokens. Response can omit unselected fields."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFScenarioDetailResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ModelRestResourceV1.java",
+          "method": "getScenario",
+          "line": 362
+        }
+      },
+      "patch": {
+        "operationId": "Model_updateScenario",
+        "summary": "Update scenario",
+        "tags": [
+          "Models"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "scenario",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFScenarioDetailResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ModelRestResourceV1.java",
+          "method": "updateScenario",
+          "line": 375
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HSFUpdateScenarioRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "Model_deleteScenario",
+        "summary": "Delete scenario",
+        "tags": [
+          "Models"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "scenario",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Completed; no response body."
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ModelRestResourceV1.java",
+          "method": "deleteScenario",
+          "line": 386
+        }
+      }
+    },
+    "/v1/applications/{application}/models/{model}/values": {
+      "get": {
+        "operationId": "Model_getAccountValues",
+        "summary": "Get account values",
+        "tags": [
+          "Models"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Required JSON object with nonempty accounts and scenarios arrays. Optional periods array; omitted/empty selects all linear periods. URL-encode the JSON."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFAccountValuesResponseCollection"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ModelRestResourceV1.java",
+          "method": "getAccountValues",
+          "line": 398
+        }
+      }
+    },
+    "/v1/applications/{application}/models/{model}/exportdataslice": {
+      "post": {
+        "operationId": "Model_exportDataSlice",
+        "summary": "Export data slice",
+        "tags": [
+          "Models"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HspRestDataGrid"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ModelRestResourceV1.java",
+          "method": "exportDataSlice",
+          "line": 432
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HSFExportDataSliceRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/applications/{application}/models/{model}/importdataslice": {
+      "post": {
+        "operationId": "Model_importDataSlice",
+        "summary": "Import data slice",
+        "tags": [
+          "Models"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFImportDataSliceResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ModelRestResourceV1.java",
+          "method": "importDataSlice",
+          "line": 450
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HSFImportDataSliceRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/applications/{application}/rollups/{rollup}": {
+      "get": {
+        "operationId": "ScenarioRollup_getRollupInfo",
+        "summary": "Get rollup info",
+        "tags": [
+          "Rollups"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rollup",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFRollupInfoResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ScenarioRollupRestResourceV1.java",
+          "method": "getRollupInfo",
+          "line": 73
+        }
+      }
+    },
+    "/v1/applications/{application}/rollups/{rollup}/businesscases": {
+      "get": {
+        "operationId": "ScenarioRollup_getBusinessCases",
+        "summary": "Get business cases",
+        "tags": [
+          "Rollups"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rollup",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100,
+              "minimum": 1
+            },
+            "description": "Requested page size. Server caps effective size at 200."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFBusinessCaseResponseCollection"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ScenarioRollupRestResourceV1.java",
+          "method": "getBusinessCases",
+          "line": 93
+        }
+      },
+      "post": {
+        "operationId": "ScenarioRollup_addBusinessCase",
+        "summary": "Add business case",
+        "tags": [
+          "Rollups"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rollup",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFBusinessCaseResponse"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Created resource URL."
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ScenarioRollupRestResourceV1.java",
+          "method": "addBusinessCase",
+          "line": 156
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HSFAddBusinessCaseRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/applications/{application}/rollups/{rollup}/businesscases/{businesscase}": {
+      "get": {
+        "operationId": "ScenarioRollup_getBusinessCase",
+        "summary": "Get business case",
+        "tags": [
+          "Rollups"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rollup",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "businesscase",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFBusinessCaseResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ScenarioRollupRestResourceV1.java",
+          "method": "getBusinessCase",
+          "line": 114
+        }
+      },
+      "delete": {
+        "operationId": "ScenarioRollup_deleteBusinessCase",
+        "summary": "Delete business case",
+        "tags": [
+          "Rollups"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rollup",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "businesscase",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Completed; no response body."
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ScenarioRollupRestResourceV1.java",
+          "method": "deleteBusinessCase",
+          "line": 177
+        }
+      }
+    },
+    "/v1/applications/{application}/rollups/{rollup}/status": {
+      "get": {
+        "operationId": "ScenarioRollup_getStatus",
+        "summary": "Get status",
+        "tags": [
+          "Rollups"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rollup",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Defaults to the root model."
+          },
+          {
+            "name": "businessCase",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Defaults to the active business case."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFRollupStatusResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ScenarioRollupRestResourceV1.java",
+          "method": "getStatus",
+          "line": 135
+        }
+      }
+    },
+    "/v1/applications/{application}/rollups/{rollup}/action/run": {
+      "post": {
+        "operationId": "ScenarioRollup_executeRollup",
+        "summary": "Execute rollup",
+        "tags": [
+          "Rollups"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rollup",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Rollup job accepted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFExecuteRollupResponse"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Planning v3 application job URL; this is not an SM route."
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/ScenarioRollupRestResourceV1.java",
+          "method": "executeRollup",
+          "line": 194
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HSFExecuteRollupRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/applications/{application}/templates/{template}": {
+      "get": {
+        "operationId": "Template_getProperties",
+        "summary": "Get properties",
+        "tags": [
+          "Templates"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "template",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated field names; parser trims and lowercases tokens. Response can omit unselected fields."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFModelPropertiesResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/TemplateRestResourceV1.java",
+          "method": "getProperties",
+          "line": 59
+        }
+      }
+    },
+    "/v1/applications/{application}/templates/{template}/accounts": {
+      "get": {
+        "operationId": "Template_getAccounts",
+        "summary": "Get accounts",
+        "tags": [
+          "Templates"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "template",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "JSON object with accounts: array of account strings. URL-encode the JSON. Without q, lists accounts; with q and no pagination arguments, uses an unpaged collection."
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated field names; parser trims and lowercases tokens. Response can omit unselected fields."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100,
+              "minimum": 1
+            },
+            "description": "Requested page size. Server caps effective size at 200."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFAccountDetailResponseCollection"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/TemplateRestResourceV1.java",
+          "method": "getAccounts",
+          "line": 79
+        }
+      }
+    },
+    "/v1/applications/{application}/templates/{template}/accounts/{account}": {
+      "get": {
+        "operationId": "Template_getAccountDetail",
+        "summary": "Get account detail",
+        "tags": [
+          "Templates"
+        ],
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "template",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "account",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated field names; parser trims and lowercases tokens. Response can omit unselected fields."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HSFAccountDetailResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error from Planning authentication, SM-enabled filter, validation, or registered exception mapper. Status and body depend on the failure; no single error schema is asserted."
+          }
+        },
+        "x-source": {
+          "file": "rest/v1/TemplateRestResourceV1.java",
+          "method": "getAccountDetail",
+          "line": 115
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "EPMLink": {
+        "type": "object",
+        "properties": {
+          "href": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "rel": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": {}
+          }
+        },
+        "x-source": "pbcs:planning/epm_rest_common/oracle/apps/epm/rest/common/representations/EPMLink.java"
+      },
+      "ArtifactSummaryResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/ArtifactSummaryResponse.java"
+      },
+      "HSFAccountDetailResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "accountType": {
+            "type": "string"
+          },
+          "dataType": {
+            "type": "string"
+          },
+          "valueStorageType": {
+            "type": "string"
+          },
+          "aggregationType": {
+            "type": "string"
+          },
+          "scale": {
+            "type": "string"
+          },
+          "userDefinedAccount": {
+            "type": "boolean"
+          },
+          "hasCustomDimensions": {
+            "type": "boolean"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/HSFAccountDetailResponse.java"
+      },
+      "HSFAccountDimMemberDetail": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "accountName": {
+            "type": "string"
+          },
+          "parentAccountId": {
+            "type": "string"
+          }
+        },
+        "x-source": "service/dto/response/HSFAccountDimMemberDetail.java"
+      },
+      "HSFAccountDimensionDetailResponse_Dimension": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/HSFAccountDimensionDetailResponse.java"
+      },
+      "HSFAccountDimMemberDetailCollection": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HSFAccountDimMemberDetail"
+            }
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "offset": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/ArtifactCollectionResponse.java"
+      },
+      "HSFAccountDimensionDetailResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HSFAccountDimMemberDetail"
+            }
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "offset": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "accountName": {
+            "type": "string"
+          },
+          "associatedDimensions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HSFAccountDimensionDetailResponse_Dimension"
+            }
+          }
+        },
+        "x-source": "service/dto/response/HSFAccountDimensionDetailResponse.java"
+      },
+      "HSFAccountValuesResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "scenarios": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HSFScenarioValuesResponse"
+            }
+          }
+        },
+        "x-source": "service/dto/response/HSFAccountValuesResponse.java"
+      },
+      "HSFAuditTrailBasicResponse": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "accountName": {
+            "type": "string"
+          },
+          "scenario": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number",
+            "format": "double"
+          },
+          "unitDescription": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HSFAuditTrailBasicStep"
+            }
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/HSFAuditTrailBasicResponse.java"
+      },
+      "HSFAuditTrailBasicStep": {
+        "type": "object",
+        "properties": {
+          "step": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "action": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number",
+            "format": "double"
+          },
+          "unitDescription": {
+            "type": "string"
+          },
+          "scenario": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "drillable": {
+            "type": "boolean"
+          },
+          "accountName": {
+            "type": "string"
+          },
+          "input": {
+            "type": "boolean"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/HSFAuditTrailBasicStep.java"
+      },
+      "HSFBusinessCaseResponse": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/HSFBusinessCaseResponse.java"
+      },
+      "HSFDimensionDetail_Member": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "parentName": {
+            "type": "string"
+          }
+        },
+        "x-source": "service/dto/response/HSFDimensionDetail.java"
+      },
+      "HSFDimensionDetail_MemberCollection": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HSFDimensionDetail_Member"
+            }
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "offset": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/ArtifactCollectionResponse.java"
+      },
+      "HSFDimensionDetail": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HSFDimensionDetail_Member"
+            }
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "offset": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "x-source": "service/dto/response/HSFDimensionDetail.java"
+      },
+      "HSFExecuteRollupResponse": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "error": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/HSFExecuteRollupResponse.java"
+      },
+      "HSFGoalSeekResponse_PeriodChange": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string"
+          },
+          "currentValue": {
+            "type": "number",
+            "format": "double"
+          },
+          "proposedValue": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "x-source": "service/dto/response/HSFGoalSeekResponse.java"
+      },
+      "HSFGoalSeekResponse": {
+        "type": "object",
+        "properties": {
+          "targetAccount": {
+            "type": "string"
+          },
+          "sourceAccount": {
+            "type": "string"
+          },
+          "targetPeriod": {
+            "type": "string"
+          },
+          "scenario": {
+            "type": "string"
+          },
+          "targetValue": {
+            "type": "number",
+            "format": "double"
+          },
+          "targetAccountValueBefore": {
+            "type": "number",
+            "format": "double"
+          },
+          "targetAccountValueAfter": {
+            "type": "number",
+            "format": "double"
+          },
+          "converged": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "adjustments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HSFGoalSeekResponse_PeriodChange"
+            }
+          }
+        },
+        "x-source": "service/dto/response/HSFGoalSeekResponse.java"
+      },
+      "HSFImportDataSliceResponse_RejectedCellDetail": {
+        "type": "object",
+        "properties": {
+          "memberNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "x-source": "service/dto/response/HSFImportDataSliceResponse.java"
+      },
+      "HSFImportDataSliceResponse": {
+        "type": "object",
+        "properties": {
+          "numAcceptedCells": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "numUpdateCells": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "numRejectedCells": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rejectedCellsWithDetails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HSFImportDataSliceResponse_RejectedCellDetail"
+            }
+          }
+        },
+        "x-source": "service/dto/response/HSFImportDataSliceResponse.java"
+      },
+      "HSFModelPropertiesResponse": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "scale": {
+            "type": "string"
+          },
+          "inputDecimalPlaces": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "outputDecimalPlaces": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "createdOn": {
+            "type": "string"
+          },
+          "modifiedOn": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "modifiedBy": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/HSFModelPropertiesResponse.java"
+      },
+      "HSFPeriodDetailResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "periodType": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "durationDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isHistory": {
+            "type": "boolean"
+          },
+          "isInput": {
+            "type": "boolean"
+          },
+          "isLeaf": {
+            "type": "boolean"
+          },
+          "isHidden": {
+            "type": "boolean"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/HSFPeriodDetailResponse.java"
+      },
+      "HSFReportResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "shortName": {
+            "type": "string"
+          },
+          "accounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HSFAccountValuesResponse"
+            }
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/HSFReportResponse.java"
+      },
+      "HSFRollupInfoResponse": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "rootModelScenarios": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rootModel": {
+            "type": "string"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/HSFRollupInfoResponse.java"
+      },
+      "HSFRollupStatusResponse": {
+        "type": "object",
+        "properties": {
+          "modelName": {
+            "type": "string"
+          },
+          "businessCase": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/HSFRollupStatusResponse.java"
+      },
+      "HSFScenarioDetailResponse": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "inheritanceMethod": {
+            "type": "string"
+          },
+          "useActuals": {
+            "type": "string"
+          },
+          "parentScenario": {
+            "type": "string"
+          },
+          "accounts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "inheritedScenarios": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "inheritanceSequence": {
+            "type": "string"
+          },
+          "isBase": {
+            "type": "boolean"
+          },
+          "isActual": {
+            "type": "boolean"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/HSFScenarioDetailResponse.java"
+      },
+      "HSFScenarioValuesResponse": {
+        "type": "object",
+        "properties": {
+          "scenario": {
+            "type": "string"
+          },
+          "periods": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "format": "double"
+            }
+          }
+        },
+        "x-source": "service/dto/response/HSFScenarioValuesResponse.java"
+      },
+      "HSFCalculateActionRequest": {
+        "type": "object",
+        "properties": {
+          "scenarios": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "scenarios"
+        ],
+        "x-source": "service/dto/request/HSFCalculateActionRequest.java"
+      },
+      "HSFAddBusinessCaseRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Required nonblank string (@NotBlank)."
+          },
+          "leafNodeScenario": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Required nonblank string (@NotBlank)."
+          }
+        },
+        "required": [
+          "name",
+          "leafNodeScenario"
+        ],
+        "x-source": "service/dto/request/HSFAddBusinessCaseRequest.java"
+      },
+      "RollupBusinessCase": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Required nonblank string (@NotBlank)."
+          },
+          "refresh": {
+            "type": "boolean",
+            "default": false
+          },
+          "publish": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "HSFExecuteRollupRequest": {
+        "type": "object",
+        "properties": {
+          "modelName": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Required nonblank string (@NotBlank)."
+          },
+          "businessCases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RollupBusinessCase"
+            },
+            "minItems": 1
+          },
+          "forceRollup": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "modelName",
+          "businessCases"
+        ],
+        "x-source": "service/dto/request/HSFExecuteRollupRequest.java"
+      },
+      "HSFGoalSeekRequest": {
+        "type": "object",
+        "properties": {
+          "targetAccount": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Required nonblank string (@NotBlank)."
+          },
+          "scenario": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Required nonblank string (@NotBlank)."
+          },
+          "targetPeriod": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Required nonblank string (@NotBlank)."
+          },
+          "sourceAccount": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Required nonblank string (@NotBlank)."
+          },
+          "startPeriod": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Required nonblank string (@NotBlank)."
+          },
+          "endPeriod": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Required nonblank string (@NotBlank)."
+          },
+          "targetValue": {
+            "type": "number",
+            "format": "double"
+          },
+          "adjustmentMethod": {
+            "type": "string",
+            "enum": [
+              "SamePercentage",
+              "SameAmount"
+            ],
+            "description": "Canonical values shown. The source JsonCreator also accepts case-insensitive values and these spaced aliases: same percentage, same amount",
+            "x-accepted-aliases": [
+              "same percentage",
+              "same amount"
+            ]
+          }
+        },
+        "required": [
+          "targetAccount",
+          "scenario",
+          "targetPeriod",
+          "sourceAccount",
+          "startPeriod",
+          "endPeriod",
+          "targetValue",
+          "adjustmentMethod"
+        ],
+        "x-source": "service/dto/request/HSFGoalSeekRequest.java"
+      },
+      "AxisDefinition": {
+        "type": "object",
+        "properties": {
+          "dimensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "dimensions",
+          "members"
+        ]
+      },
+      "GridDefinition": {
+        "type": "object",
+        "properties": {
+          "ignoreUnknownMembers": {
+            "type": "boolean",
+            "default": false
+          },
+          "pov": {
+            "$ref": "#/components/schemas/AxisDefinition"
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AxisDefinition"
+            },
+            "minItems": 1
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AxisDefinition"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "pov",
+          "columns",
+          "rows"
+        ]
+      },
+      "HSFExportDataSliceRequest": {
+        "type": "object",
+        "properties": {
+          "gridDefinition": {
+            "$ref": "#/components/schemas/GridDefinition"
+          }
+        },
+        "required": [
+          "gridDefinition"
+        ],
+        "x-source": "service/dto/request/HSFExportDataSliceRequest.java"
+      },
+      "HSFImportDataSliceRequest": {
+        "type": "object",
+        "properties": {
+          "writeToInput": {
+            "type": "boolean",
+            "default": false
+          },
+          "missingValueOption": {
+            "type": "string",
+            "enum": [
+              "IGNORE",
+              "INPUT_ZERO",
+              "NAN",
+              "ZERO"
+            ],
+            "default": "ZERO",
+            "description": "Canonical values shown. The source JsonCreator also accepts case-insensitive values and these spaced aliases: INPUT ZERO",
+            "x-accepted-aliases": [
+              "INPUT ZERO"
+            ]
+          },
+          "valuePreservationOption": {
+            "type": "string",
+            "enum": [
+              "INPUT_VALUES",
+              "OUTPUT_VALUES"
+            ],
+            "default": "INPUT_VALUES",
+            "description": "Canonical values shown. The source JsonCreator also accepts case-insensitive values and these spaced aliases: INPUT VALUES, OUTPUT VALUES",
+            "x-accepted-aliases": [
+              "INPUT VALUES",
+              "OUTPUT VALUES"
+            ]
+          },
+          "dataGrid": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/HspRestDataGrid"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "pov",
+                  "columns",
+                  "rows"
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "dataGrid"
+        ],
+        "description": "ModelIntegrationService.importDataSlice checks out and saves the model. Its implementation dereferences dataGrid.pov, columns, and rows; these must be supplied even though the shared Planning DTO has no nested validation annotations. Only pov, columns, row.headers, and row.data are consumed by this SM implementation; cellNotes, supportingDetail and gridInfo are shared representation fields, not imported here.",
+        "x-source": "service/dto/request/HSFImportDataSliceRequest.java"
+      },
+      "HSFScenarioPropertiesRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Required nonblank string (@NotBlank)."
+          },
+          "description": {
+            "type": "string"
+          },
+          "parentScenario": {
+            "type": "string"
+          },
+          "inheritanceMethod": {
+            "type": "string",
+            "enum": [
+              "STANDALONE",
+              "INHERITS",
+              "INPUT_ONLY"
+            ],
+            "description": "Canonical values shown. The source JsonCreator also accepts case-insensitive values and these spaced aliases: INPUT ONLY",
+            "x-accepted-aliases": [
+              "INPUT ONLY"
+            ]
+          },
+          "useActuals": {
+            "type": "string",
+            "enum": [
+              "NEVER",
+              "IN_HISTORY",
+              "WHEN_AVAILABLE"
+            ],
+            "default": "NEVER",
+            "description": "Canonical values shown. The source JsonCreator also accepts case-insensitive values and these spaced aliases: IN HISTORY, WHEN AVAILABLE",
+            "x-accepted-aliases": [
+              "IN HISTORY",
+              "WHEN AVAILABLE"
+            ]
+          },
+          "inheritedScenarios": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "accounts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "inheritanceMethod"
+        ],
+        "description": "STANDALONE forbids non-null accounts. parentScenario and inheritedScenarios are allowed only for INHERITS; INHERITS requires a nonblank parentScenario. INPUT_ONLY requires useActuals NEVER. See ModelIntegrationService.validateAndConvertToScenarioPropertiesDTO.",
+        "x-source": "service/dto/request/HSFScenarioPropertiesRequest.java"
+      },
+      "HSFUpdateScenarioRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "parentScenario": {
+            "type": "string"
+          },
+          "inheritanceMethod": {
+            "type": "string",
+            "enum": [
+              "STANDALONE",
+              "INHERITS",
+              "INPUT_ONLY"
+            ],
+            "description": "Canonical values shown. The source JsonCreator also accepts case-insensitive values and these spaced aliases: INPUT ONLY",
+            "x-accepted-aliases": [
+              "INPUT ONLY"
+            ]
+          },
+          "useActuals": {
+            "type": "string",
+            "enum": [
+              "NEVER",
+              "IN_HISTORY",
+              "WHEN_AVAILABLE"
+            ],
+            "description": "Canonical values shown. The source JsonCreator also accepts case-insensitive values and these spaced aliases: IN HISTORY, WHEN AVAILABLE",
+            "x-accepted-aliases": [
+              "IN HISTORY",
+              "WHEN AVAILABLE"
+            ]
+          },
+          "inheritedScenarios": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "accounts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "x-source": "service/dto/request/HSFUpdateScenarioRequest.java"
+      },
+      "HspRestDataGrid": {
+        "type": "object",
+        "properties": {
+          "pov": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GridRow"
+            }
+          },
+          "gridInfo": {
+            "$ref": "#/components/schemas/GridInfo"
+          }
+        },
+        "x-source": "pbcs:planning/HspJS/src/com/hyperion/planning/representations/HspRestDataGrid.java"
+      },
+      "GridRow": {
+        "type": "object",
+        "properties": {
+          "headers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "description": "Java Object: source comment identifies Integer, Double or String (including #missing).",
+              "nullable": true
+            }
+          },
+          "cellNotes": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/CellNote"
+              }
+            }
+          },
+          "supportingDetail": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ColumnDetail"
+            }
+          }
+        },
+        "x-source": "pbcs:planning/HspJS/src/com/hyperion/planning/representations/HspRestDataGrid.java#Row"
+      },
+      "CellNote": {
+        "type": "object",
+        "properties": {
+          "contents": {
+            "type": "string"
+          }
+        }
+      },
+      "ColumnDetail": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ColumnDetailItem"
+            }
+          }
+        }
+      },
+      "ColumnDetailItem": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "position": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "generation": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "~",
+              "+",
+              "/",
+              "*",
+              "-",
+              "IGNORE",
+              "ADD",
+              "DEVIDE",
+              "MULTIPLY",
+              "SUBTRACT"
+            ],
+            "default": "+",
+            "description": "Serialized as a symbol; JsonCreator also accepts the Java enum names, including DEVIDE spelling."
+          }
+        }
+      },
+      "GridInfo": {
+        "type": "object",
+        "properties": {
+          "cubeName": {
+            "type": "string"
+          },
+          "povDimNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "pageDimNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "rowDimNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "columnDimNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "allowedPageMembersByDim": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "ArtifactSummaryResponseCollection": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArtifactSummaryResponse"
+            }
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "offset": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/ArtifactCollectionResponse.java"
+      },
+      "HSFAccountDetailResponseCollection": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HSFAccountDetailResponse"
+            }
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "offset": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/ArtifactCollectionResponse.java"
+      },
+      "HSFPeriodDetailResponseCollection": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HSFPeriodDetailResponse"
+            }
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "offset": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/ArtifactCollectionResponse.java"
+      },
+      "HSFScenarioDetailResponseCollection": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HSFScenarioDetailResponse"
+            }
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "offset": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/ArtifactCollectionResponse.java"
+      },
+      "HSFAccountValuesResponseCollection": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HSFAccountValuesResponse"
+            }
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "offset": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/ArtifactCollectionResponse.java"
+      },
+      "HSFBusinessCaseResponseCollection": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HSFBusinessCaseResponse"
+            }
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "offset": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EPMLink"
+            }
+          }
+        },
+        "x-source": "service/dto/response/ArtifactCollectionResponse.java"
+      }
+    }
+  },
+  "x-inventory": {
+    "paths": 28,
+    "operations": 33,
+    "schemas": 49
+  }
+}

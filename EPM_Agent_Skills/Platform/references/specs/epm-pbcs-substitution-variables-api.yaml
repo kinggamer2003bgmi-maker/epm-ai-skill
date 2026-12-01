@@ -1,0 +1,707 @@
+openapi: 3.0.1
+info:
+  title: Oracle EPM PBCS Substitution Variables API
+  version: 1.0.0
+  description: Read, create, update, and individually delete application- and cube-scoped substitution variables.
+servers:
+  - url: https://<server>:<port>/HyperionPlanning/rest/v3
+
+security:
+- basicAuth: []
+paths:
+  /applications/{application}/substitutionvariables:
+    get:
+      operationId: listApplicationSubstitutionVariables
+      summary: List application substitution variables
+      description: Returns variables at application scope and across all plan types. Identically named variables
+        at different scopes remain separate entries.
+      security:
+      - basicAuth: []
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubstitutionVariableCollection'
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+    post:
+      operationId: setApplicationSubstitutionVariables
+      summary: Create or update application substitution variables
+      description: Administrator access is required. Existing variables at the supplied scope are updated and new
+        variables are created. Unspecified variables remain unchanged. For application requests, item planType selects
+        ALL or a cube; cube requests require each item planType to match the plantype path.
+      security:
+      - basicAuth: []
+      responses:
+        '204':
+          description: Successful response.
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SetSubstitutionVariablesRequest'
+            example:
+              items:
+              - name: CurrPeriod
+                value: Jan
+                planType: ALL
+  /applications/{application}/substitutionvariables/{name}:
+    get:
+      operationId: getApplicationSubstitutionVariable
+      summary: Get a application substitution variable
+      description: Returns 200 with the variable when defined, or 204 without a body when no matching value exists.
+      security:
+      - basicAuth: []
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubstitutionVariable'
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '204':
+          description: No matching substitution variable value exists.
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+      - name: name
+        in: path
+        required: true
+        description: Substitution variable name.
+        schema:
+          type: string
+          description: Substitution variable name.
+          example: CurrPeriod
+    delete:
+      operationId: deleteApplicationSubstitutionVariable
+      summary: Delete a application substitution variable
+      description: Administrator access is required. Deletes only the variable at the requested scope. A missing
+        variable returns 404.
+      security:
+      - basicAuth: []
+      responses:
+        '204':
+          description: Successful response.
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+      - name: name
+        in: path
+        required: true
+        description: Substitution variable name.
+        schema:
+          type: string
+          description: Substitution variable name.
+          example: CurrPeriod
+  /applications/{application}/plantypes/{plantype}/substitutionvariables:
+    get:
+      operationId: listCubeSubstitutionVariables
+      summary: List cube substitution variables
+      description: Returns variables defined for the cube. With derivedValues=true, returns effective cube/application
+        values.
+      security:
+      - basicAuth: []
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubstitutionVariableCollection'
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+      - name: plantype
+        in: path
+        required: true
+        description: Plan type (cube) name.
+        schema:
+          type: string
+          description: Plan type (cube) name.
+          example: Plan1
+      - name: q
+        in: query
+        required: false
+        description: JSON filter with optional boolean derivedValues (default false). When true, include application
+          values inherited by the cube; cube values override identically named application values.
+        schema:
+          type: string
+          description: JSON filter with optional boolean derivedValues (default false). When true, include application
+            values inherited by the cube; cube values override identically named application values.
+          example: '{"derivedValues":true}'
+    post:
+      operationId: setCubeSubstitutionVariables
+      summary: Create or update cube substitution variables
+      description: Administrator access is required. Existing variables at the supplied scope are updated and new
+        variables are created. Unspecified variables remain unchanged. For application requests, item planType selects
+        ALL or a cube; cube requests require each item planType to match the plantype path.
+      security:
+      - basicAuth: []
+      responses:
+        '204':
+          description: Successful response.
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+      - name: plantype
+        in: path
+        required: true
+        description: Plan type (cube) name.
+        schema:
+          type: string
+          description: Plan type (cube) name.
+          example: Plan1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SetSubstitutionVariablesRequest'
+            example:
+              items:
+              - name: CurrPeriod
+                value: Jan
+                planType: Plan1
+  /applications/{application}/plantypes/{plantype}/substitutionvariables/{name}:
+    get:
+      operationId: getCubeSubstitutionVariable
+      summary: Get a cube substitution variable
+      description: Returns 200 with the variable when defined, or 204 without a body when no matching value exists.
+      security:
+      - basicAuth: []
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubstitutionVariable'
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '204':
+          description: No matching substitution variable value exists.
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+      - name: plantype
+        in: path
+        required: true
+        description: Plan type (cube) name.
+        schema:
+          type: string
+          description: Plan type (cube) name.
+          example: Plan1
+      - name: name
+        in: path
+        required: true
+        description: Substitution variable name.
+        schema:
+          type: string
+          description: Substitution variable name.
+          example: CurrPeriod
+      - name: q
+        in: query
+        required: false
+        description: JSON filter with optional boolean derivedValues (default false). When true, include application
+          values inherited by the cube; cube values override identically named application values.
+        schema:
+          type: string
+          description: JSON filter with optional boolean derivedValues (default false). When true, include application
+            values inherited by the cube; cube values override identically named application values.
+          example: '{"derivedValues":true}'
+    delete:
+      operationId: deleteCubeSubstitutionVariable
+      summary: Delete a cube substitution variable
+      description: Administrator access is required. Deletes only the variable at the requested scope. A missing
+        variable returns 404.
+      security:
+      - basicAuth: []
+      responses:
+        '204':
+          description: Successful response.
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+      - name: plantype
+        in: path
+        required: true
+        description: Plan type (cube) name.
+        schema:
+          type: string
+          description: Plan type (cube) name.
+          example: Plan1
+      - name: name
+        in: path
+        required: true
+        description: Substitution variable name.
+        schema:
+          type: string
+          description: Substitution variable name.
+          example: CurrPeriod
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+  schemas:
+    RestLink:
+      type: object
+      description: Hypermedia link returned by the Planning REST service.
+      properties:
+        rel:
+          type: string
+          description: Relationship to the current resource.
+          example: self
+        href:
+          type: string
+          description: Link target URI.
+          example: https://<server>:<port>/HyperionPlanning/rest/v3/applications/Vision
+        action:
+          type: string
+          description: HTTP method for the link.
+          example: GET
+        data:
+          type: object
+          description: Optional request data associated with the link.
+          additionalProperties: {}
+          example: {}
+    ErrorResponse:
+      type: object
+      description: Planning error representation. Fields are optional and depend on the mapped exception; no stack
+        trace is exposed.
+      properties:
+        type:
+          type: string
+          description: Error category URI or type.
+          example: https://example.com/errors/validation
+        title:
+          type: string
+          description: Short error summary.
+          example: Invalid request
+        status:
+          type: integer
+          format: int32
+          description: HTTP status code.
+          example: 400
+        detail:
+          type: string
+          description: Description of the failure.
+          example: A required member name is invalid.
+        instance:
+          type: string
+          description: URI identifying the failed request.
+          example: /applications/Vision
+        o:errorCode:
+          type: string
+          description: Planning error code when available.
+          example: INVALID_PARAMETER
+        o:errorPath:
+          type: string
+          description: Parameter or resource associated with the failure.
+          example: member
+        o:errorDetails:
+          description: Nested error details when supplied.
+          allOf:
+          - $ref: '#/components/schemas/ErrorResponse'
+          example:
+            status: 400
+            detail: Invalid member.
+        message:
+          type: string
+          description: Exception message when included by the JSON provider.
+          example: Invalid member.
+        localizedMessage:
+          type: string
+          description: Localized exception message when supplied.
+          example: Invalid member.
+        htmlMessage:
+          type: string
+          description: Optional formatted error message.
+          example: Invalid member.
+    SubstitutionVariable:
+      type: object
+      description: Substitution variable and its defining scope.
+      properties:
+        name:
+          type: string
+          description: Variable name.
+          example: CurrPeriod
+        value:
+          type: string
+          description: Variable value.
+          example: Jan
+        planType:
+          type: string
+          description: Defining cube, or ALL for application scope.
+          example: ALL
+        links:
+          type: array
+          description: Hypermedia links for this resource.
+          items:
+            $ref: '#/components/schemas/RestLink'
+          example:
+          - rel: self
+            href: https://<server>:<port>/HyperionPlanning/rest/v3/applications/Vision
+            action: GET
+    SubstitutionVariableCollection:
+      type: object
+      description: Substitution variables available at the requested scope.
+      properties:
+        items:
+          type: array
+          description: Returned resources; may be omitted when no items were populated.
+          items:
+            $ref: '#/components/schemas/SubstitutionVariable'
+          example: []
+        links:
+          type: array
+          description: Hypermedia links for this resource.
+          items:
+            $ref: '#/components/schemas/RestLink'
+          example:
+          - rel: self
+            href: https://<server>:<port>/HyperionPlanning/rest/v3/applications/Vision
+            action: GET
+        type:
+          type: string
+          description: Optional product collection type.
+          example: HP
+        totalResults:
+          type: integer
+          format: int32
+          description: Total matching records when supplied by the endpoint.
+          example: 1
+        hasMore:
+          type: boolean
+          description: Whether more matching records are available when supplied by the endpoint.
+          example: false
+    SetSubstitutionVariablesRequest:
+      type: object
+      description: Create or update the supplied variables without replacing unspecified variables.
+      properties:
+        items:
+          type: array
+          description: Variable definitions to create or update.
+          items:
+            $ref: '#/components/schemas/SubstitutionVariableInput'
+          example:
+          - name: CurrPeriod
+            value: Jan
+            planType: ALL
+      required:
+      - items
+    SubstitutionVariableInput:
+      type: object
+      description: Variable definition to create or update. name must contain only letters, digits, or underscores.
+        planType is required and must equal the cube path for cube-scoped requests.
+      properties:
+        name:
+          type: string
+          description: Variable name.
+          example: CurrPeriod
+          pattern: ^[a-zA-Z0-9_]+$
+        value:
+          type: string
+          description: Variable value.
+          example: Jan
+        planType:
+          type: string
+          description: Defining cube, or ALL for application scope.
+          example: ALL
+      required:
+      - name
+      - value
+      - planType

@@ -1,0 +1,547 @@
+openapi: 3.0.1
+info:
+  title: Oracle EPM PBCS Objects API
+  version: 1.0.0
+  description: Search Planning artifacts and objects with Mongo-style query filters.
+servers:
+  - url: 'https://<server>:<port>/HyperionPlanning/rest/v3'
+security:
+  - basicAuth: []
+paths:
+  /applications/{application}/objects/{id}/businessconceptassociations:
+    get:
+      summary: List object Business Concept associations.
+      description: Returns the Business Concept associations directly assigned to one object. Use the object UUID returned by object discovery or association inventory; variable metadata uses type-qualified UUIDs.
+      parameters:
+        - name: application
+          in: path
+          required: true
+          description: Application name.
+          schema:
+            type: string
+          example: Vision
+        - name: id
+          in: path
+          required: true
+          description: Object UUID.
+          schema:
+            type: string
+            format: uuid
+          example: da2f51ec-d322-48a7-0000-ca7360e3335f
+      responses:
+        '200':
+          description: Business Concept associations for the object.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessConceptAssociationCollection'
+        '400':
+          description: Invalid request parameter.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The user is not authorized to access the requested object.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The object was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    put:
+      summary: Replace object Business Concept associations.
+      description: >
+        Replaces the Business Concept association list for one object. Send an empty
+        associations array to remove all Business Concept associations from the object.
+      parameters:
+        - name: application
+          in: path
+          required: true
+          description: Application name.
+          schema:
+            type: string
+          example: Vision
+        - name: id
+          in: path
+          required: true
+          description: Object UUID.
+          schema:
+            type: string
+            format: uuid
+          example: da2f51ec-d322-48a7-0000-ca7360e3335f
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusinessConceptAssociationUpdate'
+            example:
+              associations:
+                - concept: CUSTOM.SALES
+                  relationship: REPRESENTS
+                - concept: CUSTOM.KPI
+                  relationship: RELEVANT_TO
+      responses:
+        '200':
+          description: Replaced Business Concept associations for the object.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessConceptAssociationCollection'
+        '400':
+          description: Invalid request body or parameter.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The user is not authorized to update the requested object.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The object or Business Concept was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    post:
+      summary: Add or update object Business Concept associations.
+      description: >
+        Adds new Business Concept associations for one object and updates the
+        relationship for supplied concepts that are already associated. Omitted
+        associations are preserved.
+      parameters:
+        - name: application
+          in: path
+          required: true
+          description: Application name.
+          schema:
+            type: string
+          example: Vision
+        - name: id
+          in: path
+          required: true
+          description: Object UUID.
+          schema:
+            type: string
+            format: uuid
+          example: da2f51ec-d322-48a7-0000-ca7360e3335f
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusinessConceptAssociationItems'
+            example:
+              items:
+                - concept: CUSTOM.SALES
+                  relationship: REPRESENTS
+                - concept: CUSTOM.KPI
+                  relationship: RELEVANT_TO
+      responses:
+        '200':
+          description: Current Business Concept associations for the object.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessConceptAssociationCollection'
+        '400':
+          description: Invalid request body or parameter.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The user is not authorized to update the requested object.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The object or Business Concept was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /applications/{application}/objects/{id}/businessconceptassociations/action/delete:
+    post:
+      summary: Delete object Business Concept associations.
+      description: >
+        Deletes the supplied Business Concept associations from one object. Other
+        associations are preserved. The relationship value is ignored for deletion.
+      parameters:
+        - name: application
+          in: path
+          required: true
+          description: Application name.
+          schema:
+            type: string
+          example: Vision
+        - name: id
+          in: path
+          required: true
+          description: Object UUID.
+          schema:
+            type: string
+            format: uuid
+          example: da2f51ec-d322-48a7-0000-ca7360e3335f
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusinessConceptAssociationItems'
+            example:
+              items:
+                - concept: CUSTOM.SALES
+      responses:
+        '200':
+          description: Current Business Concept associations for the object.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessConceptAssociationCollection'
+        '400':
+          description: Invalid request body or parameter.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The user is not authorized to update the requested object.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The object was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /applications/{application}/objects:
+    get:
+      summary: Search objects.
+      description: >
+        Returns application objects that match the Mongo-style JSON query supplied in q.
+        Dashboards use the object type "Composite Form". To search for dashboards,
+        use {"objectType":"Composite Form"} in q.
+        Business Concept fields are multi-valued. A scalar query such as
+        {"businessConcepts":"CUSTOM.SALES"} matches objects whose businessConcepts array
+        contains CUSTOM.SALES. Use businessConcepts for effective positive associations,
+        excludedBusinessConcepts for explicit EXCLUDES associations, and
+        businessConceptAssociations with $elemMatch when the concept and relationship must
+        match the same association entry.
+      parameters:
+        - name: application
+          in: path
+          required: true
+          description: Application name.
+          schema:
+            type: string
+          example: Vision
+        - name: q
+          in: query
+          required: true
+          description: >
+            Mongo-style JSON query filter. Examples:
+            dashboard search (dashboards use objectType "Composite Form"):
+            {"objectType":"Composite Form"};
+            simple Business Concept match:
+            {"objectType":"Form","businessConcepts":"CUSTOM.SALES"};
+            high-level artifact discovery without loading members:
+            {"objectType":{"$in":["Cube","Folder","Form","Composite Form"]},"businessConcepts":"ORACLE.FINANCIALS.REVENUE"};
+            match Revenue while excluding explicitly excluded Revenue artifacts:
+            {"objectType":"Form","businessConcepts":"ORACLE.FINANCIALS.REVENUE","excludedBusinessConcepts":{"$nin":["ORACLE.FINANCIALS.REVENUE"]}};
+            relationship-aware association match:
+            {"objectType":"Form","businessConceptAssociations":{"$elemMatch":{"concept":"CUSTOM.SALES","relationship":"REPRESENTS"}}}.
+          schema:
+            type: string
+          example: '{"objectType":"Form","businessConcepts":"CUSTOM.SALES"}'
+        - name: offset
+          in: query
+          required: false
+          description: 0-based start index.
+          schema:
+            type: integer
+            default: 0
+          example: 0
+        - name: limit
+          in: query
+          required: false
+          description: Maximum number of objects to return.
+          schema:
+            type: integer
+            default: 25
+            maximum: 5000
+          example: 25
+        - name: fields
+          in: query
+          required: false
+          description: Comma-separated list of response fields to include.
+          schema:
+            type: string
+          example: name,path,objectType,businessConcepts,businessConceptAssociations
+        - name: orderBy
+          in: query
+          required: false
+          description: Field name used to order matching objects.
+          schema:
+            type: string
+          example: name
+      responses:
+        '200':
+          description: Objects matching the query.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ObjectCollection'
+        '400':
+          description: Invalid query or request parameter.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The user is not authorized to access the requested objects.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+  schemas:
+    ObjectCollection:
+      type: object
+      properties:
+        items:
+          type: array
+          description: Matching objects.
+          items:
+            $ref: '#/components/schemas/Object'
+        totalResults:
+          type: integer
+          description: Number of objects returned in this response.
+          example: 1
+        hasMore:
+          type: boolean
+          description: True when more matching objects are available.
+          example: false
+    Object:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique object identifier.
+          example: da2f51ec-d322-48a7-0000-ca7360e3335f
+        name:
+          type: string
+          description: Object name.
+          example: Revenue Planning
+        displayName:
+          type: string
+          description: Localized object display name.
+          example: Revenue Planning
+        description:
+          type: string
+          description: Object description.
+          example: Form used to plan sales revenue.
+        objectType:
+          type: string
+          description: Object type display value. Dashboards use "Composite Form"; use this value when filtering dashboards in q.
+          example: Form
+        path:
+          type: string
+          description: Object path from the root folder.
+          example: /Library/Revenue Planning
+        displayPath:
+          type: string
+          description: Localized object path from the root folder.
+          example: /Library/Revenue Planning
+        parentId:
+          type: string
+          format: uuid
+          nullable: true
+          description: Unique identifier of the parent object.
+          example: 0c000b50-25f1-48f9-0000-0016c4e2a558
+        businessConcepts:
+          type: array
+          description: Effective positive Business Concept codes associated with this object, excluding EXCLUDES relationships.
+          items:
+            type: string
+          example:
+            - ORACLE.FINANCIALS.REVENUE
+            - CUSTOM.SALES
+        excludedBusinessConcepts:
+          type: array
+          description: Business Concept codes explicitly associated with this object through the EXCLUDES relationship.
+          items:
+            type: string
+          example:
+            - CUSTOM.NON_OPERATING_REVENUE
+        businessConceptAssociations:
+          type: array
+          description: Detailed Business Concept associations for relationship-aware filtering.
+          items:
+            $ref: '#/components/schemas/BusinessConceptAssociation'
+    BusinessConceptAssociationCollection:
+      type: object
+      properties:
+        items:
+          type: array
+          description: Business Concept associations.
+          items:
+            $ref: '#/components/schemas/BusinessConceptAssociation'
+        totalResults:
+          type: integer
+          description: Number of associations returned in this response.
+          example: 2
+        hasMore:
+          type: boolean
+          description: True when more associations are available.
+          example: false
+    BusinessConceptAssociationUpdate:
+      type: object
+      properties:
+        associations:
+          type: array
+          description: Replacement Business Concept association list.
+          items:
+            $ref: '#/components/schemas/BusinessConceptAssociation'
+      required:
+        - associations
+    BusinessConceptAssociationItems:
+      type: object
+      properties:
+        items:
+          type: array
+          description: Business Concept associations to add, update, or delete.
+          items:
+            $ref: '#/components/schemas/BusinessConceptAssociation'
+      required:
+        - items
+    BusinessConceptAssociation:
+      type: object
+      properties:
+        concept:
+          type: string
+          description: Fully qualified Business Concept code.
+          example: CUSTOM.SALES
+        relationship:
+          type: string
+          description: Relationship between the object and Business Concept.
+          enum:
+            - ASSOCIATED_WITH
+            - REPRESENTS
+            - RELEVANT_TO
+            - INPUT_TO
+            - OUTPUT_FROM
+            - EXCLUDES
+          example: REPRESENTS
+        objectId:
+          type: string
+          format: uuid
+          nullable: true
+          description: UUID of the associated object when it can be resolved.
+          example: da2f51ec-d322-48a7-0000-c38fc846b761
+        objectName:
+          type: string
+          nullable: true
+          description: Name of the associated object when it can be resolved.
+          example: Revenue Planning
+        objectType:
+          type: string
+          nullable: true
+          description: Type of the associated object.
+          example: Form
+        objectPath:
+          type: string
+          nullable: true
+          description: Path of the associated object when it can be resolved.
+          example: /Library/Revenue Planning
+    ErrorResponse:
+      type: object
+      properties:
+        errorCode:
+          type: string
+          description: Product error code.
+          example: EPMHPM-00000
+        message:
+          type: string
+          description: Localized error message.
+          example: The query parameter is invalid.
+        details:
+          type: string
+          description: Additional error detail.
+          example: The q parameter must be valid JSON.

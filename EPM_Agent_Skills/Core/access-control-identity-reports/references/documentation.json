@@ -1,0 +1,39 @@
+{
+  "applicable_businesses": [
+    "Planning",
+    "FreeForm",
+    "FCCS",
+    "TRCS",
+    "PCMCS",
+    "EPCMCS",
+    "ARCS",
+    "NR",
+    "EDMCS"
+  ],
+  "executable_operation_count": 11,
+  "group_id": "access-control-identity-reports",
+  "group_name": "Access Control & Identity Reports",
+  "note": "This documentation list mirrors the final workbook mapping. Only reviewed method-path contracts in operations.json are executable; version-discovery, deprecated, and superseded API pages omitted from the workbook are intentionally excluded.",
+  "oracle_documentation_urls": [
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_user_group_report_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_provision_report_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_user_audit_report_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_user_login_report.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_role_assignment_report.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_role_assignment_report_for_users.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_role_assignment_report_for_groups.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_role_assignment_audit_report.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_invalid_login_report.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_group_assignment_audit_report.html"
+  ],
+  "schema_version": "1.0",
+  "source": {
+    "address": "A3:K3",
+    "sheet": "Sheet1",
+    "workbook": "REST API Groups_Latest_With_AccessActivity.xlsx",
+    "workbook_sha256": "6bcf8320ff1debb74458e1b0cdf05071c08f42d9902776650df8489ba3649bdf"
+  },
+  "non_executable_documentation": {
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_user_audit_report_v2.html": "Oracle labels this API deprecated; the workbook entry is retained only as provenance under the manager's no-deprecated-API policy."
+  }
+}

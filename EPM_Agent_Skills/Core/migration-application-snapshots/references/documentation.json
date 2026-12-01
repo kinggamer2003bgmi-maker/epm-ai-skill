@@ -1,0 +1,47 @@
+{
+  "applicable_businesses": [
+    "Planning",
+    "FreeForm",
+    "FCCS",
+    "TRCS",
+    "PCMCS",
+    "EPCMCS",
+    "ARCS",
+    "EDMCS"
+  ],
+  "executable_operation_count": 30,
+  "group_id": "migration-application-snapshots",
+  "group_name": "Migration & Application Snapshots",
+  "note": "This documentation list mirrors the final workbook mapping. Only reviewed method-path contracts in operations.json are executable; version-discovery, deprecated, and superseded API pages omitted from the workbook are intentionally excluded.",
+  "oracle_documentation_urls": [
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_list_backups_oci.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_restore_backup_oci.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/get_information_about_all_application_snapshots.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_rename_application_snapshot_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_import_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_export_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/upload_application_snapshot_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/download_application_snapshot_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/get_information_about_a_specific_application_snapshot.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_copy_application_snapshot_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_get_categories.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_list_groups_memberships.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_export_artifact_s.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_artifact_updates.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_get_snapshot_list.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_modification_history.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_get_category_artifacts.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_import_artifact_snapshot.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_get_import_options__snapshots.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_set_import_options.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_generate_status_report.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_repeat_export_snapshot.html"
+  ],
+  "schema_version": "1.0",
+  "source": {
+    "address": "A4:K4",
+    "sheet": "Sheet1",
+    "workbook": "REST API Groups_Latest_With_AccessActivity.xlsx",
+    "workbook_sha256": "6bcf8320ff1debb74458e1b0cdf05071c08f42d9902776650df8489ba3649bdf"
+  }
+}

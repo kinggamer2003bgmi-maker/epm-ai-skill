@@ -1,0 +1,322 @@
+{
+  "schema_version": "1.0",
+  "mapping_type": "epm-rest-final-api-mapping",
+  "policy": {
+    "included": "Current, non-discovery APIs in the 11 infrastructure groups selected from the workbook; User Activity Reports contracts use a compact JSON reference extracted from the private DIAG REST API guide.",
+    "intentionally_excluded": [
+      "All workbook groups outside the selected infrastructure scope",
+      "Version-discovery APIs",
+      "Deprecated APIs not present in the final workbook",
+      "Superseded and older-version APIs not present in the final workbook"
+    ],
+    "workbook_exception": "The workbook still lists User Audit Report (v2), which Oracle labels deprecated. It is retained as non-executable provenance and excluded from routing."
+  },
+  "normalization_notes": [
+    "User Activity Reports has no public documentation URLs. Its six reviewed read-only POST contracts cite the compact api-reference.json through documentation_sources; original PDF provenance is recorded inside the JSON."
+  ],
+  "source": {
+    "address": "A1:K12",
+    "sheet": "Sheet1",
+    "workbook": "REST API Groups_Latest_With_AccessActivity.xlsx",
+    "workbook_sha256": "6bcf8320ff1debb74458e1b0cdf05071c08f42d9902776650df8489ba3649bdf"
+  },
+  "businesses": [
+    "Planning",
+    "FreeForm",
+    "FCCS",
+    "TRCS",
+    "PCMCS",
+    "EPCMCS",
+    "ARCS",
+    "NR",
+    "EDMCS"
+  ],
+  "group_count": 11,
+  "documentation_url_count": 87,
+  "non_executable_documentation": {
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_user_audit_report_v2.html": "Oracle labels this API deprecated; the workbook entry is retained only as provenance under the manager's no-deprecated-API policy."
+  },
+  "groups": [
+    {
+      "row": 2,
+      "group_id": "identity-access-management",
+      "group_name": "Identity & Access Management",
+      "applicable_businesses": [
+        "Planning",
+        "FreeForm",
+        "FCCS",
+        "TRCS",
+        "PCMCS",
+        "EPCMCS",
+        "ARCS",
+        "NR",
+        "EDMCS"
+      ],
+      "oracle_documentation_urls": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_list_users.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_add_user_to_identity_domain_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_remove_user_from_identity_domain_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_list_groups.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_add_a_batch_of_groups_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_remove_a_batch_of_groups_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_get_available_roles.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_assign_role_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_unassign_role_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_add_user_to_group_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_remove_user_from_group_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_update_users_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_add_user_to_batch_of_groups.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_remove_user_from_batch_of_groups.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_import_user_group_assignments_as_csv.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_update_application_roles_for_groups.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_update_application_roles_for_users.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_update_groups.html"
+      ]
+    },
+    {
+      "row": 3,
+      "group_id": "access-control-identity-reports",
+      "group_name": "Access Control & Identity Reports",
+      "applicable_businesses": [
+        "Planning",
+        "FreeForm",
+        "FCCS",
+        "TRCS",
+        "PCMCS",
+        "EPCMCS",
+        "ARCS",
+        "NR",
+        "EDMCS"
+      ],
+      "oracle_documentation_urls": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_user_group_report_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_provision_report_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_user_audit_report_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_user_login_report.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_role_assignment_report.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_role_assignment_report_for_users.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_role_assignment_report_for_groups.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_role_assignment_audit_report.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_invalid_login_report.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_group_assignment_audit_report.html"
+      ]
+    },
+    {
+      "row": 4,
+      "group_id": "migration-application-snapshots",
+      "group_name": "Migration & Application Snapshots",
+      "applicable_businesses": [
+        "Planning",
+        "FreeForm",
+        "FCCS",
+        "TRCS",
+        "PCMCS",
+        "EPCMCS",
+        "ARCS",
+        "EDMCS"
+      ],
+      "oracle_documentation_urls": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_list_backups_oci.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_restore_backup_oci.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/get_information_about_all_application_snapshots.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_rename_application_snapshot_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_import_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_export_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/upload_application_snapshot_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/download_application_snapshot_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/get_information_about_a_specific_application_snapshot.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_copy_application_snapshot_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_get_categories.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_list_groups_memberships.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_export_artifact_s.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_artifact_updates.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_get_snapshot_list.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_modification_history.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_get_category_artifacts.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_import_artifact_snapshot.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_get_import_options__snapshots.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_set_import_options.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_generate_status_report.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/migration_repeat_export_snapshot.html"
+      ]
+    },
+    {
+      "row": 5,
+      "group_id": "user-activity-reports",
+      "group_name": "User Activity Reports",
+      "applicable_businesses": [
+        "Planning",
+        "FreeForm",
+        "FCCS",
+        "TRCS",
+        "PCMCS",
+        "EPCMCS",
+        "ARCS",
+        "NR",
+        "EDMCS"
+      ],
+      "oracle_documentation_urls": [],
+      "documentation_sources": [
+        {
+          "document": "user-activity-reports/references/api-reference.json",
+          "sha256": "d1d0658fce062eb28237599f7a85153073497fa3d34d53d2134188efcd2b2c6f",
+          "sections": [
+            "common",
+            "infra.access-logs.list",
+            "infra.access-logs.download",
+            "infra.access-logs.records",
+            "infra.activity-reports.list",
+            "infra.activity-reports.latest",
+            "infra.activity-reports.get"
+          ]
+        }
+      ]
+    },
+    {
+      "row": 6,
+      "group_id": "simulate-concurrent-usage",
+      "group_name": "Simulate Concurrent Usage",
+      "applicable_businesses": [
+        "Planning",
+        "FreeForm",
+        "FCCS",
+        "TRCS"
+      ],
+      "oracle_documentation_urls": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_simulate_concurrent_usage.html"
+      ]
+    },
+    {
+      "row": 7,
+      "group_id": "essbase-data-export",
+      "group_name": "Essbase Data Export",
+      "applicable_businesses": [
+        "Planning",
+        "FreeForm",
+        "FCCS",
+        "TRCS",
+        "EPCMCS"
+      ],
+      "oracle_documentation_urls": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/export_essbase_data.html"
+      ]
+    },
+    {
+      "row": 8,
+      "group_id": "essbase-block-analysis",
+      "group_name": "Essbase Block Analysis",
+      "applicable_businesses": [
+        "Planning",
+        "FreeForm",
+        "FCCS",
+        "TRCS"
+      ],
+      "oracle_documentation_urls": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_generate_essbase_block_analysis_report.html"
+      ]
+    },
+    {
+      "row": 9,
+      "group_id": "query-governor-settings",
+      "group_name": "Query Governor Settings",
+      "applicable_businesses": [
+        "Planning",
+        "FreeForm",
+        "FCCS",
+        "TRCS",
+        "PCMCS",
+        "EPCMCS"
+      ],
+      "oracle_documentation_urls": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_get_query_governor_execution_time.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_set_essbase_query_governor_execution_time.html"
+      ]
+    },
+    {
+      "row": 10,
+      "group_id": "files-object-storage-sftp",
+      "group_name": "Files, Object Storage & SFTP",
+      "applicable_businesses": [
+        "Planning",
+        "FreeForm",
+        "FCCS",
+        "TRCS",
+        "PCMCS",
+        "EPCMCS",
+        "ARCS",
+        "NR",
+        "EDMCS"
+      ],
+      "oracle_documentation_urls": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/list_files_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/delete_files_v3.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/delete_folders_v3.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_copy_from_object_store_v3.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_copy_to_object_store_v3.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/upload.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/download.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_copy_file_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/copy_to_sftp.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/copy_from_sftp.html"
+      ]
+    },
+    {
+      "row": 11,
+      "group_id": "environment-services-maintenance",
+      "group_name": "Environment, Services & Maintenance",
+      "applicable_businesses": [
+        "Planning",
+        "FreeForm",
+        "FCCS",
+        "TRCS",
+        "PCMCS",
+        "EPCMCS",
+        "ARCS",
+        "NR",
+        "EDMCS"
+      ],
+      "oracle_documentation_urls": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/get_information_about_all_services.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/restart_the_service_instance_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/run_recreate_on_a_service_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_get_build_version_and_maintenance_time_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_update_maintenance_time_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_update_maintenance_time_skip_next1_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_clone_environment.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/restore_env.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/provide_feedback_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_send_email_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/get_allow_email_dom.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/set_allow_email_dom.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_skip_updates_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/get_idle_session_timeout.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/set_idle_session_timeout.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_send_email.html"
+      ]
+    },
+    {
+      "row": 12,
+      "group_id": "security-administration",
+      "group_name": "Security Administration",
+      "applicable_businesses": [
+        "Planning",
+        "FreeForm",
+        "FCCS",
+        "TRCS",
+        "PCMCS",
+        "EPCMCS",
+        "ARCS",
+        "NR",
+        "EDMCS"
+      ],
+      "oracle_documentation_urls": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_get_restricted_data_access.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_set_restricted_data_access.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_get_virus_scan_on_file_upload.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_set_virus_scan_on_file_upload.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_manage_permission_for_manual_access_to_database_v2.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_set_encryption_key_v2.html"
+      ]
+    }
+  ]
+}

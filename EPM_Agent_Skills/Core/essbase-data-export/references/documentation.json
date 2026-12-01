@@ -1,0 +1,23 @@
+{
+  "applicable_businesses": [
+    "Planning",
+    "FreeForm",
+    "FCCS",
+    "TRCS",
+    "EPCMCS"
+  ],
+  "executable_operation_count": 1,
+  "group_id": "essbase-data-export",
+  "group_name": "Essbase Data Export",
+  "note": "This documentation list mirrors the final workbook mapping. Only reviewed method-path contracts in operations.json are executable; version-discovery, deprecated, and superseded API pages omitted from the workbook are intentionally excluded.",
+  "oracle_documentation_urls": [
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/export_essbase_data.html"
+  ],
+  "schema_version": "1.0",
+  "source": {
+    "address": "A7:K7",
+    "sheet": "Sheet1",
+    "workbook": "REST API Groups_Latest_With_AccessActivity.xlsx",
+    "workbook_sha256": "6bcf8320ff1debb74458e1b0cdf05071c08f42d9902776650df8489ba3649bdf"
+  }
+}

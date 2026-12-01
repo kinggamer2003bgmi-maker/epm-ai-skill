@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/epm/Auth/references/authentication.schema.json",
+  "title": "Oracle EPM shared authentication metadata",
+  "$ref": "#/$defs/authentication",
+  "unevaluatedProperties": false,
+  "$defs": {
+    "authentication": {
+      "type": "object",
+      "required": [
+        "auth_method"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "auth_method": {
+              "const": "basic"
+            }
+          },
+          "required": [
+            "username"
+          ]
+        },
+        {
+          "properties": {
+            "auth_method": {
+              "const": "oauth2"
+            }
+          },
+          "not": {
+            "required": [
+              "username"
+            ]
+          }
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "grant_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "auth_method": {
+                "const": "oauth2"
+              }
+            },
+            "required": [
+              "client_id",
+              "credential_id",
+              "refresh_token_file"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "client_id"
+                  ]
+                },
+                {
+                  "required": [
+                    "credential_id"
+                  ]
+                },
+                {
+                  "required": [
+                    "refresh_token_file"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "properties": {
+        "grant_type": {
+          "const": "refresh_token"
+        },
+        "client_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "credential_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "refresh_token_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "auth_method": {
+          "enum": [
+            "basic",
+            "oauth2"
+          ]
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "^[^:\\r\\n]+$"
+        }
+      }
+    }
+  }
+}

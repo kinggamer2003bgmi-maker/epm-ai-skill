@@ -1,0 +1,6 @@
+interface:
+  display_name: "Files, Object Storage & SFTP"
+  short_description: "Secure Files, object storage & SFTP REST operations"
+  default_prompt: "Use $epm-core to route and safely run a Files, Object Storage & SFTP REST operation."
+policy:
+  allow_implicit_invocation: false

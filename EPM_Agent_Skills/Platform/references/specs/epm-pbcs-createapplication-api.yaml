@@ -1,0 +1,1343 @@
+openapi: 3.0.1
+info:
+  title: Oracle EPM PBCS - Create Application
+  version: "1.0"
+  description: |
+    Creates a new Oracle EPM Planning application.
+    Users must have the Application Creator and Dimension Editor roles to create an application. An environment can contain only one Planning application.
+
+    Supported request business process/application type combinations:
+    - `Planning` / `Custom`
+    - `Planning` / `FreeForm`
+    - `Planning` / `Modules`
+    - `Planning` / `Sales Planning`
+    - `Planning` / `Strategic Workforce Planning`
+    - `Planning` / `Cash Forecasting`
+    - `Financial Consolidation and Close` / `Financial Consolidation and Close`
+    - `FreeForm` / `FreeForm`
+
+servers:
+  - url: https://<server>:<port>/HyperionPlanning/rest/v3
+
+security:
+  - basicAuth: []
+  - ssoTokenHeader: []
+
+paths:
+  /applications:
+    post:
+      summary: Create a Planning application
+      tags:
+        - Applications
+      description: |
+        Creates a Planning application using a JSON request body.
+        Users must have the Application Creator and Dimension Editor roles to create the application. If an application already exists, delete it before creating another application.
+
+        App-type specific behavior:
+        - `Planning` / `Custom` supports `multiCurrencyType` values `Standard` and `Simplified`.
+        - `Planning` / `Custom` and monthly `Planning` / `Modules` support `weeklyDistribution` values `Even`, `4-4-5`, `4-5-4`, `5-4-4`.
+        - `Planning` / `Custom` supports optional `dimensionMembersSourcePath` to import dimension members from a Planning Inbox ZIP path.
+        - `Planning` / `Modules` and `Financial Consolidation and Close` support `planningFrequency` values `12 Months`, `Monthly` (an alias for `12 Months`), and `13 Period`.
+        - `Planning` / `Sales Planning`, `Planning` / `Strategic Workforce Planning`, `Planning` / `Cash Forecasting`, and `Financial Consolidation and Close` do not accept `inputCubes` or `reportingCubes`; cube names are fixed by the selected application type.
+        - `Planning` / `Sales Planning` and `Planning` / `Strategic Workforce Planning` default to monthly planning, support `supportMultiCurrency`, `multiCurrencyType`, `weeklyDistribution`, and `taskFlowType`, and do not accept `planningFrequency` or `enableSandboxes`. When multi-currency is enabled, both use Simplified Multi Currency.
+        - FreeForm supports setup via Essbase file (`.otl`/`.zip`) or Create Cubes payload and does not accept calendar/planning options.
+        - `Planning` / `Cash Forecasting` does not accept `planningFrequency`, `supportMultiCurrency`, `enableSandboxes`, `weeklyDistribution`, or `taskFlowType`.
+        - `Financial Consolidation and Close` defaults to a single-currency consolidation application and `12 Months` planning frequency. Set `supportMultiCurrency` to `true` for multi-currency. Do not send `customDimensions`, `enableSandboxes`, `multiCurrencyType`, `weeklyDistribution`, `taskFlowType`, `inputCubes`, or `reportingCubes`.
+        - `taskFlowType` accepts `Task List` or `EPM Task Manager` for `Planning` / `Custom`, `Planning` / `Modules`, `Planning` / `Sales Planning`, and `Planning` / `Strategic Workforce Planning`.
+        - `Planning` / `Custom` supports `rollingForecast`; `rollingForecastPeriodDuration` may be supplied only when `rollingForecast` is `true`. If enabled and the duration is omitted, the duration defaults to `1`.
+
+        The server also validates case-insensitive cube and dimension name uniqueness, standard-dimension rename collisions, reserved names, and Inbox file existence and contents.
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: '#/components/schemas/PBCSCreateApplicationRequest'
+                - $ref: '#/components/schemas/EPBCSCreateApplicationRequest'
+                - $ref: '#/components/schemas/QTPCreateApplicationRequest'
+                - $ref: '#/components/schemas/SWPCreateApplicationRequest'
+                - $ref: '#/components/schemas/OCFCreateApplicationRequest'
+                - $ref: '#/components/schemas/FCCSCreateApplicationRequest'
+                - $ref: '#/components/schemas/FreeFormCreateApplicationRequest'
+              discriminator:
+                propertyName: applicationType
+                mapping:
+                  Custom: '#/components/schemas/PBCSCreateApplicationRequest'
+                  Modules: '#/components/schemas/EPBCSCreateApplicationRequest'
+                  Sales Planning: '#/components/schemas/QTPCreateApplicationRequest'
+                  Strategic Workforce Planning: '#/components/schemas/SWPCreateApplicationRequest'
+                  Cash Forecasting: '#/components/schemas/OCFCreateApplicationRequest'
+                  Financial Consolidation and Close: '#/components/schemas/FCCSCreateApplicationRequest'
+                  FreeForm: '#/components/schemas/FreeFormCreateApplicationRequest'
+            examples:
+              pbcs:
+                summary: PBCS create request
+                value:
+                  name: App1001
+                  description: Planning and Budgeting application
+                  businessProcessType: Planning
+                  applicationType: Custom
+                  startYear: 2026
+                  numberOfYears: 5
+                  planningFrequency: Monthly
+                  fiscalYearStartMonth: January
+                  defaultCurrency: USD
+                  supportMultiCurrency: true
+                  multiCurrencyType: Simplified
+                  weeklyDistribution: Even
+                  taskFlowType: EPM Task Manager
+                  inputCubes:
+                    - name: Plan1
+                    - name: Plan2
+                      description: Additional BSO cube
+                  reportingCubes:
+                    - name: Rep1
+                    - name: Plan3
+                      description: Additional ASO cube
+                  customDimensions:
+                    - Product
+                    - Channel
+                  standardDimensionRenames:
+                    - sourceDimension: Account
+                      renamedDimensionName: Ledger
+                    - sourceDimension: Entity
+                      renamedDimensionName: Market
+                  dimensionMembersSourcePath: PBCS_CreateApp_Years.zip
+                  enableSandboxes: false
+              epbcs12:
+                summary: EPBCS monthly create request
+                value:
+                  name: App2001
+                  description: Enterprise planning application
+                  businessProcessType: Planning
+                  applicationType: Modules
+                  startYear: 2026
+                  numberOfYears: 5
+                  planningFrequency: 12 Months
+                  weeklyDistribution: Even
+                  fiscalYearStartMonth: January
+                  defaultCurrency: USD
+                  supportMultiCurrency: true
+                  inputCubes:
+                    - name: ModFs
+                  reportingCubes:
+                    - name: ModAso
+                  enableSandboxes: false
+              epbcs13:
+                summary: EPBCS 13-period create request
+                value:
+                  name: App2002
+                  description: Enterprise planning application with 13-period calendar
+                  businessProcessType: Planning
+                  applicationType: Modules
+                  startYear: 2026
+                  numberOfYears: 5
+                  planningFrequency: 13 Period
+                  defaultCurrency: USD
+                  supportMultiCurrency: true
+                  inputCubes:
+                    - name: ModFs
+                  reportingCubes:
+                    - name: ModAso
+                  enableSandboxes: false
+                  period13:
+                    prefix: TP
+                    distribution: 3-3-3-4
+                    fiscalYearEndDayOfWeek: Saturday
+                    closestToMonthEnd: false
+                    fiscalYearEndMonth: December
+                    extraWeekFiscalPeriod: 13
+                    fiscalCalendarYear: Current Calendar Year
+              qtp:
+                summary: QTP create request
+                value:
+                  name: App3001
+                  description: Quota planning application
+                  businessProcessType: Planning
+                  applicationType: Sales Planning
+                  startYear: 2026
+                  numberOfYears: 3
+                  fiscalYearStartMonth: January
+                  defaultCurrency: USD
+                  supportMultiCurrency: true
+                  multiCurrencyType: Simplified
+                  weeklyDistribution: Even
+                  taskFlowType: Task List
+              swp:
+                summary: SWP create request
+                value:
+                  name: App4001
+                  description: Strategic workforce planning application
+                  businessProcessType: Planning
+                  applicationType: Strategic Workforce Planning
+                  startYear: 2026
+                  numberOfYears: 3
+                  fiscalYearStartMonth: January
+                  defaultCurrency: USD
+                  supportMultiCurrency: true
+                  multiCurrencyType: Simplified
+                  weeklyDistribution: Even
+              ocf:
+                summary: OCF create request
+                value:
+                  name: App5001
+                  description: Cash forecasting application
+                  businessProcessType: Planning
+                  applicationType: Cash Forecasting
+                  startYear: 2026
+                  numberOfYears: 3
+                  fiscalYearStartMonth: January
+                  defaultCurrency: USD
+              fccs:
+                summary: FCCS create request
+                value:
+                  name: FCCS100
+                  description: Financial Consolidation and Close application
+                  businessProcessType: Financial Consolidation and Close
+                  applicationType: Financial Consolidation and Close
+                  startYear: 2026
+                  numberOfYears: 5
+                  planningFrequency: 13 Period
+                  period13:
+                    prefix: P
+                    distribution: 3-3-3-4
+                  defaultCurrency: USD
+                  supportMultiCurrency: true
+              freeform:
+                summary: FreeForm create request (Essbase file setup)
+                value:
+                  name: FFAPP1
+                  description: FreeForm app from OTL
+                  businessProcessType: FreeForm
+                  applicationType: FreeForm
+                  setupType: Import File
+                  sourceFile: Basic.otl
+              freeformCreateCubes:
+                summary: FreeForm create request (Create Cubes setup)
+                value:
+                  name: FFAPP2
+                  description: FreeForm app with explicit cubes
+                  businessProcessType: FreeForm
+                  applicationType: FreeForm
+                  setupType: Create Cubes
+                  inputCubes:
+                    - name: Plan1
+                  reportingCubes:
+                    - name: Rep1
+                  standardDimensions:
+                    - dimensionType: ACCOUNT
+                      name: Account
+                    - dimensionType: ENTITY
+                      name: Entity
+                    - dimensionType: PERIOD
+                      name: Period
+      responses:
+        '201':
+          description: Application created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateApplicationResponse'
+              examples:
+                created:
+                  value:
+                    name: App1001
+                    type: PBCS
+                    links:
+                      - rel: self
+                        href: "https://<server>:<port>/HyperionPlanning/efsuirest/v3/applications/App1001"
+                        action: GET
+        '400':
+          description: Invalid request payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: User must have the Application Creator and Dimension Editor roles to manage applications
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Another application creation is already in progress.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error during application creation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+    ssoTokenHeader:
+      type: apiKey
+      in: header
+      name: sso_token
+
+  schemas:
+    EPBCSCreateApplicationRequest:
+      oneOf:
+        - $ref: '#/components/schemas/EPBCSMonthlyCreateApplicationRequest'
+        - $ref: '#/components/schemas/EPBCS13PeriodCreateApplicationRequest'
+
+    PBCSCreateApplicationRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - description
+        - businessProcessType
+        - applicationType
+        - inputCubes
+        - reportingCubes
+      properties:
+        name:
+          type: string
+          maxLength: 8
+          pattern: '^[A-Za-z0-9_]+$'
+          description: Application name. Maximum length is 8 characters.
+          example: App1001
+        description:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: '[^\u0000-\u0020]'
+          description: Application description. Must not be empty after trimming.
+          example: Planning application
+        businessProcessType:
+          type: string
+          enum:
+            - Planning
+        applicationType:
+          type: string
+          enum:
+            - Custom
+        startYear:
+          type: integer
+          minimum: 1000
+          maximum: 9999
+          description: Fiscal start year.
+          example: 2026
+        numberOfYears:
+          type: integer
+          minimum: 1
+          description: Number of years to create in the calendar.
+          example: 5
+        planningFrequency:
+          type: string
+          enum:
+            - 12 Months
+            - Monthly
+            - Weekly
+            - Quarterly
+          default: 12 Months
+          description: |
+            Planning frequency for PBCS.
+            If omitted, the service defaults to `12 Months`.
+        fiscalYearStartMonth:
+          $ref: '#/components/schemas/MonthName'
+        defaultCurrency:
+          type: string
+          description: Default application currency.
+          example: USD
+        supportMultiCurrency:
+          type: boolean
+          description: Enables multi-currency support.
+          default: true
+        multiCurrencyType:
+          type: string
+          enum:
+            - Standard
+            - Simplified
+          description: Selects the multi-currency mode for PBCS. PBCS defaults to Simplified when omitted. Sales Planning and Strategic Workforce Planning accept this property but always use Simplified Multi Currency when multi-currency is enabled.
+        enableSandboxes:
+          type: boolean
+          description: Enables sandboxes.
+          default: false
+        taskFlowType:
+          $ref: '#/components/schemas/TaskFlowType'
+        rollingForecast:
+          type: boolean
+          default: false
+          description: Enables rolling forecast for Planning / Custom only.
+          example: true
+        rollingForecastPeriodDuration:
+          type: integer
+          description: Rolling-forecast duration. May be supplied only when rollingForecast is true; defaults to 1 when enabled and omitted.
+          example: 3
+        inputCubes:
+          type: array
+          minItems: 1
+          maxItems: 3
+          description: BSO input cubes. The first item is the primary input cube; additional items become PBCS custom BSO cubes. At most two additional cubes are allowed across `inputCubes` and `reportingCubes` combined.
+          items:
+            $ref: '#/components/schemas/CubeName'
+        reportingCubes:
+          type: array
+          minItems: 1
+          maxItems: 3
+          description: ASO reporting cubes. The first item is the primary reporting cube; additional items become PBCS custom ASO cubes. At most two additional cubes are allowed across `inputCubes` and `reportingCubes` combined.
+          items:
+            $ref: '#/components/schemas/CubeName'
+        weeklyDistribution:
+          type: string
+          enum:
+            - Even
+            - 4-4-5
+            - 4-5-4
+            - 5-4-4
+          description: |
+            Weekly distribution pattern for monthly planning.
+            Supported for `PBCS` when `planningFrequency = Monthly`, and for `EPBCS` when `planningFrequency = 12 Months`.
+          example: Even
+        customDimensions:
+          type: array
+          maxItems: 3
+          description: |
+            Optional additional custom dimensions for PBCS. Names must be unique and must not collide with
+            the final standard dimension names after applying `standardDimensionRenames`.
+          items:
+            type: string
+            maxLength: 80
+            pattern: '^[^\[\]\(\){}:,;+=<>\|\\\"\t]+$'
+        standardDimensionRenames:
+          type: array
+          description: |
+            Optional standard dimension rename list for PBCS. Each `sourceDimension` can appear at most once,
+            and the final renamed standard dimension names must remain unique.
+          items:
+            $ref: '#/components/schemas/DimensionRename'
+        dimensionMembersSourcePath:
+          type: string
+          description: |
+            Optional Planning Inbox path for importing PBCS dimension members during app creation.
+            Supports only a `.zip` file in Planning Inbox.
+            The ZIP entries must be dimension member CSV files whose base filenames match dimension names.
+          example: imports/PbcsMembers.zip
+      allOf:
+        # A fiscal start month is meaningful only for monthly calendars.
+        - anyOf:
+            - not:
+                required: [fiscalYearStartMonth]
+            - properties:
+                planningFrequency:
+                  enum: [Monthly, 12 Months]
+        # Two primary cubes plus at most two additional cubes.
+        - anyOf:
+            - properties:
+                inputCubes: {maxItems: 1}
+            - properties:
+                inputCubes: {maxItems: 2}
+                reportingCubes: {maxItems: 2}
+            - properties:
+                reportingCubes: {maxItems: 1}
+        - anyOf:
+            - not:
+                required: [rollingForecastPeriodDuration]
+            - required: [rollingForecast]
+              properties:
+                rollingForecast:
+                  enum: [true]
+      anyOf:
+        - not:
+            required:
+              - weeklyDistribution
+        - properties:
+            planningFrequency:
+              enum:
+                - Monthly
+                - 12 Months
+      not:
+        required: [multiCurrencyType, supportMultiCurrency]
+        properties:
+          supportMultiCurrency:
+            enum: [false]
+      description: |
+        PBCS create payload.
+        If `supportMultiCurrency` is `true`, `multiCurrencyType` may be `Standard` or `Simplified`.
+        `weeklyDistribution` is optional for monthly `PBCS` and monthly `EPBCS` (`12 Months`) and supports `Even`, `4-4-5`, `4-5-4`, `5-4-4`.
+        Cube payload for Planning / Custom uses `inputCubes` for BSO cubes and `reportingCubes` for ASO cubes.
+        Additional cube-list entries are treated as custom cubes. At least one `inputCubes` item and one `reportingCubes` item are required, and at most two additional cube-list entries are allowed across both lists. `customDimensions` is supported only for Planning / Custom.
+
+    CubeName:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          maxLength: 8
+          pattern: '^[A-Za-z0-9_]+$'
+          description: Cube name.
+          example: Plan1
+        description:
+          type: string
+          maxLength: 255
+          description: Optional cube description.
+
+    DimensionRename:
+      type: object
+      additionalProperties: false
+      required:
+        - sourceDimension
+        - renamedDimensionName
+      properties:
+        sourceDimension:
+          type: string
+          enum:
+            - Years
+            - Period
+            - Scenario
+            - Version
+            - Account
+            - Entity
+          description: Standard PBCS dimension to rename.
+        renamedDimensionName:
+          type: string
+          maxLength: 80
+          description: |
+            New name for the standard dimension. Final renamed standard dimension names must remain unique.
+          example: Ledger
+
+    NonPbcsDimensionRename:
+      type: object
+      additionalProperties: false
+      required:
+        - sourceDimension
+        - renamedDimensionName
+      properties:
+        sourceDimension:
+          type: string
+          enum:
+            - Period
+            - Scenario
+            - Version
+            - Account
+            - Entity
+          description: Standard dimension to rename for non-PBCS app types.
+        renamedDimensionName:
+          type: string
+          maxLength: 80
+          description: |
+            New name for the standard dimension. Final renamed standard dimension names must remain unique.
+          example: Ledger
+
+    EPBCSMonthlyCreateApplicationRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - description
+        - businessProcessType
+        - applicationType
+        - inputCubes
+        - reportingCubes
+      properties:
+        name:
+          type: string
+          maxLength: 8
+          pattern: '^[A-Za-z0-9_]+$'
+          description: Application name. Maximum length is 8 characters.
+          example: App1001
+        description:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: '[^\u0000-\u0020]'
+          description: Application description. Must not be empty after trimming.
+          example: Planning application
+        businessProcessType:
+          type: string
+          enum:
+            - Planning
+        applicationType:
+          type: string
+          enum:
+            - Modules
+        startYear:
+          type: integer
+          minimum: 1000
+          maximum: 9999
+          description: Fiscal start year.
+          example: 2026
+        numberOfYears:
+          type: integer
+          minimum: 1
+          description: Number of years to create in the calendar.
+          example: 5
+        planningFrequency:
+          type: string
+          enum:
+            - 12 Months
+            - Monthly
+          default: 12 Months
+          description: |
+            Planning frequency for EPBCS monthly applications. `Monthly` is an alias for `12 Months`.
+            If omitted, the service defaults to `12 Months`.
+        fiscalYearStartMonth:
+          $ref: '#/components/schemas/MonthName'
+        defaultCurrency:
+          type: string
+          description: Default application currency.
+          example: USD
+        supportMultiCurrency:
+          type: boolean
+          description: Enables multi-currency support.
+          default: true
+        enableSandboxes:
+          type: boolean
+          description: Enables sandboxes.
+          default: false
+        taskFlowType:
+          $ref: '#/components/schemas/TaskFlowType'
+        inputCubes:
+          type: array
+          minItems: 1
+          maxItems: 1
+          items:
+            $ref: '#/components/schemas/CubeName'
+        reportingCubes:
+          type: array
+          minItems: 1
+          maxItems: 1
+          items:
+            $ref: '#/components/schemas/CubeName'
+        weeklyDistribution:
+          type: string
+          enum:
+            - Even
+            - 4-4-5
+            - 4-5-4
+            - 5-4-4
+          description: |
+            Optional weekly distribution pattern for EPBCS monthly planning (`12 Months`).
+        standardDimensionRenames:
+          type: array
+          items:
+            $ref: '#/components/schemas/NonPbcsDimensionRename'
+      description: |
+        EPBCS monthly create payload.
+        `weeklyDistribution` is optional and supports `Even`, `4-4-5`, `4-5-4`, `5-4-4`.
+        `fiscalYearStartMonth` is valid when `planningFrequency` is `12 Months` or `Monthly`, or when the frequency is omitted.
+
+    EPBCS13PeriodCreateApplicationRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - description
+        - businessProcessType
+        - applicationType
+        - inputCubes
+        - reportingCubes
+        - planningFrequency
+      properties:
+        name:
+          type: string
+          maxLength: 8
+          pattern: '^[A-Za-z0-9_]+$'
+          description: Application name. Maximum length is 8 characters.
+          example: App1001
+        description:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: '[^\u0000-\u0020]'
+          description: Application description. Must not be empty after trimming.
+          example: Planning application
+        businessProcessType:
+          type: string
+          enum:
+            - Planning
+        applicationType:
+          type: string
+          enum:
+            - Modules
+        startYear:
+          type: integer
+          minimum: 1000
+          maximum: 9999
+          description: Fiscal start year.
+          example: 2026
+        numberOfYears:
+          type: integer
+          minimum: 1
+          description: Number of years to create in the calendar.
+          example: 5
+        planningFrequency:
+          type: string
+          enum:
+            - 13 Period
+        defaultCurrency:
+          type: string
+          description: Default application currency.
+          example: USD
+        supportMultiCurrency:
+          type: boolean
+          description: Enables multi-currency support.
+          default: true
+        enableSandboxes:
+          type: boolean
+          description: Enables sandboxes.
+          default: false
+        taskFlowType:
+          $ref: '#/components/schemas/TaskFlowType'
+        inputCubes:
+          type: array
+          minItems: 1
+          maxItems: 1
+          items:
+            $ref: '#/components/schemas/CubeName'
+        reportingCubes:
+          type: array
+          minItems: 1
+          maxItems: 1
+          items:
+            $ref: '#/components/schemas/CubeName'
+        standardDimensionRenames:
+          type: array
+          items:
+            $ref: '#/components/schemas/NonPbcsDimensionRename'
+        period13:
+          $ref: '#/components/schemas/Period13Options'
+      description: |
+        EPBCS 13-period create payload.
+        `period13` is optional. If omitted, the existing 13-period defaults apply, including prefix `TP` and distribution `3-3-3-4`.
+        `fiscalYearStartMonth` must not be sent for this variant.
+
+    QTPCreateApplicationRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - description
+        - businessProcessType
+        - applicationType
+      properties:
+        name:
+          type: string
+          maxLength: 8
+          pattern: '^[A-Za-z0-9_]+$'
+          description: Application name. Maximum length is 8 characters.
+          example: App1001
+        description:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: '[^\u0000-\u0020]'
+          description: Application description. Must not be empty after trimming.
+          example: Planning application
+        businessProcessType:
+          type: string
+          enum:
+            - Planning
+        applicationType:
+          type: string
+          enum:
+            - Sales Planning
+        startYear:
+          type: integer
+          minimum: 1000
+          maximum: 9999
+          description: Fiscal start year.
+          example: 2026
+        numberOfYears:
+          type: integer
+          minimum: 1
+          description: Number of years to create in the calendar.
+          example: 5
+        fiscalYearStartMonth:
+          $ref: '#/components/schemas/MonthName'
+        defaultCurrency:
+          type: string
+          description: Default application currency.
+          example: USD
+        supportMultiCurrency:
+          type: boolean
+          description: Enables multi-currency support.
+          default: true
+        multiCurrencyType:
+          type: string
+          enum:
+            - Standard
+            - Simplified
+        taskFlowType:
+          $ref: '#/components/schemas/TaskFlowType'
+        weeklyDistribution:
+          type: string
+          enum:
+            - Even
+            - 4-4-5
+            - 4-5-4
+            - 5-4-4
+        standardDimensionRenames:
+          type: array
+          items:
+            $ref: '#/components/schemas/NonPbcsDimensionRename'
+      not:
+        required: [multiCurrencyType, supportMultiCurrency]
+        properties:
+          supportMultiCurrency:
+            enum: [false]
+      description: |
+        QTP create payload.
+        QTP defaults to monthly planning, does not accept `planningFrequency` or `enableSandboxes`,
+        and does not accept `inputCubes` or `reportingCubes`; reporting cube defaults to `SALESREP`.
+        If `supportMultiCurrency` is omitted, or set to `true`, QTP creates a Simplified Multi Currency application. `multiCurrencyType` does not change this behavior.
+
+    SWPCreateApplicationRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - description
+        - businessProcessType
+        - applicationType
+      properties:
+        name:
+          type: string
+          maxLength: 8
+          pattern: '^[A-Za-z0-9_]+$'
+          description: Application name. Maximum length is 8 characters.
+          example: App1001
+        description:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: '[^\u0000-\u0020]'
+          description: Application description. Must not be empty after trimming.
+          example: Planning application
+        businessProcessType:
+          type: string
+          enum:
+            - Planning
+        applicationType:
+          type: string
+          enum:
+            - Strategic Workforce Planning
+        startYear:
+          type: integer
+          minimum: 1000
+          maximum: 9999
+          description: Fiscal start year.
+          example: 2026
+        numberOfYears:
+          type: integer
+          minimum: 1
+          description: Number of years to create in the calendar.
+          example: 5
+        fiscalYearStartMonth:
+          $ref: '#/components/schemas/MonthName'
+        defaultCurrency:
+          type: string
+          description: Default application currency.
+          example: USD
+        supportMultiCurrency:
+          type: boolean
+          description: Enables multi-currency support.
+          default: true
+        multiCurrencyType:
+          type: string
+          enum:
+            - Standard
+            - Simplified
+        taskFlowType:
+          $ref: '#/components/schemas/TaskFlowType'
+        weeklyDistribution:
+          type: string
+          enum:
+            - Even
+            - 4-4-5
+            - 4-5-4
+            - 5-4-4
+        standardDimensionRenames:
+          type: array
+          items:
+            $ref: '#/components/schemas/NonPbcsDimensionRename'
+      not:
+        required: [multiCurrencyType, supportMultiCurrency]
+        properties:
+          supportMultiCurrency:
+            enum: [false]
+      description: |
+        SWP create payload.
+        SWP defaults to monthly planning, does not accept `planningFrequency` or `enableSandboxes`,
+        and does not accept `inputCubes` or `reportingCubes`; reporting cube defaults to `HCMREP`.
+        If `supportMultiCurrency` is omitted, or set to `true`, SWP creates a Simplified Multi Currency application. `multiCurrencyType` does not change this behavior.
+
+    OCFCreateApplicationRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - description
+        - businessProcessType
+        - applicationType
+      properties:
+        name:
+          type: string
+          maxLength: 8
+          pattern: '^[A-Za-z0-9_]+$'
+          description: Application name. Maximum length is 8 characters.
+          example: App1001
+        description:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: '[^\u0000-\u0020]'
+          description: Application description. Must not be empty after trimming.
+          example: Planning application
+        businessProcessType:
+          type: string
+          enum:
+            - Planning
+        applicationType:
+          type: string
+          enum:
+            - Cash Forecasting
+        startYear:
+          type: integer
+          minimum: 1000
+          maximum: 9999
+          description: Fiscal start year.
+          example: 2026
+        numberOfYears:
+          type: integer
+          minimum: 1
+          description: Number of years to create in the calendar.
+          example: 5
+        fiscalYearStartMonth:
+          $ref: '#/components/schemas/MonthName'
+        defaultCurrency:
+          type: string
+          description: Default application currency.
+          example: USD
+        standardDimensionRenames:
+          type: array
+          items:
+            $ref: '#/components/schemas/NonPbcsDimensionRename'
+      description: |
+        OCF create payload.
+        Do not send `planningFrequency`, `supportMultiCurrency`, `enableSandboxes`, `weeklyDistribution`, or `taskFlowType`.
+
+    FCCSCreateApplicationRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - description
+        - businessProcessType
+        - applicationType
+      properties:
+        name:
+          type: string
+          maxLength: 8
+          pattern: '^[A-Za-z0-9_]+$'
+          description: Application name. Maximum length is 8 characters.
+          example: App1001
+        description:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: '[^\u0000-\u0020]'
+          description: Application description. Must not be empty after trimming.
+          example: Planning application
+        businessProcessType:
+          type: string
+          enum:
+            - Financial Consolidation and Close
+        applicationType:
+          type: string
+          enum:
+            - Financial Consolidation and Close
+        startYear:
+          type: integer
+          minimum: 1000
+          maximum: 9999
+          description: Fiscal start year.
+          example: 2026
+        numberOfYears:
+          type: integer
+          minimum: 1
+          description: Number of years to create in the calendar.
+          example: 5
+        fiscalYearStartMonth:
+          $ref: '#/components/schemas/MonthName'
+        defaultCurrency:
+          type: string
+          description: Default application currency.
+          example: USD
+        supportMultiCurrency:
+          type: boolean
+          description: |
+            FCCS defaults to a single-currency application when omitted or `false`.
+            Set to `true` for a multi-currency application.
+          default: false
+        planningFrequency:
+          type: string
+          enum:
+            - 12 Months
+            - Monthly
+            - 13 Period
+          default: 12 Months
+          description: FCCS period frequency. `Monthly` is an alias for `12 Months`. If omitted, the service defaults to `12 Months`.
+        createHytdMembers:
+          type: boolean
+          description: Create HYTD members in the FCCS period hierarchy.
+          default: false
+        period13:
+          $ref: '#/components/schemas/FccsPeriod13Options'
+      oneOf:
+        - properties:
+            planningFrequency:
+              enum:
+                - 12 Months
+                - Monthly
+          not:
+            required:
+              - period13
+        - required:
+            - planningFrequency
+          properties:
+            planningFrequency:
+              enum:
+                - 13 Period
+          not:
+            required:
+              - fiscalYearStartMonth
+      description: |
+        FCCS create payload.
+        `fiscalYearStartMonth` is valid only for `12 Months` or `Monthly`, including the default when frequency is omitted.
+        `period13` is valid only for `13 Period`; when omitted for `13 Period`, prefix defaults to `P` and distribution defaults to `3-3-3-4`.
+        Do not send `enableSandboxes`, `multiCurrencyType`, `weeklyDistribution`, `taskFlowType`, `inputCubes`, `reportingCubes`, or `periodMovementDenseModel`.
+
+    FreeFormCreateApplicationRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - description
+        - businessProcessType
+        - applicationType
+      properties:
+        name:
+          type: string
+          maxLength: 8
+          pattern: '^[A-Za-z0-9_]+$'
+          description: Application name. Maximum length is 8 characters.
+          example: App1001
+        description:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: '[^\u0000-\u0020]'
+          description: Application description. Must not be empty after trimming.
+          example: Planning application
+        businessProcessType:
+          type: string
+          enum:
+            - Planning
+            - FreeForm
+        applicationType:
+          type: string
+          enum:
+            - FreeForm
+        setupType:
+          $ref: '#/components/schemas/FreeFormSetupType'
+        sourceFile:
+          type: string
+          pattern: '\.(?:[oO][tT][lL]|[zZ][iI][pP])$'
+          description: |
+            Source file name in Planning Inbox for FreeForm Import File setup. Supported extensions are `.otl` and `.zip`.
+            Required when `setupType` is `Import File`; not allowed when `setupType` is `Create Cubes`.
+        inputCubes:
+          type: array
+          maxItems: 12
+          description: BSO cube list for FreeForm Create Cubes setup. The combined total of inputCubes and reportingCubes cannot exceed 12.
+          items:
+            $ref: '#/components/schemas/CubeName'
+        reportingCubes:
+          type: array
+          maxItems: 12
+          description: ASO cube list for FreeForm Create Cubes setup. The combined total of inputCubes and reportingCubes cannot exceed 12.
+          items:
+            $ref: '#/components/schemas/CubeName'
+        standardDimensions:
+          type: array
+          description: |
+            Optional standard dimensions for FreeForm Create Cubes setup.
+            Each listed dimension is enabled across created cubes; omitted standard dimensions are disabled.
+            Supported dimension types are `ACCOUNT`, `ENTITY`, and `PERIOD`.
+            Not allowed when `setupType` is `Import File`.
+          items:
+            $ref: '#/components/schemas/FreeFormStandardDimension'
+      allOf:
+        # Enforce at most 12 cubes across both lists, including either list alone.
+        - anyOf:
+            - properties:
+                inputCubes: {maxItems: 0}
+                reportingCubes: {maxItems: 12}
+            - properties:
+                inputCubes: {maxItems: 1}
+                reportingCubes: {maxItems: 11}
+            - properties:
+                inputCubes: {maxItems: 2}
+                reportingCubes: {maxItems: 10}
+            - properties:
+                inputCubes: {maxItems: 3}
+                reportingCubes: {maxItems: 9}
+            - properties:
+                inputCubes: {maxItems: 4}
+                reportingCubes: {maxItems: 8}
+            - properties:
+                inputCubes: {maxItems: 5}
+                reportingCubes: {maxItems: 7}
+            - properties:
+                inputCubes: {maxItems: 6}
+                reportingCubes: {maxItems: 6}
+            - properties:
+                inputCubes: {maxItems: 7}
+                reportingCubes: {maxItems: 5}
+            - properties:
+                inputCubes: {maxItems: 8}
+                reportingCubes: {maxItems: 4}
+            - properties:
+                inputCubes: {maxItems: 9}
+                reportingCubes: {maxItems: 3}
+            - properties:
+                inputCubes: {maxItems: 10}
+                reportingCubes: {maxItems: 2}
+            - properties:
+                inputCubes: {maxItems: 11}
+                reportingCubes: {maxItems: 1}
+            - properties:
+                inputCubes: {maxItems: 12}
+                reportingCubes: {maxItems: 0}
+      oneOf:
+        - required:
+            - setupType
+            - sourceFile
+          properties:
+            setupType:
+              enum:
+                - Import File
+          not:
+            anyOf:
+              - required: [inputCubes]
+              - required: [reportingCubes]
+              - required: [standardDimensions]
+        - properties:
+            setupType:
+              enum:
+                - Create Cubes
+          anyOf:
+            - required: [inputCubes]
+              properties:
+                inputCubes:
+                  minItems: 1
+            - required: [reportingCubes]
+              properties:
+                reportingCubes:
+                  minItems: 1
+          not:
+            required:
+              - sourceFile
+      description: |
+        FreeForm create payload. Use `Planning` / `FreeForm` or `FreeForm` / `FreeForm`.
+        `setupType` accepts:
+        - `Import File`: imports from `sourceFile` in Planning Inbox.
+        - `Create Cubes`: provisions BSO cubes from `inputCubes` and ASO cubes from `reportingCubes`.
+        For Create Cubes, the combined total of BSO and ASO cubes cannot exceed 12.
+        If `setupType` is omitted, the service defaults to `Create Cubes`.
+
+    FreeFormSetupType:
+      type: string
+      enum:
+        - Import File
+        - Create Cubes
+      default: Create Cubes
+      description: FreeForm setup mode.
+
+    FreeFormCube:
+      type: object
+      additionalProperties: false
+      required:
+        - cubeName
+      properties:
+        cubeName:
+          type: string
+          maxLength: 8
+          pattern: '^[A-Za-z0-9_]+$'
+          description: FreeForm cube name.
+        aso:
+          type: boolean
+          description: Set `true` to create ASO cube; otherwise BSO/generic cube.
+
+    FreeFormStandardDimension:
+      type: object
+      additionalProperties: false
+      required:
+        - dimensionType
+      properties:
+        dimensionType:
+          type: string
+          enum:
+            - ACCOUNT
+            - ENTITY
+            - PERIOD
+        name:
+          type: string
+          maxLength: 80
+          description: Optional override name for the selected standard dimension.
+
+    TaskFlowType:
+      type: string
+      enum:
+        - Task List
+        - EPM Task Manager
+      description: |
+        Optional task flow model.
+        Supported only for `PBCS`, `EPBCS`, `QTP`, and `SWP`.
+
+    FccsPeriod13Options:
+      type: object
+      additionalProperties: false
+      properties:
+        prefix:
+          type: string
+          maxLength: 15
+          pattern: '^[A-Za-z0-9_]+$'
+          default: P
+          example: P
+        distribution:
+          type: string
+          enum:
+            - 3-3-3-4
+            - 3-3-4-3
+            - 3-4-3-3
+            - 4-3-3-3
+          default: 3-3-3-4
+          description: FCCS 13-period distribution model.
+
+    Period13Options:
+      type: object
+      additionalProperties: false
+      properties:
+        prefix:
+          type: string
+          maxLength: 15
+          pattern: '^[A-Za-z0-9_]+$'
+          example: TP
+        distribution:
+          type: string
+          enum:
+            - 3-3-3-4
+            - 3-3-4-3
+            - 3-4-3-3
+            - 4-3-3-3
+          description: 13-period weekly distribution model.
+        fiscalYearEndDayOfWeek:
+          type: string
+          enum:
+            - Sunday
+            - Monday
+            - Tuesday
+            - Wednesday
+            - Thursday
+            - Friday
+            - Saturday
+        closestToMonthEnd:
+          type: boolean
+          description: |
+            `false` means use the last occurrence in the month.
+            `true` means use the day closest to the end of the month.
+        fiscalYearEndMonth:
+          $ref: '#/components/schemas/MonthName'
+        extraWeekFiscalPeriod:
+          type: integer
+          minimum: 1
+          maximum: 13
+          example: 13
+        fiscalCalendarYear:
+          type: string
+          enum:
+            - Current Calendar Year
+            - Previous Calendar Year
+
+    MonthName:
+      type: string
+      enum:
+        - January
+        - February
+        - March
+        - April
+        - May
+        - June
+        - July
+        - August
+        - September
+        - October
+        - November
+        - December
+
+    CreateApplicationResponse:
+      type: object
+      required:
+        - name
+        - type
+        - links
+      properties:
+        name:
+          type: string
+          description: Name of the created application.
+          example: App1001
+        type:
+          type: string
+          description: Application type from the create request.
+          example: PBCS
+        links:
+          type: array
+          description: Links for the created application. The href is derived from the request base URI.
+          items:
+            $ref: '#/components/schemas/Link'
+
+    Link:
+      type: object
+      properties:
+        rel:
+          type: string
+          description: Link relation.
+          example: self
+        href:
+          type: string
+          description: Absolute target URL.
+          example: "https://<server>:<port>/HyperionPlanning/efsuirest/v3/applications/App1001"
+        action:
+          type: string
+          description: HTTP method for the link target.
+          example: GET
+
+    ErrorResponse:
+      type: object
+      properties:
+        detail:
+          type: string
+          description: Error detail.
+          example: User must have the Application Creator and Dimension Editor roles to manage applications.

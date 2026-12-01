@@ -1,0 +1,4 @@
+interface:
+  display_name: "Planning Data Exploration Guide"
+  short_description: "Form, POV and bounded Planning data workflow"
+  default_prompt: "Use $epm-planning and its data exploration guide for this Planning question."

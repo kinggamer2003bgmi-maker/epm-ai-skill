@@ -1,0 +1,771 @@
+openapi: 3.0.1
+info:
+  title: Oracle EPM PBCS Users and POV API
+  version: 1.0.0
+  description: Retrieve user profiles and photos, and retrieve, merge, or replace dimension/member POV selections.
+servers:
+  - url: https://<server>:<port>/HyperionPlanning/rest/v3
+
+security:
+- basicAuth: []
+paths:
+  /applications/{application}/me:
+    get:
+      operationId: getMyProfile
+      summary: Get current user profile
+      description: Returns login name, display name, groups, roles, and MRU member selections. Requests for another
+        user require administrator access.
+      security:
+      - basicAuth: []
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+  /applications/{application}/me/pov:
+    get:
+      operationId: retrieveMyPov
+      summary: Retrieve current user POV
+      description: Returns the current dimension/member selections. Each supplied dimension must resolve to a single
+        valid member; invalid references fail. Access to another user requires administrator privileges.
+      security:
+      - basicAuth: []
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pov'
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+    post:
+      operationId: mergeMyPov
+      summary: Merge current user POV
+      description: Updates supplied dimensions while preserving other existing POV selections. Each supplied dimension
+        must resolve to a single valid member; invalid references fail. Access to another user requires administrator
+        privileges.
+      security:
+      - basicAuth: []
+      responses:
+        '201':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pov'
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pov'
+            example:
+              pov:
+                Scenario: Actual
+                Version: Working
+                Entity: East
+    put:
+      operationId: replaceMyPov
+      summary: Replace current user POV
+      description: Replaces existing POV selections with the supplied map. Each supplied dimension must resolve
+        to a single valid member; invalid references fail. Access to another user requires administrator privileges.
+      security:
+      - basicAuth: []
+      responses:
+        '201':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pov'
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pov'
+            example:
+              pov:
+                Scenario: Actual
+                Version: Working
+                Entity: East
+  /applications/{application}/users/{username}:
+    get:
+      operationId: getUserProfile
+      summary: Get a named user profile
+      description: Returns login name, display name, groups, roles, and MRU member selections. Requests for another
+        user require administrator access.
+      security:
+      - basicAuth: []
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+      - name: username
+        in: path
+        required: true
+        description: User login name. Access to another user requires administrator privileges.
+        schema:
+          type: string
+          description: User login name. Access to another user requires administrator privileges.
+          example: planner1
+  /applications/{application}/users/{username}/pov:
+    get:
+      operationId: retrieveUserPov
+      summary: Retrieve named user POV
+      description: Returns the current dimension/member selections. Each supplied dimension must resolve to a single
+        valid member; invalid references fail. Access to another user requires administrator privileges.
+      security:
+      - basicAuth: []
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pov'
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+      - name: username
+        in: path
+        required: true
+        description: User login name. Access to another user requires administrator privileges.
+        schema:
+          type: string
+          description: User login name. Access to another user requires administrator privileges.
+          example: planner1
+    post:
+      operationId: mergeUserPov
+      summary: Merge named user POV
+      description: Updates supplied dimensions while preserving other existing POV selections. Each supplied dimension
+        must resolve to a single valid member; invalid references fail. Access to another user requires administrator
+        privileges.
+      security:
+      - basicAuth: []
+      responses:
+        '201':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pov'
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+      - name: username
+        in: path
+        required: true
+        description: User login name. Access to another user requires administrator privileges.
+        schema:
+          type: string
+          description: User login name. Access to another user requires administrator privileges.
+          example: planner1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pov'
+            example:
+              pov:
+                Scenario: Actual
+                Version: Working
+                Entity: East
+    put:
+      operationId: replaceUserPov
+      summary: Replace named user POV
+      description: Replaces existing POV selections with the supplied map. Each supplied dimension must resolve
+        to a single valid member; invalid references fail. Access to another user requires administrator privileges.
+      security:
+      - basicAuth: []
+      responses:
+        '201':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pov'
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+      - name: username
+        in: path
+        required: true
+        description: User login name. Access to another user requires administrator privileges.
+        schema:
+          type: string
+          description: User login name. Access to another user requires administrator privileges.
+          example: planner1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pov'
+            example:
+              pov:
+                Scenario: Actual
+                Version: Working
+                Entity: East
+  /applications/{application}/users/{userId}/photo:
+    get:
+      operationId: getUserPhoto
+      summary: Get a planning-unit owner photo
+      description: Returns the uploaded photo as a binary stream, or a default ghost-user image when no photo exists.
+      security:
+      - basicAuth: []
+      responses:
+        '200':
+          description: User photo or default image.
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+      - name: userId
+        in: path
+        required: true
+        description: Numeric Planning user identifier used by the photo endpoint.
+        schema:
+          type: integer
+          format: int32
+          description: Numeric Planning user identifier used by the photo endpoint.
+          example: 1001
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+  schemas:
+    RestLink:
+      type: object
+      description: Hypermedia link returned by the Planning REST service.
+      properties:
+        rel:
+          type: string
+          description: Relationship to the current resource.
+          example: self
+        href:
+          type: string
+          description: Link target URI.
+          example: https://<server>:<port>/HyperionPlanning/rest/v3/applications/Vision
+        action:
+          type: string
+          description: HTTP method for the link.
+          example: GET
+        data:
+          type: object
+          description: Optional request data associated with the link.
+          additionalProperties: {}
+          example: {}
+    ErrorResponse:
+      type: object
+      description: Planning error representation. Fields are optional and depend on the mapped exception; no stack
+        trace is exposed.
+      properties:
+        type:
+          type: string
+          description: Error category URI or type.
+          example: https://example.com/errors/validation
+        title:
+          type: string
+          description: Short error summary.
+          example: Invalid request
+        status:
+          type: integer
+          format: int32
+          description: HTTP status code.
+          example: 400
+        detail:
+          type: string
+          description: Description of the failure.
+          example: A required member name is invalid.
+        instance:
+          type: string
+          description: URI identifying the failed request.
+          example: /applications/Vision
+        o:errorCode:
+          type: string
+          description: Planning error code when available.
+          example: INVALID_PARAMETER
+        o:errorPath:
+          type: string
+          description: Parameter or resource associated with the failure.
+          example: member
+        o:errorDetails:
+          description: Nested error details when supplied.
+          allOf:
+          - $ref: '#/components/schemas/ErrorResponse'
+          example:
+            status: 400
+            detail: Invalid member.
+        message:
+          type: string
+          description: Exception message when included by the JSON provider.
+          example: Invalid member.
+        localizedMessage:
+          type: string
+          description: Localized exception message when supplied.
+          example: Invalid member.
+        htmlMessage:
+          type: string
+          description: Optional formatted error message.
+          example: Invalid member.
+    Pov:
+      type: object
+      description: Dimension-name to member-name POV selections.
+      properties:
+        pov:
+          type: object
+          description: Dimension names mapped to one selected member expression per dimension.
+          additionalProperties:
+            type: string
+          example:
+            Scenario: Actual
+            Version: Working
+            Entity: East
+        links:
+          type: array
+          description: Hypermedia links for this resource.
+          items:
+            $ref: '#/components/schemas/RestLink'
+          example:
+          - rel: self
+            href: https://<server>:<port>/HyperionPlanning/rest/v3/applications/Vision
+            action: GET
+      required:
+      - pov
+    User:
+      type: object
+      description: Planning user profile.
+      properties:
+        name:
+          type: string
+          description: Login name.
+          example: planner1
+        fullName:
+          type: string
+          description: Display name.
+          example: Planning User
+        groups:
+          type: array
+          description: Groups containing the user.
+          items:
+            type: string
+          example:
+          - Planners
+        role:
+          type: string
+          description: Provisioned Planning security role.
+          example: Planner
+          enum:
+          - Service Administrator
+          - Planner
+          - Power User
+          - Viewer
+          - Unknown
+        applicationRoles:
+          type: array
+          description: Application role display names assigned to the user.
+          items:
+            type: string
+            enum:
+            - Provisioning Manager
+            - Mass Allocation
+            - Planning Application Creator
+            - Dimension Editor
+            - Essbase Write Access
+            - Approvals Ownership Assigner
+            - Approvals Process Designer
+            - Approvals Supervisor
+            - Task List Access Manager
+            - Ad Hoc User
+            - Smart Slice Creator
+            - Ad Hoc Read Only User
+            - Copy Decision Package
+            - Report Manager
+            - IPM - Manage
+            - Dashboard Manager
+            - Document Manager
+            - LCM Administrator
+            - Announcement Manager
+            - Audit Manager
+            - Audit View
+            - Jobs Manager
+            - Jobs View
+          example:
+          - Approvals Supervisor
+        mru:
+          type: object
+          description: Most recently used members.
+          properties:
+            members:
+              description: Most recent dimension/member POV.
+              allOf:
+              - $ref: '#/components/schemas/Pov'
+              example:
+                pov:
+                  Scenario: Actual
+                  Version: Working
+                  Entity: East
+          example:
+            members:
+              pov:
+                Scenario: Actual
+                Entity: East
+        links:
+          type: array
+          description: Hypermedia links for this resource.
+          items:
+            $ref: '#/components/schemas/RestLink'
+          example:
+          - rel: self
+            href: https://<server>:<port>/HyperionPlanning/rest/v3/applications/Vision
+            action: GET

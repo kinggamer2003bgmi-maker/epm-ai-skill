@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "group_id": "user-activity-reports",
+  "group_name": "User Activity Reports",
+  "applicable_businesses": [
+    "Planning",
+    "FreeForm",
+    "FCCS",
+    "TRCS",
+    "PCMCS",
+    "EPCMCS",
+    "ARCS",
+    "NR",
+    "EDMCS"
+  ],
+  "executable_operation_count": 6,
+  "oracle_documentation_urls": [],
+  "documentation_sources": [
+    {
+      "document": "user-activity-reports/references/api-reference.json",
+      "sha256": "d1d0658fce062eb28237599f7a85153073497fa3d34d53d2134188efcd2b2c6f",
+      "sections": [
+        "common",
+        "infra.access-logs.list",
+        "infra.access-logs.download",
+        "infra.access-logs.records",
+        "infra.activity-reports.list",
+        "infra.activity-reports.latest",
+        "infra.activity-reports.get"
+      ]
+    }
+  ],
+  "source": {
+    "address": "A5:K5",
+    "sheet": "Sheet1",
+    "workbook": "REST API Groups_Latest_With_AccessActivity.xlsx",
+    "workbook_sha256": "6bcf8320ff1debb74458e1b0cdf05071c08f42d9902776650df8489ba3649bdf"
+  },
+  "note": "Public documentation links are intentionally empty. Executable contracts are derived from the compact api-reference.json, extracted from the user-supplied DIAG REST API Reference dated October 6, 2026. Original PDF filename/hash and page provenance are retained as metadata; the workbook supplies grouping and applicability only."
+}

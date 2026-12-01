@@ -1,0 +1,19 @@
+{
+  "name": "epm-planning",
+  "version": "0.1.15-shared-auth.3-rc.1",
+  "private": true,
+  "type": "module",
+  "description": "Planning domain operations using shared EPM Auth",
+  "exports": {
+    ".": "./scripts/epm_planning_core/index.js"
+  },
+  "bin": {
+    "epm-planning": "scripts/epm_planning.js"
+  },
+  "scripts": {
+    "start": "node scripts/epm_planning.js",
+    "doctor": "node scripts/doctor.js",
+    "verify-release": "node scripts/verify-release.js"
+  },
+  "dependencies": {}
+}

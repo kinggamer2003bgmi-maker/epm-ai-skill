@@ -1,0 +1,52 @@
+{
+  "operations": [
+    {
+      "aliases": [
+        "export essbase data",
+        "export epm cube data file"
+      ],
+      "category": "essbase",
+      "dry_run": "local-preview",
+      "effect": "export",
+      "id": "infra.essbase.data.export",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/export_essbase_data.html"
+      ],
+      "subcategory": "data-export",
+      "summary": "Export Essbase cube data to a repository file",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "open_objects": [
+            "body.parameters"
+          ],
+          "path": "/interop/rest/v2/essbase/export",
+          "priority": 200,
+          "required": [
+            "body.cubeName",
+            "body.fileName",
+            "body.parameters"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.cubeName": "string",
+            "body.fileName": "string",
+            "body.parameters": "object"
+          },
+          "version": "v2"
+        }
+      ],
+      "warnings": [
+        "For ASO cubes, Oracle supports only level 0 export."
+      ]
+    }
+  ],
+  "schema_version": "1.0",
+  "team": {
+    "description": "Workbook-defined Oracle EPM REST group for Planning, FreeForm, FCCS, TRCS, EPCMCS",
+    "display_name": "Essbase Data Export",
+    "id": "essbase-data-export"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "applicable_businesses": [
+    "Planning",
+    "FreeForm",
+    "FCCS",
+    "TRCS",
+    "PCMCS",
+    "EPCMCS",
+    "ARCS",
+    "NR",
+    "EDMCS"
+  ],
+  "executable_operation_count": 22,
+  "group_id": "environment-services-maintenance",
+  "group_name": "Environment, Services & Maintenance",
+  "note": "This documentation list mirrors the final workbook mapping. Only reviewed method-path contracts in operations.json are executable; version-discovery, deprecated, and superseded API pages omitted from the workbook are intentionally excluded.",
+  "oracle_documentation_urls": [
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/get_information_about_all_services.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/restart_the_service_instance_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/run_recreate_on_a_service_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_get_build_version_and_maintenance_time_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_update_maintenance_time_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_update_maintenance_time_skip_next1_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_clone_environment.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/restore_env.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/provide_feedback_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_send_email_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/get_allow_email_dom.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/set_allow_email_dom.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_skip_updates_v2.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/get_idle_session_timeout.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/set_idle_session_timeout.html",
+    "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_send_email.html"
+  ],
+  "schema_version": "1.0",
+  "source": {
+    "address": "A11:K11",
+    "sheet": "Sheet1",
+    "workbook": "REST API Groups_Latest_With_AccessActivity.xlsx",
+    "workbook_sha256": "6bcf8320ff1debb74458e1b0cdf05071c08f42d9902776650df8489ba3649bdf"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "environments": {
+    "session-00000000000000000000000000000000": {
+      "auth_method": "basic",
+      "base_url": "https://epm-example.epm.us-ashburn-1.ocs.oraclecloud.com",
+      "business": "Planning",
+      "username": "user@example.com"
+    }
+  },
+  "schema_version": "1.0"
+}

@@ -1,0 +1,354 @@
+{
+  "schema_version": "1.0",
+  "team": {
+    "id": "user-activity-reports",
+    "display_name": "User Activity Reports",
+    "description": "Workbook-defined group with six read-only POST APIs from the supplied private DIAG REST API guide."
+  },
+  "operations": [
+    {
+      "id": "infra.access-logs.list",
+      "summary": "List Access Logs",
+      "description": "Lists Access Log metadata and opaque accessLogId values, optionally bounded by report timestamps and sorted asc or desc (default desc). Empty items means no matching logs.",
+      "category": "reports",
+      "subcategory": "access-logs",
+      "effect": "read",
+      "aliases": [
+        "list access logs",
+        "list access log reports",
+        "show available access logs",
+        "find access logs"
+      ],
+      "sources": [],
+      "documentation_sources": [
+        {
+          "document": "user-activity-reports/references/api-reference.json",
+          "sha256": "d1d0658fce062eb28237599f7a85153073497fa3d34d53d2134188efcd2b2c6f",
+          "sections": [
+            "common",
+            "infra.access-logs.list"
+          ]
+        }
+      ],
+      "warnings": [
+        "Requires file-list permission. Date bounds are inclusive RFC 3339 timestamps with timezone offsets; fromDate must not exceed toDate. No pagination parameters are documented."
+      ],
+      "variants": [
+        {
+          "id": "interop-v2",
+          "version": "v2",
+          "default": true,
+          "priority": 200,
+          "method": "POST",
+          "path": "/interop/rest/v2/accesslogs/list",
+          "body_encoding": "json",
+          "content_type": "application/json",
+          "send_empty_json_body": true,
+          "response_profile": "migration",
+          "types": {
+            "body.fromDate": "string",
+            "body.toDate": "string",
+            "body.sortOrder": "string"
+          },
+          "enums": {
+            "body.sortOrder": [
+              "asc",
+              "desc"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "infra.access-logs.download",
+      "summary": "Download an Access Log by ID",
+      "description": "Downloads the complete selected Access Log as spreadsheet-safe CSV using an opaque accessLogId from List Access Logs. Sends an empty JSON object.",
+      "category": "reports",
+      "subcategory": "access-logs",
+      "effect": "read",
+      "aliases": [
+        "download access log",
+        "download an access log by id",
+        "get access log by id",
+        "download complete access log",
+        "download selected access log",
+        "download access log with accessLogId",
+        "download access log with id",
+        "get selected access log"
+      ],
+      "sources": [],
+      "documentation_sources": [
+        {
+          "document": "user-activity-reports/references/api-reference.json",
+          "sha256": "d1d0658fce062eb28237599f7a85153073497fa3d34d53d2134188efcd2b2c6f",
+          "sections": [
+            "common",
+            "infra.access-logs.download"
+          ]
+        }
+      ],
+      "warnings": [
+        "Requires file-download permission. Use the 43-character ID from List Access Logs, not a filename or path.",
+        "The server escapes formula-leading fields. Stored size can differ from response bytes; an HTTP 200 CSV stream can still fail later. The client applies a local 1 GiB output limit."
+      ],
+      "variants": [
+        {
+          "id": "interop-v2",
+          "version": "v2",
+          "default": true,
+          "priority": 200,
+          "method": "POST",
+          "path": "/interop/rest/v2/accesslogs/{accessLogId}",
+          "body_encoding": "json",
+          "content_type": "application/json",
+          "send_empty_json_body": true,
+          "accept_media_types": [
+            "text/csv"
+          ],
+          "response_profile": "http-only",
+          "types": {
+            "path.accessLogId": "string"
+          },
+          "response_mode": "binary-file",
+          "response_media_types": [
+            "text/csv"
+          ],
+          "max_response_bytes": 1073741824
+        }
+      ]
+    },
+    {
+      "id": "infra.access-logs.records",
+      "summary": "Filter Access Log records",
+      "description": "Returns CSV records from one Access Log; omitting accessLogId selects the newest available CSV. Optional timestamp, user, status, URI, screen, action and object filters are combined with AND.",
+      "category": "reports",
+      "subcategory": "access-logs",
+      "effect": "read",
+      "aliases": [
+        "filter access log records",
+        "filter access logs",
+        "get access log records",
+        "show access log records",
+        "download latest access log",
+        "get latest access log",
+        "filter newest access log",
+        "filter latest access log",
+        "filter newest log",
+        "filter latest log",
+        "filter access log",
+        "filter access records",
+        "get the latest access logs",
+        "get latest access logs",
+        "download latest access logs",
+        "show latest access logs",
+        "latest access logs",
+        "latest access log"
+      ],
+      "sources": [],
+      "documentation_sources": [
+        {
+          "document": "user-activity-reports/references/api-reference.json",
+          "sha256": "d1d0658fce062eb28237599f7a85153073497fa3d34d53d2134188efcd2b2c6f",
+          "sections": [
+            "common",
+            "infra.access-logs.records"
+          ]
+        }
+      ],
+      "warnings": [
+        "Requires file-download permission. Text filters match exactly and case-sensitively; URI includes its query string. status must be an integer from 100 to 599.",
+        "Date bounds are inclusive RFC 3339 timestamps with timezone offsets. Record times use the associated Activity Report timezone. Filtering covers one log only; list logs first and process each selected ID for a multi-log request.",
+        "Zero matches returns the CSV header only. CSV streaming can fail after HTTP 200; stored size is not response byte count. The client applies a local 1 GiB output limit."
+      ],
+      "variants": [
+        {
+          "id": "interop-v2",
+          "version": "v2",
+          "default": true,
+          "priority": 200,
+          "method": "POST",
+          "path": "/interop/rest/v2/accesslogs/records",
+          "body_encoding": "json",
+          "content_type": "application/json",
+          "send_empty_json_body": true,
+          "accept_media_types": [
+            "text/csv"
+          ],
+          "response_profile": "http-only",
+          "types": {
+            "body.accessLogId": "string",
+            "body.fromDate": "string",
+            "body.toDate": "string",
+            "body.user": "string",
+            "body.uri": "string",
+            "body.screen": "string",
+            "body.action": "string",
+            "body.object": "string",
+            "body.status": "integer"
+          },
+          "response_mode": "binary-file",
+          "response_media_types": [
+            "text/csv"
+          ],
+          "max_response_bytes": 1073741824
+        }
+      ]
+    },
+    {
+      "id": "infra.activity-reports.list",
+      "summary": "List Activity Reports",
+      "description": "Lists Activity Report metadata and opaque reportId values, optionally bounded by report timestamps and sorted asc or desc (default desc). The size field is a string byte count; no matches returns empty items.",
+      "category": "reports",
+      "subcategory": "activity-reports",
+      "effect": "read",
+      "aliases": [
+        "list activity reports",
+        "show available activity reports",
+        "find activity reports"
+      ],
+      "sources": [],
+      "documentation_sources": [
+        {
+          "document": "user-activity-reports/references/api-reference.json",
+          "sha256": "d1d0658fce062eb28237599f7a85153073497fa3d34d53d2134188efcd2b2c6f",
+          "sections": [
+            "common",
+            "infra.activity-reports.list"
+          ]
+        }
+      ],
+      "warnings": [
+        "Requires file-list permission. Date bounds are inclusive RFC 3339 timestamps with timezone offsets; fromDate must not exceed toDate. No pagination parameters are documented."
+      ],
+      "variants": [
+        {
+          "id": "interop-v2",
+          "version": "v2",
+          "default": true,
+          "priority": 200,
+          "method": "POST",
+          "path": "/interop/rest/v2/activityreports/list",
+          "body_encoding": "json",
+          "content_type": "application/json",
+          "send_empty_json_body": true,
+          "response_profile": "migration",
+          "types": {
+            "body.fromDate": "string",
+            "body.toDate": "string",
+            "body.sortOrder": "string"
+          },
+          "enums": {
+            "body.sortOrder": [
+              "asc",
+              "desc"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "infra.activity-reports.latest",
+      "summary": "Get the latest Activity Report",
+      "description": "Returns the complete latest Activity Report JSON under items[].activityReport, selected by normalized reportDate. Sends an empty JSON object; HTTP 404 means no report is available.",
+      "category": "reports",
+      "subcategory": "activity-reports",
+      "effect": "read",
+      "aliases": [
+        "analyze latest activity report",
+        "download latest activity report",
+        "find latest activity report",
+        "get the latest activity report",
+        "get the latest activity report summary",
+        "get latest activity report",
+        "get latest activity report summary",
+        "latest activity report",
+        "latest activity report summary",
+        "most recent activity report",
+        "newest activity report",
+        "show me the latest activity report",
+        "show latest activity report",
+        "summarize latest activity report",
+        "get latest activity report json",
+        "download latest activity report json"
+      ],
+      "sources": [],
+      "documentation_sources": [
+        {
+          "document": "user-activity-reports/references/api-reference.json",
+          "sha256": "d1d0658fce062eb28237599f7a85153073497fa3d34d53d2134188efcd2b2c6f",
+          "sections": [
+            "common",
+            "infra.activity-reports.latest"
+          ]
+        }
+      ],
+      "warnings": [
+        "Requires file-download permission. Activity Reports are returned as JSON. Oracle-generated HTML retrieval is not supported by this contract."
+      ],
+      "variants": [
+        {
+          "id": "interop-v2",
+          "version": "v2",
+          "default": true,
+          "priority": 200,
+          "method": "POST",
+          "path": "/interop/rest/v2/activityreports/latest",
+          "body_encoding": "json",
+          "content_type": "application/json",
+          "send_empty_json_body": true,
+          "response_profile": "migration"
+        }
+      ]
+    },
+    {
+      "id": "infra.activity-reports.get",
+      "summary": "Get an Activity Report by ID",
+      "description": "Returns the complete selected Activity Report JSON under items[].activityReport using a reportId from List Activity Reports. Sends an empty JSON object.",
+      "category": "reports",
+      "subcategory": "activity-reports",
+      "effect": "read",
+      "aliases": [
+        "get activity report by id",
+        "download activity report by id",
+        "show selected activity report",
+        "retrieve activity report",
+        "download activity report with reportId",
+        "get activity report with reportId",
+        "download selected activity report",
+        "download activity report with id",
+        "retrieve report by id"
+      ],
+      "sources": [],
+      "documentation_sources": [
+        {
+          "document": "user-activity-reports/references/api-reference.json",
+          "sha256": "d1d0658fce062eb28237599f7a85153073497fa3d34d53d2134188efcd2b2c6f",
+          "sections": [
+            "common",
+            "infra.activity-reports.get"
+          ]
+        }
+      ],
+      "warnings": [
+        "Requires file-download permission. Use the 43-character reportId from List Activity Reports. IDs have a separate namespace from accessLogId and can expire with retention or identifier-secret changes."
+      ],
+      "variants": [
+        {
+          "id": "interop-v2",
+          "version": "v2",
+          "default": true,
+          "priority": 200,
+          "method": "POST",
+          "path": "/interop/rest/v2/activityreports/{reportId}",
+          "body_encoding": "json",
+          "content_type": "application/json",
+          "send_empty_json_body": true,
+          "response_profile": "migration",
+          "types": {
+            "path.reportId": "string"
+          }
+        }
+      ]
+    }
+  ]
+}

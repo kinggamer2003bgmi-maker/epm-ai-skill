@@ -1,0 +1,1664 @@
+openapi: 3.0.1
+info:
+  title: Oracle EPM PBCS Business Concepts API
+  version: 1.0.0
+  description: Manage and resolve Planning Business Concepts for semantic search and AI workflows.
+servers:
+  - url: 'https://<server>:<port>/HyperionPlanning/rest/v3'
+security:
+  - basicAuth: []
+paths:
+  /applications/{application}/businessconcepts:
+    get:
+      summary: List Business Concepts.
+      description: Returns Business Concepts available in the application.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+      responses:
+        '200':
+          description: Business Concepts returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessConceptCollection'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    post:
+      summary: Create a Business Concept.
+      description: Creates a Business Concept with optional search and resolution metadata.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusinessConcept'
+            example:
+              code: CUSTOM.RECURRING_REVENUE
+              displayName: Recurring Revenue
+              description: Revenue expected to repeat across periods.
+              synonyms: subscription revenue, renewal revenue
+              examplePhrases: How can I grow ARR?
+              textLocale: en
+              searchKeywords: renewal expansion motion
+              searchPriority: 30
+              source: CUSTOMER
+              status: APPROVED
+      responses:
+        '201':
+          description: Business Concept created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessConcept'
+        '400':
+          description: Invalid request body or concept code.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The user is not authorized to create Business Concepts.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: A Business Concept with the same code already exists.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /applications/{application}/businessconcepts/action/search:
+    post:
+      summary: Search Business Concepts.
+      description: >
+        Searches Business Concepts using concept code, display name, description,
+        synonyms, example phrases, and search keywords. Search is useful when a caller
+        has keywords or curated phrases and wants matching Business Concepts.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusinessConceptSearchRequest'
+            example:
+              text: renewal motion
+              locale: en-US
+              limit: 5
+      responses:
+        '200':
+          description: Search matches returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessConceptMatchCollection'
+        '400':
+          description: Invalid request body or missing search text.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /applications/{application}/businessconcepts/action/resolve:
+    post:
+      summary: Resolve Business Concepts from user language.
+      description: >
+        Resolves natural-language user text to candidate Business Concepts. Resolve
+        applies stronger weighting to synonyms, example phrases, and curated search
+        keywords so AI agents can map user intent to governed concepts before looking
+        up associated members, forms, dashboards, and other objects.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusinessConceptSearchRequest'
+            example:
+              text: How can I lower discretionary spend?
+              locale: en
+              limit: 5
+      responses:
+        '200':
+          description: Resolution matches returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessConceptMatchCollection'
+        '400':
+          description: Invalid request body or missing resolution text.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /applications/{application}/businessconcepts/action/coverage:
+    post:
+      summary: Audit Business Concept coverage.
+      description: >
+        Returns read-only direct coverage for visible association targets of every supported type, plus direct and derived coverage for readable Forms and Dashboards.
+        Derived coverage follows backing-form and form-member references and includes an evidence path. It never creates
+        or persists inferred associations; callers can use uncovered references as input to a governed human or AI review workflow.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusinessConceptCoverageRequest'
+            example:
+              objectTypes: [Dashboard, Form]
+              limit: 100
+              includeUnassociatedReferences: true
+              referenceLimitPerArtifact: 25
+      responses:
+        '200':
+          description: Coverage audit returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessConceptCoverageCollection'
+        '400':
+          description: Invalid coverage request, including unsupported or null objectTypes entries. Supported object type display names, enum constant names, and the Dashboard alias are accepted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /applications/{application}/businessconcepts/action/discover:
+    post:
+      summary: Discover objects and members related to Business Concepts.
+      description: >
+        Resolves natural-language user text to Business Concepts, then returns
+        direct semantic evidence and grouped, capped related objects and members.
+        Lower-confidence description-only matches can be returned separately as
+        suggestions without being mixed into primary evidence. This endpoint is intended
+        for AI and exploration clients that need a compact grounding bundle before
+        querying forms, cubes, members, or data. Dashboard results are returned in
+        a logical Dashboard bucket even though the underlying object type may be
+        Composite Form.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusinessConceptDiscoveryRequest'
+            example:
+              text: What are the revenue, expenses, and variances for my department?
+              locale: en
+              planType: Plan1
+              conceptLimit: 5
+              limitPerType: 10
+              artifactCandidateLimit: 5
+              artifactMinMatchPercent: 60
+              processExcludes: true
+              suggestions: AUTO
+              objectTypes: [Cube, Form, Dashboard]
+              dimensions: [Account, Entity]
+              objectFields: [name, objectType, path, businessConcepts, businessConceptAssociations]
+              memberFields: [name, path, businessConcepts, businessConceptAssociations]
+              includeNavigation: true
+              navigationScope: selectedThenAll
+              includeNavigationAncestors: true
+              navigationLimit: 10
+      responses:
+        '200':
+          description: Discovery results returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessConceptDiscoveryResponse'
+        '400':
+          description: Invalid request body or missing discovery text.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /applications/{application}/businessconceptassociations:
+    get:
+      summary: Query Business Concept associations.
+      description: >
+        Returns a flat, pageable list of Business Concept associations for audit,
+        governance, and AI introspection. The q parameter accepts Mongo-style
+        filters over fields such as concept, relationship, objectType,
+        objectName, and objectPath. Example: {"concept":{"$regex":".*REVENUE.*"},
+        "objectType":{"$in":["Folder","Form"]}}.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+        - name: q
+          in: query
+          required: false
+          description: Mongo-style JSON query filter.
+          schema:
+            type: string
+          example: '{"concept":{"$regex":".*REVENUE.*"},"objectType":"Form"}'
+        - name: offset
+          in: query
+          required: false
+          description: 0-based start index.
+          schema:
+            type: integer
+            default: 0
+          example: 0
+        - name: limit
+          in: query
+          required: false
+          description: Maximum number of associations to return.
+          schema:
+            type: integer
+            default: 25
+            maximum: 5000
+          example: 25
+      responses:
+        '200':
+          description: Matching Business Concept associations returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessConceptAssociationCollection'
+        '400':
+          description: Invalid query or request parameter.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The user is not authorized to query Business Concept associations.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /applications/{application}/businessconcepts/{conceptIdOrCode}:
+    get:
+      summary: Get a Business Concept.
+      description: Returns one Business Concept by UUID or fully qualified code.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+        - $ref: '#/components/parameters/ConceptIdOrCode'
+      responses:
+        '200':
+          description: Business Concept returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessConcept'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Business Concept was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    put:
+      summary: Update a Business Concept.
+      description: Updates mutable Business Concept fields. This operation currently applies supplied fields and preserves omitted fields.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+        - $ref: '#/components/parameters/ConceptIdOrCode'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusinessConcept'
+            example:
+              displayName: Revenue Growth
+              searchKeywords: expansion upsell renewal
+              searchPriority: 25
+              status: PUBLISHED
+      responses:
+        '200':
+          description: Business Concept updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessConcept'
+        '400':
+          description: Invalid request body.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The user is not authorized to update Business Concepts.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Business Concept was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    post:
+      summary: Partially update a Business Concept.
+      description: Updates only the supplied mutable Business Concept fields and preserves omitted fields.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+        - $ref: '#/components/parameters/ConceptIdOrCode'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusinessConcept'
+            example:
+              displayName: Revenue Growth
+              parentId: 11111111-1111-4111-8111-111111111111
+      responses:
+        '200':
+          description: Business Concept updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessConcept'
+        '400':
+          description: Invalid request body.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The user is not authorized to update Business Concepts.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Business Concept was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    delete:
+      summary: Delete a Business Concept.
+      description: Deletes one removable Business Concept. By default, deletion is refused when object associations still reference the concept. Set removeAssociations to true to remove those associations and the concept atomically.
+      parameters:
+        - $ref: '#/components/parameters/Application'
+        - $ref: '#/components/parameters/ConceptIdOrCode'
+        - name: removeAssociations
+          in: query
+          required: false
+          description: When true, removes all Business Concept associations before deleting the concept. The default false preserves associations and returns a conflict when dependencies exist.
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '204':
+          description: Business Concept deleted successfully.
+        '401':
+          description: Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The user is not authorized to delete Business Concepts.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Business Concept was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: The Business Concept still has object associations. Remove them first or retry with removeAssociations=true.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+  parameters:
+    Application:
+      name: application
+      in: path
+      required: true
+      description: Application name.
+      schema:
+        type: string
+      example: Vision
+    ConceptIdOrCode:
+      name: conceptIdOrCode
+      in: path
+      required: true
+      description: Business Concept UUID or fully qualified Business Concept code.
+      schema:
+        type: string
+      example: CUSTOM.RECURRING_REVENUE
+  schemas:
+    BusinessConcept:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Stable external Business Concept UUID.
+          example: 33333333-3333-4333-8333-333333333333
+        code:
+          type: string
+          description: Stable fully qualified Business Concept code.
+          example: CUSTOM.RECURRING_REVENUE
+        displayName:
+          type: string
+          nullable: true
+          description: Display name for the Business Concept.
+          example: Recurring Revenue
+        description:
+          type: string
+          nullable: true
+          description: Business-facing description of the concept.
+          example: Revenue expected to repeat across periods.
+        synonyms:
+          type: string
+          nullable: true
+          description: Comma-separated synonyms used by search and resolve.
+          example: subscription revenue, renewal revenue
+        examplePhrases:
+          type: string
+          nullable: true
+          description: Example user phrases used by AI resolution.
+          example: How can I grow ARR?
+        textLocale:
+          type: string
+          nullable: true
+          description: Locale hint for textual metadata.
+          example: en
+        searchKeywords:
+          type: string
+          nullable: true
+          description: Additional curated keywords used by search and resolve.
+          example: renewal expansion motion
+        searchPriority:
+          type: integer
+          description: Relative priority used to boost or break ties among matches.
+          example: 30
+        source:
+          type: string
+          description: Source of the Business Concept.
+          enum: [CUSTOMER, ORACLE, PARTNER, AI_PROPOSED]
+          example: CUSTOMER
+        status:
+          type: string
+          description: Lifecycle status of the Business Concept.
+          enum: [DRAFT, APPROVED, PUBLISHED, DEPRECATED]
+          example: APPROVED
+        parentId:
+          type: string
+          format: uuid
+          nullable: true
+          description: Parent Business Concept UUID, if any.
+          example: 11111111-1111-4111-8111-111111111111
+        parentCode:
+          type: string
+          nullable: true
+          description: Parent Business Concept code, if any.
+          example: ORACLE.FINANCIALS.REVENUE
+    BusinessConceptSearchRequest:
+      type: object
+      required: [text]
+      properties:
+        text:
+          type: string
+          description: Keyword or natural-language text to search or resolve.
+          example: renewal motion
+        locale:
+          type: string
+          nullable: true
+          description: Locale hint for matching text; defaults to the request locale.
+          example: en-US
+        limit:
+          type: integer
+          description: Maximum number of matches to return.
+          default: 25
+          maximum: 100
+          example: 5
+    BusinessConceptMatch:
+      type: object
+      properties:
+        concept:
+          $ref: '#/components/schemas/BusinessConcept'
+        score:
+          type: integer
+          description: Relative match score for sorting; values are comparable within one response.
+          example: 145
+        matchedFields:
+          type: array
+          description: Business Concept fields that matched the request text.
+          items:
+            type: string
+          example: [searchKeywords]
+        matchedTerms:
+          type: array
+          description: Request terms or phrases found in the matched fields.
+          items:
+            type: string
+          example: [renewal, motion]
+        matchStrength:
+          type: string
+          nullable: true
+          description: Discovery evidence strength. DIRECT is primary routing evidence, WEAK is a lower-confidence direct match returned only as a suggestion, and DESCRIPTION is a description-only suggestion. Omitted from standalone search and resolve responses.
+          enum: [DIRECT, WEAK, DESCRIPTION]
+          example: DIRECT
+    BusinessConceptCollection:
+      type: object
+      properties:
+        items:
+          type: array
+          description: Returned Business Concepts.
+          items:
+            $ref: '#/components/schemas/BusinessConcept'
+        totalResults:
+          type: integer
+          description: Number of returned Business Concepts.
+          example: 3
+        hasMore:
+          type: boolean
+          description: True when more results are available.
+          example: false
+    BusinessConceptMatchCollection:
+      type: object
+      properties:
+        items:
+          type: array
+          description: Returned Business Concept matches.
+          items:
+            $ref: '#/components/schemas/BusinessConceptMatch'
+        totalResults:
+          type: integer
+          description: Number of returned matches.
+          example: 1
+        hasMore:
+          type: boolean
+          description: True when more results are available.
+          example: false
+    BusinessConceptAssociationCollection:
+      type: object
+      properties:
+        items:
+          type: array
+          description: Business Concept associations.
+          items:
+            $ref: '#/components/schemas/BusinessConceptAssociation'
+        totalResults:
+          type: integer
+          description: Number of associations matching the query before pagination.
+          example: 2
+        hasMore:
+          type: boolean
+          description: True when more matching associations are available.
+          example: false
+    BusinessConceptCoverageRequest:
+      type: object
+      properties:
+        objectTypes:
+          type: array
+          description: Object types to audit. Omit or supply an empty list for visible associated targets of the listed types plus readable Forms and Dashboards. Accepts the listed object type display names or enum constant names and Dashboard as an alias for Composite Form. Unsupported, blank, and null entries are rejected. Shared members use their base dimension type label (for example Account) and retain their shared occurrence identity; dimension-type filters include them, while Shared Member selects shared occurrences. Other target types currently report direct coverage; reference-derived coverage follows Form and Dashboard references.
+          items:
+            type: string
+            description: Supported object type display name, enum constant name, or the Dashboard alias.
+            enum:
+              - "Form"
+              - "FORM"
+              - "Tasklist"
+              - "TASKLIST"
+              - "Task"
+              - "TASK"
+              - "Report"
+              - "REPORT"
+              - "Snapshot"
+              - "REPORT_SNAPSHOT"
+              - "Book"
+              - "REPORT_BOOK"
+              - "Bursting Definition"
+              - "REPORT_BURST"
+              - "Document"
+              - "DOCUMENT"
+              - "ML Model"
+              - "MACHINE_LEARNING"
+              - "Folder"
+              - "FOLDER"
+              - "Auto Predict Job"
+              - "AUTO_PREDICT"
+              - "Job"
+              - "JOB"
+              - "Composite Form"
+              - "COMPOSITE_FORM"
+              - "Rule"
+              - "RULE"
+              - "Ruleset"
+              - "RULESET"
+              - "Template"
+              - "TEMPLATE"
+              - "Approval Unit"
+              - "APPROVAL_UNIT"
+              - "Scenario"
+              - "SCENARIO"
+              - "Account"
+              - "ACCOUNT"
+              - "Entity"
+              - "ENTITY"
+              - "Period"
+              - "PERIOD"
+              - "Version"
+              - "VERSION"
+              - "Currency"
+              - "CURRENCY"
+              - "Year"
+              - "YEAR"
+              - "Shared Member"
+              - "SHARED_MEMBER"
+              - "User Defined Member"
+              - "USER_DEFINED_MEMBER"
+              - "Attribute Member"
+              - "ATTRIBUTE_MEMBER"
+              - "Insights"
+              - "INSIGHTS"
+              - "User"
+              - "USER"
+              - "Group"
+              - "GROUP"
+              - "Shared Report"
+              - "REPORT_SHARED"
+              - "Cube"
+              - "CUBE"
+              - "IPM Calendar"
+              - "IPM_CALENDAR"
+              - "IPM Event"
+              - "IPM_EVENT"
+              - "Tags"
+              - "TAGS"
+              - "Recommendations"
+              - "RECOMMENDATIONS"
+              - "Job Definition"
+              - "JOB_DEFINITION"
+              - "Valid Intersections"
+              - "VC_RULE"
+              - "Alias Table"
+              - "ALIAS_TABLE"
+              - "Announcement"
+              - "ANNOUNCEMENT"
+              - "Dimension"
+              - "DIMENSION"
+              - "Menu"
+              - "MENU"
+              - "Semantic Context Intersection"
+              - "SEMANTIC_CONTEXT_INTERSECTION"
+              - "Attribute Dimension"
+              - "ATTRIBUTE_DIMENSION"
+              - "Substitution Variable"
+              - "SUBSTITUTION_VARIABLE"
+              - "User Variable"
+              - "USER_VARIABLE"
+              - "Dashboard"
+          example: [Dashboard, Form]
+        limit:
+          type: integer
+          minimum: 0
+          description: Maximum coverage records returned. Zero uses the default of 100.
+          default: 100
+          example: 100
+        includeUnassociatedReferences:
+          type: boolean
+          description: When true, includes readable form-member references that have no direct Business Concept association and may merit review.
+          default: true
+          example: true
+        referenceLimitPerArtifact:
+          type: integer
+          minimum: 0
+          description: Maximum unassociated member references returned for each artifact while totalUnassociatedReferences reports the full count.
+          default: 25
+          example: 25
+    BusinessConceptCoverageCollection:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/BusinessConceptCoverage'
+        totalResults:
+          type: integer
+          description: Number of readable artifacts matching the requested audit scope before limit is applied.
+          example: 19
+        hasMore:
+          type: boolean
+          description: True when more readable artifacts match the audit scope than were returned.
+          example: true
+    BusinessConceptCoverage:
+      type: object
+      properties:
+        artifactId:
+          type: string
+          format: uuid
+        artifactType:
+          type: string
+          enum: [Form, Tasklist, Task, Report, Snapshot, Book, Bursting Definition, Document, ML Model, Folder, Auto Predict Job, Job, Composite Form, Rule, Ruleset, Template, Approval Unit, Scenario, Account, Entity, Period, Version, Currency, Year, Shared Member, User Defined Member, Attribute Member, Attribute Dimension, Substitution Variable, User Variable, Insights, User, Group, Shared Report, Cube, IPM Calendar, IPM Event, Tags, Recommendations, Job Definition, Valid Intersections, Alias Table, Announcement, Dimension, Menu, Semantic Context Intersection, Unknown]
+        artifactName:
+          type: string
+        artifactPath:
+          type: string
+        directBusinessConcepts:
+          type: array
+          description: Persisted associations directly on this artifact.
+          items:
+            $ref: '#/components/schemas/BusinessConceptCoverageEntry'
+        derivedBusinessConcepts:
+          type: array
+          description: Request-scoped coverage derived from readable backing Forms or members; these are not persisted associations on this artifact.
+          items:
+            $ref: '#/components/schemas/BusinessConceptCoverageEntry'
+        missingDirectAssociations:
+          type: array
+          description: Derived concepts not directly associated with this artifact and therefore candidates for governed review.
+          items:
+            $ref: '#/components/schemas/BusinessConceptCoverageEntry'
+        unassociatedReferences:
+          type: array
+          description: Readable form-member references without a direct Business Concept association, capped by referenceLimitPerArtifact.
+          items:
+            $ref: '#/components/schemas/BusinessConceptCoverageReference'
+        totalUnassociatedReferences:
+          type: integer
+        hasMoreUnassociatedReferences:
+          type: boolean
+    BusinessConceptCoverageEntry:
+      type: object
+      properties:
+        conceptId:
+          type: string
+          format: uuid
+        conceptCode:
+          type: string
+        displayName:
+          type: string
+        relationship:
+          type: string
+          enum: [ASSOCIATED_WITH, REPRESENTS, RELEVANT_TO, INPUT_TO, OUTPUT_FROM, EXCLUDES]
+        evidencePath:
+          type: array
+          items:
+            $ref: '#/components/schemas/BusinessConceptCoverageReference'
+    BusinessConceptCoverageReference:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        objectType:
+          type: string
+        name:
+          type: string
+        path:
+          type: string
+        dimensionName:
+          type: string
+    BusinessConceptDiscoveryRequest:
+      type: object
+      required: [text]
+      properties:
+        text:
+          type: string
+          description: Natural-language text to resolve and discover related artifacts for.
+          example: What are the revenue, expenses, and variances for my department?
+        locale:
+          type: string
+          nullable: true
+          description: Locale hint for matching text; defaults to the request locale.
+          example: en
+        planType:
+          type: string
+          nullable: true
+          description: Optional plan type used to narrow plan-type-bound cubes, forms, dashboards with resolvable backing forms, and members. When omitted, discovery uses application-level resolution across all plan types.
+          example: Plan1
+        conceptLimit:
+          type: integer
+          description: Maximum number of resolved Business Concept matches to use for discovery.
+          default: 25
+          example: 5
+        limitPerType:
+          type: integer
+          description: Maximum number of items returned in each object or member bucket.
+          default: 10
+          example: 10
+        artifactCandidateLimit:
+          type: integer
+          minimum: 1
+          maximum: 10
+          description: Maximum number of scored Form or Dashboard candidates returned in explorationPlan.artifactCandidates. Candidate visibility is independent of recommendation eligibility.
+          default: 5
+          example: 5
+        artifactMinMatchPercent:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: Minimum artifact concept score as a percentage of the strongest resolved concept score required for an artifact to drive a curated recommendation. Candidates below this threshold remain visible in explorationPlan.artifactCandidates.
+          default: 60
+          example: 60
+        processExcludes:
+          type: boolean
+          description: When true, discovery matches only positive Business Concept associations and honors EXCLUDES relationships by omitting them from positive matches. When false, discovery matches raw relationship-aware associations, including EXCLUDES.
+          default: true
+          example: true
+        suggestions:
+          type: string
+          description: Controls lower-confidence weak-direct and description-only suggestions. AUTO includes only suggestions that add uncovered request terms; INCLUDE returns all eligible suggestions up to the remaining concept limit; NONE suppresses suggestions.
+          enum: [NONE, AUTO, INCLUDE]
+          default: AUTO
+          example: AUTO
+        objectTypes:
+          type: array
+          nullable: true
+          description: Logical object buckets to include. Supported values include Cube, Form, Folder, and Dashboard. If omitted, all object buckets with associations to resolved concepts are returned.
+          items:
+            type: string
+          example: [Cube, Form, Dashboard]
+        dimensions:
+          type: array
+          nullable: true
+          description: Dimension names to include for member discovery. If omitted, dimensions with member associations to resolved concepts are discovered.
+          items:
+            type: string
+          example: [Account, Entity]
+        objectFields:
+          type: array
+          nullable: true
+          description: Fields to return for each object item. Defaults to name, objectType, path, businessConcepts, and businessConceptAssociations. Type-specific fields are returned only from compatible buckets; cubeName applies to Form, and dashboardFormIds applies to Dashboard. They are omitted from incompatible buckets rather than rejecting a mixed-type request.
+          items:
+            type: string
+          example: [name, objectType, path, businessConcepts, businessConceptAssociations]
+        memberFields:
+          type: array
+          nullable: true
+          description: Fields to return for each member item. Defaults to name, path, businessConcepts, and businessConceptAssociations.
+          items:
+            type: string
+          example: [name, path, businessConcepts, businessConceptAssociations]
+        includeNavigation:
+          type: boolean
+          description: When true, returns routes in the caller's applicable navigation flows for Forms and Dashboards directly associated with resolved Business Concepts.
+          default: false
+          example: true
+        navigationScope:
+          type: string
+          description: Controls selected-flow ranking among applicable navigation flows. selectedThenAll places the caller's selected flow first without excluding other applicable flows; all does not boost the selected flow.
+          enum: [selectedThenAll, all]
+          default: selectedThenAll
+          example: selectedThenAll
+        includeNavigationAncestors:
+          type: boolean
+          description: When true, each navigation route includes its Card, Cluster, and Tab ancestors in display order. When false, the route contains only its target node.
+          default: true
+          example: true
+        navigationLimit:
+          type: integer
+          description: Maximum primary or suggested navigation routes returned. A value of zero uses the default of 10.
+          minimum: 0
+          default: 10
+          example: 10
+    BusinessConceptDiscoveryResponse:
+      type: object
+      properties:
+        resolvedConcepts:
+          description: High-confidence direct semantic evidence used to retrieve primary objects and members. For multi-term requests, primary results require at least two matched terms and a score at least 40 percent of the strongest direct match.
+          $ref: '#/components/schemas/BusinessConceptMatchCollection'
+        suggestedConcepts:
+          description: Lower-confidence weak-direct or description-only matches returned separately from primary routing evidence.
+          $ref: '#/components/schemas/BusinessConceptMatchCollection'
+        objects:
+          type: object
+          description: Object result buckets keyed by logical object type, such as Cube, Form, Folder, or Dashboard.
+          additionalProperties:
+            $ref: '#/components/schemas/BusinessConceptDiscoveryObjectCollection'
+        suggestedObjects:
+          type: object
+          description: Object result buckets associated only with suggested concepts.
+          additionalProperties:
+            $ref: '#/components/schemas/BusinessConceptDiscoveryObjectCollection'
+        members:
+          type: object
+          description: Member result buckets keyed by dimension name, such as Account or Entity.
+          additionalProperties:
+            $ref: '#/components/schemas/BusinessConceptDiscoveryMemberCollection'
+        suggestedMembers:
+          type: object
+          description: Member result buckets associated only with suggested concepts.
+          additionalProperties:
+            $ref: '#/components/schemas/BusinessConceptDiscoveryMemberCollection'
+        navigationRoutes:
+          description: Primary routes in caller-applicable navigation flows supported by direct Business Concept associations. Returned only when includeNavigation is true.
+          $ref: '#/components/schemas/BusinessConceptNavigationRouteCollection'
+        suggestedNavigationRoutes:
+          description: Lower-confidence routes supported by suggested concepts, excluding artifacts already present in navigationRoutes. Returned only when includeNavigation is true.
+          $ref: '#/components/schemas/BusinessConceptNavigationRouteCollection'
+        explorationPlan:
+          description: Advisory, evidence-backed next-step guidance. This plan does not retrieve live data or select a complete point of view.
+          $ref: '#/components/schemas/BusinessConceptExplorationPlan'
+        semanticPov:
+          description: Conservative POV proposal derived from the same parsed request and live application context. Clients must validate each semantic value against the selected form or cube.
+          $ref: '#/components/schemas/BusinessConceptSemanticPovResolution'
+    BusinessConceptSemanticPovResolution:
+      type: object
+      description: Semantic point-of-view proposal attached to Business Concept discovery.
+      properties:
+        status:
+          type: string
+          description: Whether the proposal is complete enough to bind to a Planning grid.
+          enum: [PROPOSED, NEEDS_CLARIFICATION, INSUFFICIENT_CONTEXT]
+          example: PROPOSED
+        timeResolution:
+          nullable: true
+          description: Explainable fiscal-year interpretation derived from the same parsed discovery request and live current-year context.
+          $ref: '#/components/schemas/BusinessConceptSemanticPovTimeResolution'
+        selections:
+          type: object
+          description: Proposed semantic values keyed by dimension name.
+          additionalProperties:
+            type: object
+            description: One proposed semantic dimension selection.
+            properties:
+              member:
+                type: string
+                description: Proposed semantic member value.
+                example: Actual
+              members:
+                type: array
+                nullable: true
+                description: Every requested member when the question compares members in one dimension.
+                items:
+                  type: string
+                example: [FY24, FY25]
+              source:
+                type: string
+                description: Authority supplying the selection.
+                enum: [USER_EXPLICIT, SUBSTITUTION_VARIABLE, SYSTEM_POLICY, FORM_VALIDATED]
+                example: SYSTEM_POLICY
+              evidence:
+                type: string
+                description: Safe explanation for the selection.
+                example: Historical fiscal year policy selects Actual.
+        timeTuples:
+          type: array
+          nullable: true
+          description: Ordered correlated selections returned when the selected form proves time-dimension pairings.
+          items:
+            type: object
+            description: One validated time tuple.
+            properties:
+              members:
+                type: object
+                description: Members that must be used together.
+                additionalProperties:
+                  type: string
+                example: { Years: FY25, Scenario: PM2, Period: YearTotal, Version: OEP_Working }
+              source:
+                type: string
+                description: Authority supplying the tuple.
+                enum: [USER_EXPLICIT, SUBSTITUTION_VARIABLE, SYSTEM_POLICY, FORM_VALIDATED]
+                example: FORM_VALIDATED
+              evidence:
+                type: array
+                description: Safe explanations for the tuple correlation.
+                items:
+                  type: string
+                example: [Security-filtered materialized column in the selected form.]
+        tupleValidationStatus:
+          type: string
+          nullable: true
+          description: Whether returned time tuples were validated from the selected form route.
+          enum: [ROUTE_PROPOSED, FORM_VALIDATED, FORM_PARTIALLY_VALIDATED]
+          example: FORM_VALIDATED
+        formContextStatus:
+          type: string
+          description: >
+            Reports how optional form context affected resolution. NOT_REQUESTED means no
+            form was supplied. UNAVAILABLE_OR_INACCESSIBLE means the supplied form could
+            not be used; missing and inaccessible forms intentionally share this value to
+            avoid disclosing existence. EVALUATED_NO_APPLICABLE_TUPLES means the readable
+            form was evaluated but supplied no tuples applicable to the request. APPLIED
+            means form tuple evidence contributed to the response.
+          enum: [NOT_REQUESTED, UNAVAILABLE_OR_INACCESSIBLE, EVALUATED_NO_APPLICABLE_TUPLES, APPLIED]
+          example: APPLIED
+        contextIntersectionCandidates:
+          type: array
+          nullable: true
+          description: Administrator-confirmed correlated context evidence ranked by compatible request members. A direct Business Concept association is optional ranking evidence; candidates are not applied automatically.
+          items:
+            $ref: '#/components/schemas/BusinessConceptContextIntersectionCandidate'
+        reasons:
+          type: array
+          description: Explainable policy and precedence decisions.
+          items:
+            type: string
+          example: [Historical fiscal year policy selects Actual.]
+        unresolvedDimensions:
+          type: array
+          description: Dimensions or intent that require clarification before data retrieval.
+          items:
+            type: string
+          example: [Scenario, Version]
+        caveats:
+          type: array
+          description: Validation requirements before querying Planning data.
+          items:
+            type: string
+          example: [Semantic values must be bound to valid members for the selected form or cube.]
+    BusinessConceptContextIntersectionCandidate:
+      type: object
+      description: A confirmed named Context Intersection returned as correlated Business Concept discovery evidence, ranked by compatible request members.
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Context Intersection UUID.
+          example: 8fe6b8f5-20e4-4d18-9b75-0a0eb0b99c86
+        name:
+          type: string
+          description: Administrator-defined context name.
+          example: FY24 Actual Final
+        members:
+          type: object
+          description: Member selections that must remain correlated.
+          additionalProperties:
+            type: string
+          example: { Years: FY24, Scenario: OEP_Actual, Version: Final }
+        matchedMembers:
+          type: array
+          description: Candidate members compatible with explicit, semantic, or form-validated request evidence.
+          items:
+            type: string
+          example: [Years=FY24, Scenario=OEP_Actual, Version=Final]
+        matchScore:
+          type: integer
+          description: Relative compatibility score used only to rank returned candidates.
+          example: 73
+        matchReasons:
+          type: array
+          description: Explainable member-overlap and optional governing Business Concept evidence that linked the context to the request.
+          items:
+            type: string
+          example: ['Business Concept: ORACLE.SCENARIO.ACTUAL']
+        provenance:
+          type: string
+          nullable: true
+          description: Optional administrator-recorded source or refresh note.
+          example: Confirmed by FP&A on 2026-09-01.
+    BusinessConceptSemanticPovTimeResolution:
+      type: object
+      description: Explainable interpretation of fiscal-year intent attached to Business Concept discovery.
+      properties:
+        status:
+          type: string
+          description: Whether the requested fiscal-year range was resolved from available context.
+          enum: [PROPOSED, NEEDS_CLARIFICATION, INSUFFICIENT_CONTEXT]
+          example: PROPOSED
+        intent:
+          type: string
+          description: Classification of the fiscal-year request.
+          enum: [EXPLICIT_YEARS, PRIOR_YEAR, TRAILING_YEARS, UNSPECIFIED]
+          example: TRAILING_YEARS
+        requestedCount:
+          type: integer
+          nullable: true
+          description: Number of fiscal years requested or inferred.
+          example: 5
+        years:
+          type: array
+          nullable: true
+          description: Ordered fiscal years resolved for the request.
+          items:
+            type: string
+          example: [FY21, FY22, FY23, FY24, FY25]
+        anchorYear:
+          type: string
+          nullable: true
+          description: Fiscal year used as the anchor for relative time interpretation.
+          example: FY25
+        anchorSource:
+          type: string
+          nullable: true
+          description: Authority that supplied the relative-time anchor.
+          enum: [USER_EXPLICIT, SUBSTITUTION_VARIABLE, SYSTEM_POLICY, FORM_VALIDATED]
+          example: SUBSTITUTION_VARIABLE
+        evidence:
+          type: array
+          nullable: true
+          description: Safe explanation of the fiscal-year interpretation.
+          items:
+            type: string
+          example: [Interpreted trailing-year intent using the current-year substitution variable.]
+    BusinessConceptExplorationPlan:
+      type: object
+      description: Deterministic next-step guidance derived only from the direct Business Concept, object, and member evidence already returned by discovery.
+      properties:
+        status:
+          type: string
+          description: Readiness of the discovery result for the recommended exploration action.
+          enum: [READY_FOR_FORM, READY_FOR_DASHBOARD, READY_FOR_EXPORT, NO_RELEVANT_CONCEPTS, INSUFFICIENT_GROUNDING]
+          example: READY_FOR_FORM
+        sourceStrategy:
+          type: string
+          description: Authority of the recommended evidence path. CURATED_ARTIFACT identifies a selected business-process surface; GOVERNED_AD_HOC identifies a bounded export supported by governed member evidence; DIRECT_DISCOVERY identifies an ungrounded artifact-discovery fallback.
+          enum: [CURATED_ARTIFACT, GOVERNED_AD_HOC, DIRECT_DISCOVERY]
+          example: CURATED_ARTIFACT
+        recommendedAction:
+          type: string
+          description: Read-only action the client should consider next. Clients may choose an alternative supported by the returned evidence.
+          enum: [GET_FORM_DATA, GET_DASHBOARD_DATA, EXPORT_DATA, DIRECT_ARTIFACT_DISCOVERY]
+          example: GET_FORM_DATA
+        recommendationStrength:
+          type: string
+          description: Confidence of the recommendation based on the available governed evidence, not on live data validation.
+          enum: [HIGH, MEDIUM, LOW]
+          example: HIGH
+        reason:
+          type: string
+          description: Safe explanation of the evidence supporting the recommendation.
+          example: A directly resolved Business Concept has an accessible associated form or dashboard.
+        recommendations:
+          type: array
+          description: Ranked threshold-eligible artifacts for the recommended action. The first is PRIMARY; closely scored alternatives may follow.
+          items:
+            $ref: '#/components/schemas/BusinessConceptExplorationRecommendation'
+        artifactCandidates:
+          type: array
+          description: Highest-ranked accessible Form and Dashboard candidates considered by routing, including candidates below artifactMinMatchPercent. Callers may apply their own policy using the returned scores without treating every candidate as a recommendation.
+          items:
+            $ref: '#/components/schemas/BusinessConceptExplorationCandidate'
+        caveats:
+          type: array
+          description: Constraints the caller must observe before treating a recommendation as an answer.
+          items:
+            type: string
+          example: [Form or Dashboard selection does not supply a complete point of view., Validate the returned grid point of view before answering.]
+    BusinessConceptExplorationRecommendation:
+      type: object
+      description: One ranked artifact candidate supporting the exploration plan.
+      properties:
+        rank:
+          type: integer
+          description: One-based ranking within the exploration plan.
+          example: 1
+        role:
+          type: string
+          description: PRIMARY identifies the strongest candidate; ALTERNATIVE identifies a closely ranked candidate.
+          enum: [PRIMARY, ALTERNATIVE]
+          example: PRIMARY
+        objectType:
+          type: string
+          description: Type of the accessible artifact.
+          example: Form
+        objectId:
+          type: string
+          format: uuid
+          description: Stable UUID of the artifact.
+          example: 3bbd16df-4da0-4e04-0001-4952cfc98fb2
+        objectName:
+          type: string
+          description: Name of the artifact.
+          example: OFS Income Statement - Basic
+        formLoadRuleBehavior:
+          type: string
+          description: Present for Form recommendations. LOAD_RULES_CONFIGURED means interactive load behavior can differ from callback-bypass discovery metadata and default read-only form retrieval.
+          enum: [NO_LOAD_RULES_CONFIGURED, LOAD_RULES_CONFIGURED]
+          example: NO_LOAD_RULES_CONFIGURED
+        score:
+          type: integer
+          description: Deterministic relationship-evidence score retained for recommendation compatibility. Use artifactCandidates for concept relevance and relative match scores.
+          example: 400
+        reasons:
+          type: array
+          description: Relationship evidence contributing to the recommendation.
+          items:
+            type: string
+          example: [REPRESENTS ORACLE.FINANCIALS.REVENUE]
+    BusinessConceptExplorationCandidate:
+      type: object
+      description: One accessible artifact considered by exploration routing, returned whether or not it satisfies the caller's recommendation threshold.
+      properties:
+        rank:
+          type: integer
+          description: One-based semantic ranking among the returned artifact candidates.
+          example: 1
+        eligibilityStatus:
+          type: string
+          description: Whether the candidate satisfies artifactMinMatchPercent and may drive a curated recommendation.
+          enum: [ELIGIBLE, BELOW_MATCH_THRESHOLD]
+          example: ELIGIBLE
+        objectType:
+          type: string
+          description: Type of the accessible artifact.
+          example: Form
+        objectId:
+          type: string
+          format: uuid
+          description: Stable UUID of the artifact.
+          example: 3bbd16df-4da0-4e04-0001-4952cfc98fb2
+        objectName:
+          type: string
+          description: Name of the artifact.
+          example: OFS Income Statement - Basic
+        conceptScore:
+          type: integer
+          description: Strongest resolved Business Concept score associated with this artifact.
+          example: 605
+        highestConceptScore:
+          type: integer
+          description: Strongest resolved Business Concept score in the discovery response, used as the relative-match denominator.
+          example: 785
+        matchPercent:
+          type: integer
+          minimum: 0
+          maximum: 100
+          nullable: true
+          description: Integer percentage of conceptScore relative to highestConceptScore. Omitted when no resolved concept score is available.
+          example: 77
+        relationshipScore:
+          type: integer
+          description: Deterministic score derived from the artifact's matched Business Concept relationship types.
+          example: 300
+        matchedConcepts:
+          type: array
+          description: Resolved Business Concept codes associated with the artifact.
+          items:
+            type: string
+          example: [CUSTOM.IT_EXPENSE]
+        reasons:
+          type: array
+          description: Relationship evidence contributing to the artifact ranking.
+          items:
+            type: string
+          example: [REPRESENTS CUSTOM.IT_EXPENSE]
+    BusinessConceptDiscoveryObjectCollection:
+      type: object
+      properties:
+        items:
+          type: array
+          description: Objects in this bucket.
+          items:
+            $ref: '#/components/schemas/BusinessConceptDiscoveryObject'
+        totalResults:
+          type: integer
+          description: Total number of objects matching this bucket before the per-type cap is applied.
+          example: 19
+        hasMore:
+          type: boolean
+          description: True when more objects match this bucket than were returned.
+          example: true
+    BusinessConceptDiscoveryMemberCollection:
+      type: object
+      properties:
+        items:
+          type: array
+          description: Members in this dimension bucket.
+          items:
+            $ref: '#/components/schemas/BusinessConceptDiscoveryMember'
+        totalResults:
+          type: integer
+          description: Total number of members matching this bucket before the per-type cap is applied.
+          example: 341
+        hasMore:
+          type: boolean
+          description: True when more members match this bucket than were returned.
+          example: true
+    BusinessConceptNavigationRouteCollection:
+      type: object
+      properties:
+        items:
+          type: array
+          description: Navigation routes matching this discovery evidence.
+          items:
+            $ref: '#/components/schemas/BusinessConceptNavigationRoute'
+        totalResults:
+          type: integer
+          description: Number of matching navigation routes before navigationLimit is applied.
+          example: 19
+        hasMore:
+          type: boolean
+          description: True when more matching navigation routes are available than were returned.
+          example: true
+    BusinessConceptNavigationRoute:
+      type: object
+      properties:
+        score:
+          type: integer
+          description: Highest evidence score supporting this route.
+          example: 92
+        navigationFlowId:
+          type: integer
+          description: Stable navigation flow identifier.
+          example: 1001
+        navigationFlowName:
+          type: string
+          description: Internal navigation flow name.
+          example: Financials Navigation Flow
+        navigationFlowLabel:
+          type: string
+          description: User-visible navigation flow label.
+          example: Financials
+        selectedFlow:
+          type: boolean
+          description: True when this is the caller's currently selected applicable navigation flow.
+          example: true
+        nodes:
+          type: array
+          description: Ordered route nodes from ancestor to target, or only the target when includeNavigationAncestors is false.
+          items:
+            $ref: '#/components/schemas/BusinessConceptNavigationRouteNode'
+        artifactId:
+          type: string
+          format: uuid
+          description: UUID of the resolved Form or Dashboard artifact.
+          example: da2f51ec-d322-48a7-0000-c38fc846b761
+        artifactType:
+          type: string
+          description: Underlying Planning object type of the route target. A dashboard route has the Composite Form type.
+          enum: [Form, Composite Form]
+          example: Composite Form
+        artifactName:
+          type: string
+          description: Name of the resolved artifact.
+          example: Revenue Overview
+        artifactPath:
+          type: string
+          description: Library path of the resolved artifact.
+          example: /Library/Financials/Revenue Overview
+        businessConceptAssociations:
+          type: array
+          description: Relationship-aware Business Concept associations that caused this route to be included.
+          items:
+            $ref: '#/components/schemas/BusinessConceptAssociation'
+        matchedBusinessConcepts:
+          type: array
+          description: Resolved Business Concept codes that caused this route to be included.
+          items:
+            type: string
+          example: [ORACLE.FINANCIALS.REVENUE]
+        evidence:
+          type: array
+          description: Business Concept evidence that caused this route to be returned.
+          items:
+            $ref: '#/components/schemas/BusinessConceptNavigationRouteEvidence'
+    BusinessConceptNavigationRouteEvidence:
+      type: object
+      properties:
+        source:
+          type: string
+          description: Origin of the route evidence.
+          enum: [BUSINESS_CONCEPT]
+          example: BUSINESS_CONCEPT
+        score:
+          type: integer
+          description: Score contributed by this evidence source.
+          example: 95
+        matchedFields:
+          type: array
+          description: Metadata fields containing the matching evidence.
+          items:
+            type: string
+          example: [dashboardBlockLabel]
+        matchedTerms:
+          type: array
+          description: Meaningful normalized query terms that matched this evidence.
+          items:
+            type: string
+          example: [return, invested, capital]
+    BusinessConceptNavigationRouteNode:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Stable fully-qualified navigation node identifier.
+          example: Financials~Revenue~RevenueOverview
+        label:
+          type: string
+          description: User-visible navigation node label.
+          example: Revenue Overview
+        type:
+          type: string
+          description: Navigation node type.
+          enum: [card, cluster, tab, unknown]
+          example: tab
+    BusinessConceptDiscoveryObject:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Object name.
+          example: Revenue Planning
+        objectType:
+          type: string
+          description: Underlying Planning object type.
+          example: Form
+        path:
+          type: string
+          description: Object path.
+          example: /Library/Revenue Planning
+        businessConcepts:
+          type: array
+          description: Positive Business Concept codes associated with the object.
+          items:
+            type: string
+          example: [ORACLE.FINANCIALS.REVENUE]
+        businessConceptAssociations:
+          type: array
+          description: Relationship-aware Business Concept associations for the object.
+          items:
+            $ref: '#/components/schemas/BusinessConceptAssociation'
+        matchedBusinessConcepts:
+          type: array
+          description: Resolved Business Concept codes that caused this object to be included in this discovery response.
+          items:
+            type: string
+          example: [ORACLE.FINANCIALS.REVENUE]
+    BusinessConceptDiscoveryMember:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Member name.
+          example: Sales Revenue
+        path:
+          type: string
+          description: Member path.
+          example: /Account/Profit/Revenue/Sales Revenue
+        businessConcepts:
+          type: array
+          description: Positive Business Concept codes associated with the member.
+          items:
+            type: string
+          example: [ORACLE.FINANCIALS.REVENUE]
+        businessConceptAssociations:
+          type: array
+          description: Relationship-aware Business Concept associations for the member.
+          items:
+            $ref: '#/components/schemas/BusinessConceptAssociation'
+        matchedBusinessConcepts:
+          type: array
+          description: Resolved Business Concept codes that caused this member to be included in this discovery response.
+          items:
+            type: string
+          example: [ORACLE.FINANCIALS.REVENUE]
+    BusinessConceptAssociation:
+      type: object
+      properties:
+        concept:
+          type: string
+          description: Business Concept code.
+          example: ORACLE.FINANCIALS.REVENUE
+        relationship:
+          type: string
+          description: Relationship between the object or member and the Business Concept.
+          enum: [ASSOCIATED_WITH, REPRESENTS, RELEVANT_TO, INPUT_TO, OUTPUT_FROM, EXCLUDES]
+          example: REPRESENTS
+        objectId:
+          type: string
+          format: uuid
+          nullable: true
+          description: UUID of the associated object when it can be resolved.
+          example: da2f51ec-d322-48a7-0000-c38fc846b761
+        objectName:
+          type: string
+          nullable: true
+          description: Name of the associated object when it can be resolved.
+          example: Revenue Planning
+        objectType:
+          type: string
+          nullable: true
+          description: Type of the associated object.
+          example: Form
+        objectPath:
+          type: string
+          nullable: true
+          description: Path of the associated object when it can be resolved.
+          example: /Library/Revenue Planning
+    ErrorResponse:
+      type: object
+      properties:
+        errorCode:
+          type: string
+          description: Error code for the failed request.
+          example: INVALID_PARAMETER
+        message:
+          type: string
+          description: Human-readable error message.
+          example: Invalid request parameter.
+        details:
+          type: string
+          nullable: true
+          description: Optional additional safe diagnostic details.
+          example: Search text is required.

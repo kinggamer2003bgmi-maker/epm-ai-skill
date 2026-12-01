@@ -1,0 +1,6 @@
+interface:
+  display_name: "User Activity Reports"
+  short_description: "Read Access Logs and Activity Reports from Oracle EPM"
+  default_prompt: "Use $epm-core to list or retrieve Oracle EPM Activity Reports and Access Logs."
+policy:
+  allow_implicit_invocation: false

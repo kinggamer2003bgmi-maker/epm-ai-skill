@@ -1,0 +1,1518 @@
+openapi: 3.0.1
+info:
+  title: Oracle EPM PBCS - User Preferences
+  version: "1.0"
+  description: |
+    Retrieves and saves current-user and named-user preferences, sticky UI selections,
+    and effective display formatting in a specified EPM PBCS application.
+
+    Notes:
+    - GET returns the full preference object for the current user.
+    - POST saves the provided preferences for the current user. Fields not provided will remain unchanged.
+    - Several preference fields are of the "user preference value" structure:
+      - UserPrefValue: { defaultValue, value, useDefault }
+      - ExtendedUserPrefValue: { defaultValue, value, useDefault, sourceValue }
+        - In ExtendedUserPrefValue, "sourceValue" typically indicates the enum-like source value used by the server for saving (e.g., DOT/COMMA, NONE/COMMA/PERIOD/SPACE/APOSTROPHE, etc.).
+
+servers:
+  - url: https://<server>:<port>/HyperionPlanning/rest/v3
+
+tags:
+  - name: Preferences
+    description: User preference operations
+
+paths:
+  /applications/{appname}/me/preferences:
+    get:
+      summary: Get user preferences for the current user
+      description: Returns the preferences of the currently authenticated user for the specified application.
+      tags:
+        - Preferences
+      parameters:
+        - name: appname
+          in: path
+          required: true
+          schema:
+            type: string
+          description: EPM application name (e.g., HP1)
+          example: HP1
+      responses:
+        '200':
+          description: Successful response with user preferences
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPreferences'
+              examples:
+                exampleResponse:
+                  summary: Example response
+                  value:
+                    thousandsSeparator:
+                      defaultValue: ""
+                      value: ""
+                      useDefault: false
+                      sourceValue: "NONE"
+                    decimalSeparator:
+                      defaultValue: "."
+                      value: "."
+                      useDefault: false
+                      sourceValue: "DOT"
+                    dateFormat:
+                      defaultValue: "dd/MM/yyyy"
+                      value: "dd/MM/yyyy"
+                      useDefault: false
+                      sourceValue: "dd/MM/yyyy"
+                    timeFormat:
+                      defaultValue: "dd/MM/yyyy h:mm a"
+                      value: "dd/MM/yyyy h:mm a"
+                      useDefault: false
+                    locale:
+                      defaultValue: "en_US"
+                      value: "en"
+                      useDefault: false
+                    timeZone:
+                      defaultValue: "Atlantic/Reykjavik"
+                      value: "Atlantic/Reykjavik"
+                      useDefault: false
+                    highContrast:
+                      defaultValue: false
+                      value: false
+                      useDefault: false
+                    screenReaderMode:
+                      defaultValue: false
+                      value: false
+                      useDefault: false
+                    defaultDashboardId:
+                      defaultValue: "a4a788e5-97cd-44fc-0000-00003c42b8c7"
+                      value: "a4a788e5-97cd-44fc-0000-00003c42b8c7"
+                      useDefault: false
+                    unitOfMeasurement:
+                      defaultValue: "Inch"
+                      value: "Inch"
+                      useDefault: false
+                    previewPov:
+                      defaultValue: "false"
+                      value: "false"
+                      useDefault: false
+                    negativeSign:
+                      defaultValue: ""
+                      value: "PARENTHESIS"
+                      useDefault: false
+                      sourceValue: "PARENTHESIS"
+                    negativeColor:
+                      defaultValue: ""
+                      value: "RED"
+                      useDefault: false
+                      sourceValue: "RED"
+                    aliasTable:
+                      defaultValue: "Default"
+                      value: "Shortcut"
+                      useDefault: false
+                    memberDisplay:
+                      defaultValue: "Default"
+                      value: "Alias Member Name"
+                      useDefault: false
+                    printOptions:
+                      paperSize: "A4"
+                      isPrintBlackAndWhite: false
+                      orientation: "PORTRAIT"
+                      fitToWidth: false
+                      fitToPage: true
+                      fitToNone: false
+                      isAcrossThenDown: false
+                      formatData: true
+                      showCurrency: true
+                      limitPrecision: false
+                      printFormName: true
+                      includeSupportingDetail: false
+                      supportingDetailOrder: false
+                      repeatColumnHeaders: true
+                      repeatRowHeaders: true
+                      printPov: true
+                      printGridLines: true
+                      printFooter: true
+                      showAccount: true
+                      showCellNote: false
+                      showAttribute: true
+                      fitTo: "PAGE"
+                      flow: "DOWN_THEN_ACROSS"
+                    adhocOptions:
+                      includeSelection: true
+                      withinSelectedGroup: false
+                      memberDisplay: "MEMBER_NAME"
+                      zoomInLevel: "NEXT_LEVEL"
+                      aliasTable: "Default"
+                      ancestorPosition: "ANCESTOR_POSITION_BOTTOM"
+                      navigateWithData: true
+                      indentation: "SUBITEM"
+                      qualifiedName: "NEVER"
+                      suppressZeroRows: false
+                      suppressZeroColumns: false
+                      suppressMissingRows: false
+                      suppressMissingColumns: false
+                      repeatedMembers: false
+                      suppressMissingBlocks: false
+                      suppressNoAccessRows: false
+                      suppressNoAccessColumns: false
+                      useCurrentPrecision: false
+                      precisionCurrencyMin: 0
+                      precisionCurrencyMax: -1
+                      precisionNonCurrencyMin: 0
+                      precisionNonCurrencyMax: -1
+                      precisionPercentageMin: 0
+                      precisionPercentageMax: -1
+                      missingLabelText: "#missing"
+                      noAccessText: "#noaccess"
+                      submitZeros: false
+                    userDisplayName: "epm_default_cloud_admin"
+                    userImageFileName: "135732018-6513a296-9715-463e-9a9c-074d4b5532fc.png"
+                    userImageFileContent: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAIAQMAAAD+wSzIAAAABlBMVEX///+/v7+jQ3Y5AAAAEUlEQVR42mP4wMQAggz8EBoADukBDOuWjTIAAAAASUVORK5CYII="
+                    displayAliasesForApprovals:
+                      defaultValue: false
+                      value: false
+                      useDefault: false
+                    showNotStartedApprovalUnits:
+                      defaultValue: false
+                      value: false
+                      useDefault: false
+                    showApprovalUnitsAsAliases:
+                      defaultValue: false
+                      value: false
+                      useDefault: false
+                    outOfOffice: true
+                    actionForOutOfOffice: "Delegate"
+                    delegateToUserOnOutOfOffice: "user3"
+                    messageOnOutOfOffice: "Test message for test 123"
+                    indentationOfMembersForPage:
+                      defaultValue: "INDENT_LEVEL_O_MEMBERS_ONLY"
+                      value: "INDENT_LEVEL_O_MEMBERS_ONLY"
+                      useDefault: false
+                    numberOfItemsInDropDownForPage:
+                      defaultValue: 100
+                      value: 100
+                      useDefault: false
+                    enableUserFormulasInAdhoc:
+                      defaultValue: false
+                      value: false
+                      useDefault: false
+                    showConsolidationOperators:
+                      defaultValue: "FORM_SETTING"
+                      value: "FORM_SETTING"
+                      useDefault: false
+                    currencyCode: "USD_Reporting"
+                    notificationEmail: "testUser1@gmail.com"
+                    notificationForTaskList:
+                      defaultValue: false
+                      value: true
+                      useDefault: false
+                    notificationForApprovals:
+                      defaultValue: false
+                      value: true
+                      useDefault: false
+                    notificationForJobConsole:
+                      defaultValue: false
+                      value: true
+                      useDefault: false
+                    suppressFundsSmOption: true
+                    warnDeprecatedFunctionsSmOption: true
+                    autoCalculateSmOption: false
+                    suppressZerosSmOption: false
+        '401':
+          description: Unauthorized. Authentication required.
+        '404':
+          description: Application not found.
+
+      security:
+        - basicAuth: []
+
+    post:
+      summary: Save user preferences for the current user
+      description: Saves the specified user preferences for the currently authenticated user in the given application.
+      tags:
+        - Preferences
+      parameters:
+        - name: appname
+          in: path
+          required: true
+          schema:
+            type: string
+          description: EPM application name (e.g., HP1)
+          example: HP1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserPreferences'
+            examples:
+              exampleRequest:
+                summary: Example request payload
+                value:
+                  thousandsSeparator:
+                    defaultValue: ""
+                    value: ""
+                    useDefault: false
+                    sourceValue: "NONE"
+                  decimalSeparator:
+                    defaultValue: "."
+                    value: "."
+                    useDefault: false
+                    sourceValue: "DOT"
+                  dateFormat:
+                    defaultValue: "dd/MM/yyyy"
+                    value: "dd/MM/yyyy"
+                    useDefault: false
+                    sourceValue: "dd/MM/yyyy"
+                  timeFormat:
+                    defaultValue: "dd/MM/yyyy h:mm a"
+                    value: "dd/MM/yyyy h:mm a"
+                    useDefault: false
+                  locale:
+                    defaultValue: "en_US"
+                    value: "en"
+                    useDefault: false
+                  timeZone:
+                    defaultValue: "Atlantic/Reykjavik"
+                    value: "Atlantic/Reykjavik"
+                    useDefault: false
+                  highContrast:
+                    defaultValue: false
+                    value: false
+                    useDefault: false
+                  screenReaderMode:
+                    defaultValue: false
+                    value: false
+                    useDefault: false
+                  defaultDashboardId:
+                    defaultValue: "a4a788e5-97cd-44fc-0000-00003c42b8c7"
+                    value: "a4a788e5-97cd-44fc-0000-00003c42b8c7"
+                    useDefault: false
+                  unitOfMeasurement:
+                    defaultValue: "Inch"
+                    value: "Inch"
+                    useDefault: false
+                  previewPov:
+                    defaultValue: "false"
+                    value: "false"
+                    useDefault: false
+                  negativeSign:
+                    defaultValue: ""
+                    value: "PARENTHESIS"
+                    useDefault: false
+                    sourceValue: "PARENTHESIS"
+                  negativeColor:
+                    defaultValue: ""
+                    value: "RED"
+                    useDefault: false
+                    sourceValue: "RED"
+                  aliasTable:
+                    defaultValue: "Default"
+                    value: "Shortcut"
+                    useDefault: false
+                  memberDisplay:
+                    defaultValue: "Default"
+                    value: "Alias Member Name"
+                    useDefault: false
+                  printOptions:
+                    paperSize: "A4"
+                    isPrintBlackAndWhite: false
+                    orientation: "PORTRAIT"
+                    fitToWidth: false
+                    fitToPage: true
+                    fitToNone: false
+                    isAcrossThenDown: false
+                    formatData: true
+                    showCurrency: true
+                    limitPrecision: false
+                    printFormName: true
+                    includeSupportingDetail: false
+                    supportingDetailOrder: false
+                    repeatColumnHeaders: true
+                    repeatRowHeaders: true
+                    printPov: true
+                    printGridLines: true
+                    printFooter: true
+                    showAccount: true
+                    showCellNote: false
+                    showAttribute: true
+                    fitTo: "PAGE"
+                    flow: "DOWN_THEN_ACROSS"
+                  adhocOptions:
+                    includeSelection: true
+                    withinSelectedGroup: false
+                    memberDisplay: "MEMBER_NAME"
+                    zoomInLevel: "NEXT_LEVEL"
+                    aliasTable: "Default"
+                    ancestorPosition: "ANCESTOR_POSITION_BOTTOM"
+                    navigateWithData: true
+                    indentation: "SUBITEM"
+                    qualifiedName: "NEVER"
+                    suppressZeroRows: false
+                    suppressZeroColumns: false
+                    suppressMissingRows: false
+                    suppressMissingColumns: false
+                    repeatedMembers: false
+                    suppressMissingBlocks: false
+                    suppressNoAccessRows: false
+                    suppressNoAccessColumns: false
+                    useCurrentPrecision: false
+                    precisionCurrencyMin: 0
+                    precisionCurrencyMax: -1
+                    precisionNonCurrencyMin: 0
+                    precisionNonCurrencyMax: -1
+                    precisionPercentageMin: 0
+                    precisionPercentageMax: -1
+                    missingLabelText: "#missing"
+                    noAccessText: "#noaccess"
+                    submitZeros: false
+                  userDisplayName: "epm_default_cloud_admin"
+                  userImageFileName: "135732018-6513a296-9715-463e-9a9c-074d4b5532fc.png"
+                  userImageFileContent: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAIAQMAAAD+wSzIAAAABlBMVEX///+/v7+jQ3Y5AAAAEUlEQVR42mP4wMQAggz8EBoADukBDOuWjTIAAAAASUVORK5CYII="
+                  displayAliasesForApprovals:
+                    defaultValue: false
+                    value: false
+                    useDefault: false
+                  showNotStartedApprovalUnits:
+                    defaultValue: false
+                    value: false
+                    useDefault: false
+                  showApprovalUnitsAsAliases:
+                    defaultValue: false
+                    value: false
+                    useDefault: false
+                  outOfOffice: true
+                  actionForOutOfOffice: "Delegate"
+                  delegateToUserOnOutOfOffice: "user3"
+                  messageOnOutOfOffice: "Test message for test 123"
+                  indentationOfMembersForPage:
+                    defaultValue: "INDENT_LEVEL_O_MEMBERS_ONLY"
+                    value: "INDENT_LEVEL_O_MEMBERS_ONLY"
+                    useDefault: false
+                  numberOfItemsInDropDownForPage:
+                    defaultValue: 100
+                    value: 100
+                    useDefault: false
+                  enableUserFormulasInAdhoc:
+                    defaultValue: false
+                    value: false
+                    useDefault: false
+                  showConsolidationOperators:
+                    defaultValue: "FORM_SETTING"
+                    value: "FORM_SETTING"
+                    useDefault: false
+                  currencyCode: "USD_Reporting"
+                  notificationEmail: "testUser1@gmail.com"
+                  notificationForTaskList:
+                    defaultValue: false
+                    value: true
+                    useDefault: false
+                  notificationForApprovals:
+                    defaultValue: false
+                    value: true
+                    useDefault: false
+                  notificationForJobConsole:
+                    defaultValue: false
+                    value: true
+                    useDefault: false
+                  suppressFundsSmOption: true
+                  warnDeprecatedFunctionsSmOption: true
+                  autoCalculateSmOption: false
+                  suppressZerosSmOption: false
+      responses:
+        '200':
+          description: Successfully saved preferences. Returns the updated preferences.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPreferences'
+        '400':
+          description: Invalid input. One or more preference values are invalid.
+        '401':
+          description: Unauthorized. Authentication required.
+        '404':
+          description: Application not found.
+
+      security:
+        - basicAuth: []
+
+  /applications/{application}/userpreferences:
+    get:
+      operationId: getEffectiveUserPreferences
+      summary: Get effective user formatting preferences
+      description: Returns resolved currency/number formatting and planning-unit alias preferences for the authenticated
+        user.
+      security:
+      - basicAuth: []
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPreferencesV2'
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+  /applications/{application}/me/stickypreferences:
+    get:
+      operationId: getMyStickyPreferences
+      summary: Get current user sticky preferences
+      description: Returns string-valued UI selections.
+      security:
+      - basicAuth: []
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StickyPreferences'
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+    post:
+      operationId: setMyStickyPreferences
+      summary: Update current user sticky preferences
+      description: Merges the supplied stickyPrefs map into the existing map and returns the resulting selections.
+      security:
+      - basicAuth: []
+      responses:
+        '201':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StickyPreferences'
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StickyPreferences'
+            example:
+              stickyPrefs:
+                lastDimension: Entity
+  /applications/{application}/users/{username}/stickypreferences:
+    get:
+      operationId: getUserStickyPreferences
+      summary: Get named user sticky preferences
+      description: Returns string-valued UI selections.
+      security:
+      - basicAuth: []
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StickyPreferences'
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+      - name: username
+        in: path
+        required: true
+        description: User login name. Access to another user requires administrator privileges.
+        schema:
+          type: string
+          description: User login name. Access to another user requires administrator privileges.
+          example: planner1
+    post:
+      operationId: setUserStickyPreferences
+      summary: Update named user sticky preferences
+      description: Merges the supplied stickyPrefs map into the existing map and returns the resulting selections.
+        Access to another user requires administrator privileges.
+      security:
+      - basicAuth: []
+      responses:
+        '201':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StickyPreferences'
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+      - name: username
+        in: path
+        required: true
+        description: User login name. Access to another user requires administrator privileges.
+        schema:
+          type: string
+          description: User login name. Access to another user requires administrator privileges.
+          example: planner1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StickyPreferences'
+            example:
+              stickyPrefs:
+                lastDimension: Entity
+  /applications/{application}/users/{username}/preferences:
+    get:
+      operationId: getNamedUserPreferences
+      summary: Get a named user's preferences
+      description: Returns the full preference object. Reading another user's preferences requires administrator access.
+      security:
+      - basicAuth: []
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPreferences'
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+      - name: username
+        in: path
+        required: true
+        description: User login name. Access to another user requires administrator privileges.
+        schema:
+          type: string
+          description: User login name. Access to another user requires administrator privileges.
+          example: planner1
+    post:
+      operationId: setNamedUserPreferences
+      summary: Update a named user's preferences
+      description: Saves supplied preference fields and returns the resulting preferences. Unspecified settings remain
+        unchanged. Updating another user requires administrator access.
+      security:
+      - basicAuth: []
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPreferences'
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+      - name: username
+        in: path
+        required: true
+        description: User login name. Access to another user requires administrator privileges.
+        schema:
+          type: string
+          description: User login name. Access to another user requires administrator privileges.
+          example: planner1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserPreferences'
+            example:
+              highContrast:
+                value: false
+                useDefault: false
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+
+  schemas:
+    # Generic structures
+    UserPrefValueString:
+      type: object
+      properties:
+        defaultValue:
+          type: string
+          nullable: true
+        value:
+          type: string
+          nullable: true
+        useDefault:
+          type: boolean
+      additionalProperties: false
+
+    UserPrefValueBoolean:
+      type: object
+      properties:
+        defaultValue:
+          type: boolean
+          nullable: true
+        value:
+          type: boolean
+          nullable: true
+        useDefault:
+          type: boolean
+      additionalProperties: false
+
+    UserPrefValueInteger:
+      type: object
+      properties:
+        defaultValue:
+          type: integer
+          format: int32
+          nullable: true
+        value:
+          type: integer
+          format: int32
+          nullable: true
+        useDefault:
+          type: boolean
+      additionalProperties: false
+
+    ExtendedUserPrefValueString:
+      allOf:
+        - $ref: '#/components/schemas/UserPrefValueString'
+        - type: object
+          properties:
+            sourceValue:
+              type: string
+              description: Server-side enum-like value used to set the preference (e.g., DOT/COMMA, NONE/COMMA/PERIOD/SPACE/APOSTROPHE, PARENTHESIS/MINUS, RED, etc.)
+          additionalProperties: false
+
+    # Enumerations extracted from server enums
+    ThousandsSeparatorEnum:
+      type: string
+      description: Valid values for thousandsSeparator.sourceValue
+      enum:
+        - NONE
+        - COMMA
+        - DOT
+        - SPACE
+        - UNDERSCORE
+        - CURRENCY_SETTING
+
+    DecimalSeparatorEnum:
+      type: string
+      description: Valid values for decimalSeparator.sourceValue
+      enum:
+        - DOT
+        - COMMA
+        - SPACE
+        - UNDERSCORE
+        - CURRENCY_SETTING
+
+    NegativeSignEnum:
+      type: string
+      description: Valid values for negativeSign.sourceValue
+      enum:
+        - PREFIXED_MINUS
+        - SUFFIXED_MINUS
+        - PARENTHESIS
+        - CURRENCY_SETTING
+
+    NegativeColorEnum:
+      type: string
+      description: Valid values for negativeColor.sourceValue
+      enum:
+        - BLACK
+        - RED
+        - CURRENCY_SETTING
+
+    PageDisplayEnum:
+      type: string
+      description: Valid values for indentationOfMembersForPage.value
+      enum:
+        - INDENT_LEVEL_O_MEMBERS_ONLY
+        - INDENT_BASED_ON_HIERARCHY
+        - NO_INDENT
+
+    ConsolidationOperatorOptionEnum:
+      type: string
+      description: Valid values for showConsolidationOperators.value
+      enum:
+        - FORM_SETTING
+        - YES
+        - NO
+
+    UnitOfMeasurementEnum:
+      type: string
+      description: Valid values for unitOfMeasurement.value
+      enum:
+        - "Inch"
+        - "Centimeter"
+
+    MemberDisplayEnum:
+      type: string
+      description: Valid values for memberDisplay.value
+      enum:
+        - "Default"
+        - "Member Name"
+        - "Member Alias"
+        - "Member Name Alias"
+        - "Alias Member Name"
+
+
+    LocaleEnum:
+      type: string
+      description: Valid values for locale.value (case-insensitive). Canonical forms shown.
+      enum:
+        - "ar"
+        - "da"
+        - "de"
+        - "en"
+        - "es"
+        - "fi"
+        - "fr"
+        - "fr_ca"
+        - "it"
+        - "ja"
+        - "ko"
+        - "nl"
+        - "no"
+        - "pl"
+        - "pt_br"
+        - "ru"
+        - "sv"
+        - "tr"
+        - "zh_cn"
+        - "zh_tw"
+
+    # Preference wrappers binding enums to base value structures
+    DateFormatPref:
+      allOf:
+        - $ref: '#/components/schemas/ExtendedUserPrefValueString'
+        - type: object
+          properties:
+            sourceValue:
+              type: string
+              description: Date format string; must be one of the supported values listed here.
+              enum:
+                - "MM/dd/yyyy"
+                - "dd/MM/yyyy"
+                - "yyyy/MM/dd"
+                - "MM/dd/yy"
+                - "dd/MM/yy"
+                - "yy/MM/dd"
+                - "AutoDetect"
+                - "MM-dd-yyyy"
+                - "dd-MM-yyyy"
+                - "yyyy-MM-dd"
+                - "MM.dd.yyyy"
+                - "MM dd yyyy"
+                - "dd.MM.yyyy"
+                - "dd MM yyyy"
+                - "MM.dd.yy"
+                - "MM dd yy"
+                - "MM-dd-yy"
+                - "dd.MM.yy"
+                - "dd-MM-yy"
+                - "dd MM yy"
+                - "MMM d yyyy"
+                - "d MMM yyyy"
+                - "MMM dd yyyy"
+                - "dd MMM yyyy"
+          additionalProperties: false
+
+    LocalePref:
+      allOf:
+        - $ref: '#/components/schemas/UserPrefValueString'
+        - type: object
+          properties:
+            value:
+              $ref: '#/components/schemas/LocaleEnum'
+          additionalProperties: false
+
+    ThousandsSeparatorPref:
+      allOf:
+        - $ref: '#/components/schemas/ExtendedUserPrefValueString'
+        - type: object
+          properties:
+            sourceValue:
+              $ref: '#/components/schemas/ThousandsSeparatorEnum'
+          additionalProperties: false
+
+    DecimalSeparatorPref:
+      allOf:
+        - $ref: '#/components/schemas/ExtendedUserPrefValueString'
+        - type: object
+          properties:
+            sourceValue:
+              $ref: '#/components/schemas/DecimalSeparatorEnum'
+          additionalProperties: false
+
+    NegativeSignPref:
+      allOf:
+        - $ref: '#/components/schemas/ExtendedUserPrefValueString'
+        - type: object
+          properties:
+            sourceValue:
+              $ref: '#/components/schemas/NegativeSignEnum'
+          additionalProperties: false
+
+    NegativeColorPref:
+      allOf:
+        - $ref: '#/components/schemas/ExtendedUserPrefValueString'
+        - type: object
+          properties:
+            sourceValue:
+              $ref: '#/components/schemas/NegativeColorEnum'
+          additionalProperties: false
+
+    IndentationOfMembersForPagePref:
+      allOf:
+        - $ref: '#/components/schemas/UserPrefValueString'
+        - type: object
+          properties:
+            value:
+              $ref: '#/components/schemas/PageDisplayEnum'
+          additionalProperties: false
+
+    ShowConsolidationOperatorsPref:
+      allOf:
+        - $ref: '#/components/schemas/UserPrefValueString'
+        - type: object
+          properties:
+            value:
+              $ref: '#/components/schemas/ConsolidationOperatorOptionEnum'
+          additionalProperties: false
+
+    UnitOfMeasurementPref:
+      allOf:
+        - $ref: '#/components/schemas/UserPrefValueString'
+        - type: object
+          properties:
+            value:
+              $ref: '#/components/schemas/UnitOfMeasurementEnum'
+          additionalProperties: false
+
+    MemberDisplayPref:
+      allOf:
+        - $ref: '#/components/schemas/UserPrefValueString'
+        - type: object
+          properties:
+            value:
+              $ref: '#/components/schemas/MemberDisplayEnum'
+          additionalProperties: false
+
+    # Nested preference groups
+    UserPrintOptions:
+      type: object
+      properties:
+        paperSize:
+          type: string
+          example: A4
+        isPrintBlackAndWhite:
+          type: boolean
+        orientation:
+          type: string
+          example: PORTRAIT
+        fitToWidth:
+          type: boolean
+        fitToPage:
+          type: boolean
+        fitToNone:
+          type: boolean
+        isAcrossThenDown:
+          type: boolean
+        formatData:
+          type: boolean
+        showCurrency:
+          type: boolean
+        limitPrecision:
+          type: boolean
+        printFormName:
+          type: boolean
+        includeSupportingDetail:
+          type: boolean
+        supportingDetailOrder:
+          type: boolean
+        repeatColumnHeaders:
+          type: boolean
+        repeatRowHeaders:
+          type: boolean
+        printPov:
+          type: boolean
+        printGridLines:
+          type: boolean
+        printFooter:
+          type: boolean
+        showAccount:
+          type: boolean
+        showCellNote:
+          type: boolean
+        showAttribute:
+          type: boolean
+        fitTo:
+          type: string
+          example: PAGE
+        flow:
+          type: string
+          example: DOWN_THEN_ACROSS
+      additionalProperties: false
+
+    UserAdhocOptions:
+      type: object
+      properties:
+        includeSelection:
+          type: boolean
+        withinSelectedGroup:
+          type: boolean
+        memberDisplay:
+          type: string
+          example: MEMBER_NAME
+        zoomInLevel:
+          type: string
+          example: NEXT_LEVEL
+        aliasTable:
+          type: string
+          example: Default
+        ancestorPosition:
+          type: string
+          example: ANCESTOR_POSITION_BOTTOM
+        navigateWithData:
+          type: boolean
+        indentation:
+          type: string
+          example: SUBITEM
+        qualifiedName:
+          type: string
+          example: NEVER
+        suppressZeroRows:
+          type: boolean
+        suppressZeroColumns:
+          type: boolean
+        suppressMissingRows:
+          type: boolean
+        suppressMissingColumns:
+          type: boolean
+        repeatedMembers:
+          type: boolean
+        suppressMissingBlocks:
+          type: boolean
+        suppressNoAccessRows:
+          type: boolean
+        suppressNoAccessColumns:
+          type: boolean
+        useCurrentPrecision:
+          type: boolean
+        precisionCurrencyMin:
+          type: integer
+          format: int32
+        precisionCurrencyMax:
+          type: integer
+          format: int32
+        precisionNonCurrencyMin:
+          type: integer
+          format: int32
+        precisionNonCurrencyMax:
+          type: integer
+          format: int32
+        precisionPercentageMin:
+          type: integer
+          format: int32
+        precisionPercentageMax:
+          type: integer
+          format: int32
+        missingLabelText:
+          type: string
+        noAccessText:
+          type: string
+        submitZeros:
+          type: boolean
+      additionalProperties: false
+
+    # Root resource schema
+    UserPreferences:
+      type: object
+      properties:
+        thousandsSeparator:
+          $ref: '#/components/schemas/ThousandsSeparatorPref'
+        decimalSeparator:
+          $ref: '#/components/schemas/DecimalSeparatorPref'
+        dateFormat:
+          $ref: '#/components/schemas/DateFormatPref'
+        timeFormat:
+          $ref: '#/components/schemas/UserPrefValueString'
+        locale:
+          $ref: '#/components/schemas/LocalePref'
+        timeZone:
+          $ref: '#/components/schemas/UserPrefValueString'
+        highContrast:
+          $ref: '#/components/schemas/UserPrefValueBoolean'
+        screenReaderMode:
+          $ref: '#/components/schemas/UserPrefValueBoolean'
+        defaultDashboardId:
+          $ref: '#/components/schemas/UserPrefValueString'
+        unitOfMeasurement:
+          $ref: '#/components/schemas/UnitOfMeasurementPref'
+        previewPov:
+          $ref: '#/components/schemas/UserPrefValueString'
+        negativeSign:
+          $ref: '#/components/schemas/NegativeSignPref'
+        negativeColor:
+          $ref: '#/components/schemas/NegativeColorPref'
+        aliasTable:
+          $ref: '#/components/schemas/UserPrefValueString'
+        memberDisplay:
+          $ref: '#/components/schemas/MemberDisplayPref'
+        printOptions:
+          $ref: '#/components/schemas/UserPrintOptions'
+        adhocOptions:
+          $ref: '#/components/schemas/UserAdhocOptions'
+        userDisplayName:
+          type: string
+          description: Read-only display name of the user.
+        userImageFileName:
+          type: string
+          description: Name of the uploaded user image file.
+        userImageFileContent:
+          type: string
+          description: Base64-encoded image data (data URI supported).
+        displayAliasesForApprovals:
+          $ref: '#/components/schemas/UserPrefValueBoolean'
+        showNotStartedApprovalUnits:
+          $ref: '#/components/schemas/UserPrefValueBoolean'
+        showApprovalUnitsAsAliases:
+          $ref: '#/components/schemas/UserPrefValueBoolean'
+        outOfOffice:
+          type: boolean
+        actionForOutOfOffice:
+          type: string
+          description: Action to take when out-of-office (e.g., Delegate).
+        delegateToUserOnOutOfOffice:
+          type: string
+          description: Target user to delegate to when out-of-office.
+        messageOnOutOfOffice:
+          type: string
+        indentationOfMembersForPage:
+          $ref: '#/components/schemas/IndentationOfMembersForPagePref'
+        numberOfItemsInDropDownForPage:
+          $ref: '#/components/schemas/UserPrefValueInteger'
+        enableUserFormulasInAdhoc:
+          $ref: '#/components/schemas/UserPrefValueBoolean'
+        showConsolidationOperators:
+          $ref: '#/components/schemas/ShowConsolidationOperatorsPref'
+        currencyCode:
+          type: string
+        notificationEmail:
+          type: string
+          format: email
+        notificationForTaskList:
+          $ref: '#/components/schemas/UserPrefValueBoolean'
+        notificationForApprovals:
+          $ref: '#/components/schemas/UserPrefValueBoolean'
+        notificationForJobConsole:
+          $ref: '#/components/schemas/UserPrefValueBoolean'
+        suppressFundsSmOption:
+          type: boolean
+        warnDeprecatedFunctionsSmOption:
+          type: boolean
+        autoCalculateSmOption:
+          type: boolean
+        suppressZerosSmOption:
+          type: boolean
+        links:
+          type: array
+          description: Optional HATEOAS-style links if provided by the server.
+          items:
+            type: object
+            properties:
+              rel:
+                type: string
+              href:
+                type: string
+              action:
+                type: string
+      additionalProperties: false
+    RestLink:
+      type: object
+      description: Hypermedia link returned by the Planning REST service.
+      properties:
+        rel:
+          type: string
+          description: Relationship to the current resource.
+          example: self
+        href:
+          type: string
+          description: Link target URI.
+          example: https://<server>:<port>/HyperionPlanning/rest/v3/applications/Vision
+        action:
+          type: string
+          description: HTTP method for the link.
+          example: GET
+        data:
+          type: object
+          description: Optional request data associated with the link.
+          additionalProperties: {}
+          example: {}
+    ErrorResponse:
+      type: object
+      description: Planning error representation. Fields are optional and depend on the mapped exception; no stack trace
+        is exposed.
+      properties:
+        type:
+          type: string
+          description: Error category URI or type.
+          example: https://example.com/errors/validation
+        title:
+          type: string
+          description: Short error summary.
+          example: Invalid request
+        status:
+          type: integer
+          format: int32
+          description: HTTP status code.
+          example: 400
+        detail:
+          type: string
+          description: Description of the failure.
+          example: A required member name is invalid.
+        instance:
+          type: string
+          description: URI identifying the failed request.
+          example: /applications/Vision
+        o:errorCode:
+          type: string
+          description: Planning error code when available.
+          example: INVALID_PARAMETER
+        o:errorPath:
+          type: string
+          description: Parameter or resource associated with the failure.
+          example: member
+        o:errorDetails:
+          description: Nested error details when supplied.
+          allOf:
+          - $ref: '#/components/schemas/ErrorResponse'
+          example:
+            status: 400
+            detail: Invalid member.
+        message:
+          type: string
+          description: Exception message when included by the JSON provider.
+          example: Invalid member.
+        localizedMessage:
+          type: string
+          description: Localized exception message when supplied.
+          example: Invalid member.
+        htmlMessage:
+          type: string
+          description: Optional formatted error message.
+          example: Invalid member.
+    StickyPreferences:
+      type: object
+      description: String-valued UI selections remembered for a user.
+      properties:
+        stickyPrefs:
+          type: object
+          description: Sticky preference keys and values. POST merges supplied entries with existing preferences.
+          additionalProperties:
+            type: string
+          example:
+            lastDimension: Entity
+        links:
+          type: array
+          description: Hypermedia links for this resource.
+          items:
+            $ref: '#/components/schemas/RestLink'
+          example:
+          - rel: self
+            href: https://<server>:<port>/HyperionPlanning/rest/v3/applications/Vision
+            action: GET
+      required:
+      - stickyPrefs
+    UserPreferencesV2:
+      type: object
+      description: Effective number formatting and planning-unit alias preferences. This differs from the full UserPreferences
+        object returned by me/preferences.
+      properties:
+        showPUAlias:
+          type: boolean
+          description: Whether planning-unit aliases are shown.
+          example: false
+        currSymbol:
+          type: string
+          description: Reporting currency symbol.
+          example: $
+        negativeStyle:
+          type: integer
+          format: int32
+          description: Effective numeric negative-value formatting style code.
+          example: 0
+        thousandsSeparator:
+          type: string
+          description: Effective thousands separator.
+          example: ','
+        decimalSeparator:
+          type: string
+          description: Effective decimal separator.
+          example: .
+        minPrecision:
+          type: integer
+          format: int32
+          description: Minimum decimal precision.
+          example: 0
+        maxPrecision:
+          type: integer
+          format: int32
+          description: Maximum decimal precision.
+          example: 2
+        scale:
+          type: integer
+          format: int32
+          description: Reporting currency scale.
+          example: 0
+        links:
+          type: array
+          description: Hypermedia links for this resource.
+          items:
+            $ref: '#/components/schemas/RestLink'
+          example:
+          - rel: self
+            href: https://<server>:<port>/HyperionPlanning/rest/v3/applications/Vision
+            action: GET

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Oracle EPM Auth"
+  short_description: "Shared Basic, OAuth, and refresh authentication"
+  default_prompt: "Use $epm-auth to prepare or reuse a private Oracle EPM authentication session for the selected domain."

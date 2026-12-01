@@ -1,0 +1,69 @@
+{
+  "operations": [
+    {
+      "aliases": [
+        "generate essbase block analysis",
+        "create essbase block report"
+      ],
+      "category": "essbase",
+      "dry_run": "local-preview",
+      "effect": "export",
+      "id": "infra.essbase.block-analysis.generate",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_generate_essbase_block_analysis_report.html"
+      ],
+      "subcategory": "diagnostics",
+      "summary": "Generate an Essbase block analysis report",
+      "variants": [
+        {
+          "default": true,
+          "id": "diagnostic-v1",
+          "method": "POST",
+          "path": "/interop/rest/diag/v1/services/essbaseblockanalysisreport",
+          "priority": 100,
+          "required": [
+            "body.exportDataFile",
+            "body.reportFile"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.exportDataFile": "string",
+            "body.reportFile": "string"
+          },
+          "version": "v1"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "check essbase diagnostic job status",
+        "poll diagnostic v1 epm job"
+      ],
+      "category": "jobs",
+      "effect": "read",
+      "id": "infra.jobs.status.diagnostic-v1",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_generate_essbase_block_analysis_report.html"
+      ],
+      "subcategory": "diagnostic-status",
+      "summary": "Get status for an asynchronous diagnostic v1 job",
+      "variants": [
+        {
+          "default": true,
+          "id": "diagnostic-v1",
+          "method": "GET",
+          "path": "/interop/rest/diag/v1/services/jobs/{jobId}",
+          "priority": 100,
+          "response_profile": "migration",
+          "version": "v1"
+        }
+      ]
+    }
+  ],
+  "schema_version": "1.0",
+  "team": {
+    "description": "Workbook-defined Oracle EPM REST group for Planning, FreeForm, FCCS, TRCS",
+    "display_name": "Essbase Block Analysis",
+    "id": "essbase-block-analysis"
+  }
+}

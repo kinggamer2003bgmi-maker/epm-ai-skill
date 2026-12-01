@@ -1,0 +1,6 @@
+interface:
+  display_name: "Query Governor Settings"
+  short_description: "Secure Query Governor Settings REST operations"
+  default_prompt: "Use $epm-core to route and safely run a Query Governor Settings REST operation."
+policy:
+  allow_implicit_invocation: false

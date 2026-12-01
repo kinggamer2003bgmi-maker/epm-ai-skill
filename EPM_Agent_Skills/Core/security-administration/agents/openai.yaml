@@ -1,0 +1,6 @@
+interface:
+  display_name: "Security Administration"
+  short_description: "Secure Security Administration REST operations"
+  default_prompt: "Use $epm-core to route and safely run a Security Administration REST operation."
+policy:
+  allow_implicit_invocation: false

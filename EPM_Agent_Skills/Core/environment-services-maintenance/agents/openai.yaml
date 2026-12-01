@@ -1,0 +1,6 @@
+interface:
+  display_name: "Environment, Services & Maintenance"
+  short_description: "Secure Environment, services & maintenance REST operations"
+  default_prompt: "Use $epm-core to route and safely run a Environment, Services & Maintenance REST operation."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,1724 @@
+openapi: 3.0.1
+info:
+  title: Oracle EPM PBCS Dimension Member Hierarchy API
+  version: 1.3.0
+  description: |
+    Retrieves dimension metadata and member hierarchy details for Oracle EPM PBCS.
+    This file documents:
+    - `getDimension()` for a plan-type-scoped dimension
+    - `saveMembersBatch()` for create, update, reposition, and delete member batch operations
+    - `updateDimension()` for a dimension identified by UUID or name
+    - `getMember()` for a specific member inside a dimension
+
+servers:
+  - url: 'https://<server>:<port>/HyperionPlanning/rest/v3'
+
+security:
+  - basicAuth: []
+
+paths:
+  /applications/{appname}/plantypes/{plantype}/dimensions/{dimname}:
+    get:
+      summary: Get a dimension and its immediate child members
+      description: |
+        Returns the specified dimension together with its child members.
+        This endpoint documents `ApplicationsResourceV3.getDimension()`.
+
+        The dimension can be looked up by name, alias, or UUID. Hidden dimensions
+        and attribute dimensions are supported. By default the response includes
+        the dimension plus its immediate children.
+      parameters:
+        - name: appname
+          in: path
+          required: true
+          schema:
+            type: string
+            example: HP1
+          description: Application name
+        - name: plantype
+          in: path
+          required: true
+          schema:
+            type: string
+            example: Plan1
+          description: Plan type name
+        - name: dimname
+          in: path
+          required: true
+          schema:
+            type: string
+            example: Entity
+          description: Dimension name, alias, or UUID.
+        - name: fields
+          in: query
+          required: false
+          schema:
+            type: string
+            example: name,aliasPath,children
+          description: Comma-separated list of fields to include in the response (e.g., `name,aliasPath,dataStorage`)
+        - name: aliasTableName
+          in: query
+          required: false
+          schema:
+            type: string
+            example: Default
+          description: Alias table to use for looking up aliases (defaults to user’s preference if omitted)
+        - name: filterDTSMembers
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+            example: false
+          description: When `true`, filters out DTP/DTS period members from the child-member list.
+      responses:
+        '200':
+          description: Dimension member hierarchy returned successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DimensionHierarchy'
+              examples:
+                MultiLevelHierarchy:
+                  summary: Deep multi-level member hierarchy example
+                  value:
+                    links:
+                      - rel: self
+                        href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions/Entity"
+                        action: GET
+                    children:
+                      - name: "Total Entity"
+                        path: "/Entity/Total Entity"
+                        displayPath: "/Entity/Total Entity"
+                        parentId: "dim-root-uuid"
+                        id: "total-entity-uuid"
+                        dimName: "Entity"
+                        parentName: "Entity"
+                        level: 1
+                        usedIn: ["Plan1"]
+                        aliasPath: "/Entity/Total Entity"
+                        valid: true
+                        invalidDueToValidIntersection: false
+                        oldName: "Total Entity"
+                        dataStorage: "Never Share"
+                        dataType: "Unspecified"
+                        twoPass: false
+                        generation: 2
+                        objectType: Entity
+                        objectTypeId: 33
+                        children:
+                          - name: "USA"
+                            path: "/Entity/Total Entity/USA"
+                            displayPath: "/Entity/Total Entity/USA"
+                            parentId: "total-entity-uuid"
+                            id: "usa-uuid"
+                            dimName: "Entity"
+                            parentName: "Total Entity"
+                            level: 2
+                            usedIn: ["Plan1"]
+                            aliasPath: "/Entity/Total Entity/USA"
+                            valid: true
+                            invalidDueToValidIntersection: false
+                            oldName: "USA"
+                            dataStorage: "Never Share"
+                            dataType: "Unspecified"
+                            twoPass: false
+                            generation: 3
+                            objectType: Entity
+                            objectTypeId: 33
+                            children:
+                              - name: "East"
+                                path: "/Entity/Total Entity/USA/East"
+                                displayPath: "/Entity/Total Entity/USA/East"
+                                parentId: "usa-uuid"
+                                id: "east-uuid"
+                                dimName: "Entity"
+                                parentName: "USA"
+                                level: 3
+                                usedIn: ["Plan1"]
+                                aliasPath: "/Entity/Total Entity/USA/East"
+                                valid: true
+                                invalidDueToValidIntersection: false
+                                oldName: "East"
+                                dataStorage: "Never Share"
+                                dataType: "Unspecified"
+                                twoPass: false
+                                generation: 4
+                                objectType: Entity
+                                objectTypeId: 33
+                                children:
+                                  - name: "NY"
+                                    path: "/Entity/Total Entity/USA/East/NY"
+                                    displayPath: "/Entity/Total Entity/USA/East/NY"
+                                    parentId: "east-uuid"
+                                    id: "ny-uuid"
+                                    dimName: "Entity"
+                                    parentName: "East"
+                                    level: 4
+                                    usedIn: ["Plan1"]
+                                    aliasPath: "/Entity/Total Entity/USA/East/NY"
+                                    valid: true
+                                    invalidDueToValidIntersection: false
+                                    oldName: "NY"
+                                    dataStorage: "Never Share"
+                                    dataType: "Unspecified"
+                                    twoPass: false
+                                    generation: 5
+                                    objectType: Entity
+                                    objectTypeId: 33
+                                  - name: "NJ"
+                                    path: "/Entity/Total Entity/USA/East/NJ"
+                                    displayPath: "/Entity/Total Entity/USA/East/NJ"
+                                    parentId: "east-uuid"
+                                    id: "nj-uuid"
+                                    dimName: "Entity"
+                                    parentName: "East"
+                                    level: 4
+                                    usedIn: ["Plan1"]
+                                    aliasPath: "/Entity/Total Entity/USA/East/NJ"
+                                    valid: true
+                                    invalidDueToValidIntersection: false
+                                    oldName: "NJ"
+                                    dataStorage: "Never Share"
+                                    dataType: "Unspecified"
+                                    twoPass: false
+                                    generation: 5
+                                    objectType: Entity
+                                    objectTypeId: 33
+                              - name: "West"
+                                path: "/Entity/Total Entity/USA/West"
+                                displayPath: "/Entity/Total Entity/USA/West"
+                                parentId: "usa-uuid"
+                                id: "west-uuid"
+                                dimName: "Entity"
+                                parentName: "USA"
+                                level: 3
+                                usedIn: ["Plan1"]
+                                aliasPath: "/Entity/Total Entity/USA/West"
+                                valid: true
+                                invalidDueToValidIntersection: false
+                                oldName: "West"
+                                dataStorage: "Never Share"
+                                dataType: "Unspecified"
+                                twoPass: false
+                                generation: 4
+                                objectType: Entity
+                                objectTypeId: 33
+                                children:
+                                  - name: "CA"
+                                    path: "/Entity/Total Entity/USA/West/CA"
+                                    displayPath: "/Entity/Total Entity/USA/West/CA"
+                                    parentId: "west-uuid"
+                                    id: "ca-uuid"
+                                    dimName: "Entity"
+                                    parentName: "West"
+                                    level: 4
+                                    usedIn: ["Plan1"]
+                                    aliasPath: "/Entity/Total Entity/USA/West/CA"
+                                    valid: true
+                                    invalidDueToValidIntersection: false
+                                    oldName: "CA"
+                                    dataStorage: "Never Share"
+                                    dataType: "Unspecified"
+                                    twoPass: false
+                                    generation: 5
+                                    objectType: Entity
+                                    objectTypeId: 33
+                      - name: "No Entity"
+                        path: "/Entity/No Entity"
+                        displayPath: "/Entity/No Entity"
+                        parentId: "dim-root-uuid"
+                        id: "no-entity-uuid"
+                        dimName: "Entity"
+                        parentName: "Entity"
+                        level: 1
+                        usedIn: ["Plan1"]
+                        aliasPath: "/Entity/No Entity"
+                        valid: true
+                        invalidDueToValidIntersection: false
+                        oldName: "No Entity"
+                        dataStorage: "Store Data"
+                        dataType: "Unspecified"
+                        twoPass: false
+                        generation: 2
+                        objectType: Entity
+                        objectTypeId: 33
+                    level: 0
+                    usedIn: ["Plan1"]
+                    valid: true
+                    invalidDueToValidIntersection: false
+                    path: "/Entity"
+                    displayPath: "/Entity"
+                    aliasPath: "/Entity"
+                    dimName: "Entity"
+                    enforceSecurity: true
+                    dimType: "Entity"
+                    density: "Sparse"
+                    generation: 1
+                    objectType: "Dimension"
+                    objectTypeId: 2
+                    evaluationOrder: 0
+                    name: "Entity"
+                    id: "dim-root-uuid"
+        '400':
+          description: Bad Request. Required parameters are missing or the request is malformed.
+        '401':
+          description: Unauthorized. Authentication is required or failed.
+        '404':
+          description: Not Found. The application, plan type, or dimension does not exist.
+        '500':
+          description: Internal Server Error. An unexpected server-side error occurred.
+  /applications/{appname}/plantypes/{plantype}/dimensions/{dimname}/members/batch:
+    post:
+      summary: Create, update, reposition, or delete members in a batch
+      description: |
+        Creates new members, updates existing members, repositions members, and deletes members in one OLU-backed member batch operation for the specified plan type and dimension.
+
+        A successful batch updates Planning metadata but does not refresh the cube outline. Before importing data
+        to newly added members through `POST /applications/{appname}/plantypes/{plantype}/importdataslice`, submit
+        a `CUBE_REFRESH` job through `POST /applications/{application}/jobs` and poll
+        `GET /applications/{application}/jobs/{jobIdentifier}` until the refresh for the target cube completes
+        successfully. Importing before refresh completion may fail because the new members are not yet in the cube outline.
+
+        Each item accepts supported REST member JSON property names (`HspRestMember` fields) and OLU property names,
+        and may mix both forms. Supported REST properties include `name`, `parentName`, `description`, `formula`,
+        `dataStorage`, `dataType`, `twoPass`, `alias`, `id`, `parentId`, and `usedIn`. For REST property names, see the
+        JSON response of `GET /applications/{appname}/dimensions/{dimname}/members/{membername}` and its
+        [RestMember schema](#/components/schemas/RestMember) in this specification. Only supported writable
+        properties are accepted; the GET response includes read-only properties and cannot be submitted unchanged.
+
+        OLU properties include names such as `Time Balance`, `Aggregation (Plan1)`, and `Alias: Default`.
+        See Oracle's [Dimension Properties reference](https://docs.oracle.com/en/applications/enterprise-performance-management/11.2/pstdi/dimension_properties.html)
+        for OLU property names and dimension-specific property descriptions. Supported OLU properties depend on
+        the target dimension and application configuration.
+
+        The `Operation` value may be omitted for default create/update behavior, set to `update` or `reposition only`, or set to `delete level 0`, `delete descendants`, or `delete idescendants`. Operations are evaluated independently for each item. Delete operations require an explicit `Operation` value; an omitted value never deletes a member.
+
+        When `returnUpdatedMemberDetails` is `true`, it must appear before `items` in the JSON request body. Placing it after `items` returns HTTP 400 and no members are saved. This ordering requirement does not apply when the flag is omitted or `false`.
+      operationId: saveMembersBatch
+      parameters:
+        - name: appname
+          in: path
+          required: true
+          schema:
+            type: string
+            example: HP1
+          description: Application name.
+        - name: plantype
+          in: path
+          required: true
+          schema:
+            type: string
+            example: Plan1
+          description: Plan type name.
+        - name: dimname
+          in: path
+          required: true
+          schema:
+            type: string
+            example: Account
+          description: Dimension name.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MemberBatchRequest'
+            examples:
+              createAndUpdateMembers:
+                summary: Create and update members
+                value:
+                  returnUpdatedMemberDetails: true
+                  items:
+                    - name: BatchRestMember_Account
+                      parentName: Account
+                      description: Created via batch endpoint
+                      dataStorage: Store Data
+                      dataType: Currency
+                      twoPass: true
+                      alias: Batch Account Alias
+                      Time Balance: balance
+                    - name: Min Salary
+                      description: Updated via batch endpoint
+                      twoPass: true
+              restAndOluProperties:
+                summary: Mix REST fields and OLU properties
+                value:
+                  items:
+                    - name: BatchWest
+                      parentName: West
+                      description: Entity created in batch
+                      usedIn:
+                        - Plan1
+                        - Plan2
+                      Data Storage: store
+                      Aggregation (Plan1): '+'
+              mixedSaveAndDelete:
+                summary: Create one member and delete another member
+                value:
+                  returnUpdatedMemberDetails: true
+                  items:
+                    - name: BatchEast
+                      parentName: East
+                    - name: BatchWest
+                      Operation: delete idescendants
+              businessConceptAssociations:
+                summary: Replace member Business Concept associations
+                value:
+                  items:
+                    - name: '4001'
+                      businessConceptAssociations:
+                        - concept: CUSTOM.VISION.FINANCIALS.REVENUE
+                          relationship: REPRESENTS
+      responses:
+        '200':
+          description: Member batch operation completed. Item-level validation failures and OLU warnings or errors are returned in `details`. When available, requested `items` contain only created or updated members.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HspRestMemberBatchSaveResponse'
+              examples:
+                saveResponse:
+                  value:
+                    items:
+                      - id: account-member-uuid
+                        name: BatchRestMember_Account
+                        dimName: Account
+                        parentName: Account
+                        dataStorage: Store Data
+                        dataType: Currency
+                        twoPass: true
+                      - id: min-salary-uuid
+                        name: Min Salary
+                        dimName: Account
+                        description: Updated via batch endpoint
+                    recordsRead: 2
+                    recordsProcessed: 2
+                    recordsRejected: 0
+        '400':
+          description: Bad request. Required parameters are missing, the request is malformed, or a delete `Operation` value is unsupported.
+        '401':
+          description: Unauthorized. Authentication is required or failed.
+        '403':
+          description: Forbidden. The caller must be a Planning administrator.
+        '404':
+          description: Not found. The application, plan type, or dimension does not exist.
+        '500':
+          description: Internal server error.
+  /applications/{appname}/plantypes/{plantype}/dimensions/{dimname}/memberselectionmembers:
+    post:
+      summary: Evaluate member selection members
+      description: |
+        Returns members by evaluating the functions, expressions, and members
+        specified in `memberSelectionString` against the requested plan type and
+        dimension.
+
+        This documents the public `ApplicationsResourceV3.getEvaluatedMembers()`
+        endpoint. Member alias values are resolved from `aliasTableName` when
+        supplied; otherwise, the service uses the alias table configured in the
+        user's preferences. Optional context and `q` filter values are applied
+        during member evaluation.
+      parameters:
+        - name: appname
+          in: path
+          required: true
+          schema:
+            type: string
+            example: HP1
+          description: Application name.
+        - name: plantype
+          in: path
+          required: true
+          schema:
+            type: string
+            example: Plan1
+          description: Plan type name.
+        - name: dimname
+          in: path
+          required: true
+          schema:
+            type: string
+            example: Entity
+          description: Dimension name or alias used as the evaluation context.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HspRestMemberSelectionParams'
+            examples:
+              inclusiveDescendants:
+                summary: Evaluate an inclusive descendants expression
+                value:
+                  memberSelectionString: IDescendants(Entity)
+                  aliasTableName: Default
+              withFieldsAndFilter:
+                summary: Evaluate members with field filtering and a query filter
+                value:
+                  memberSelectionString: IDescendants(Account)
+                  q: '{"dataStorage":"Shared"}'
+                  fields:
+                    - name
+                    - path
+                    - aliasPath
+                    - uniqueName
+              withContext:
+                summary: Evaluate members with form or rule context
+                value:
+                  memberSelectionString: IDescendants(Entity)
+                  context:
+                    formName: TestForm
+                    contextDimToMemberMap:
+                      Scenario: Budget
+                      Year: FY18
+      responses:
+        '200':
+          description: Member selection expression evaluated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HspRestCollectionResponseOfHspRestMember'
+              examples:
+                evaluatedMembers:
+                  value:
+                    items:
+                      - links:
+                          - rel: self
+                            href: https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/dimensions/Entity/members/USA
+                            action: GET
+                        id: usa-uuid
+                        name: USA
+                        dimName: Entity
+                        parentName: Total Entity
+                        path: /Entity/Total Entity/USA
+                        displayPath: /Entity/Total Entity/USA
+                        aliasPath: /Entity/Total Entity/United States Of America
+                        alias: United States Of America
+                        level: 2
+                        generation: 3
+                        valid: true
+                        invalidDueToValidIntersection: false
+                      - links:
+                          - rel: self
+                            href: https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/dimensions/Entity/members/East
+                            action: GET
+                        id: east-uuid
+                        name: East
+                        dimName: Entity
+                        parentName: USA
+                        path: /Entity/Total Entity/USA/East
+                        displayPath: /Entity/Total Entity/USA/East
+                        aliasPath: /Entity/Total Entity/United States Of America/East
+                        level: 3
+                        generation: 4
+                        valid: true
+                        invalidDueToValidIntersection: false
+                    links:
+                      - rel: self
+                        href: https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions/Entity/memberselectionmembers
+                        action: POST
+                    totalResults: 2
+                    hasMore: false
+        '400':
+          description: Bad request. The payload, dimension, plan type, alias table, context, or filter is invalid.
+        '401':
+          description: Unauthorized. Authentication is required or failed.
+        '404':
+          description: Not found. The application, plan type, or dimension does not exist.
+        '500':
+          description: Internal server error.
+  /applications/{appname}/plantypes/{plantype}/dimensions/{id}:
+    patch:
+      summary: Update a dimension for an application plan type
+      description: |
+        Updates mutable properties of a dimension identified by UUID or name in
+        the specified plan type.
+
+        This documents `ApplicationsResourceV3.updateDimension()`. The endpoint
+        supports partial updates. The `dimType` cannot be changed through this
+        endpoint. The optional payload `id` must identify the same dimension as
+        the path value.
+      parameters:
+        - name: appname
+          in: path
+          required: true
+          schema:
+            type: string
+            example: HP1
+          description: Application name.
+        - name: plantype
+          in: path
+          required: true
+          schema:
+            type: string
+            example: Plan1
+          description: Plan type name.
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            example: 013c647f-8570-4637-9644-bb8cb88e1a81
+          description: Dimension UUID or name.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DimensionCreateOrUpdateRequest'
+            examples:
+              patchDescriptionOnly:
+                summary: Partial update of description only
+                value:
+                  id: 013c647f-8570-4637-9644-bb8cb88e1a81
+                  description: Patched description
+              patchCustomDimension:
+                summary: Update mutable custom-dimension properties
+                value:
+                  id: 013c647f-8570-4637-9644-bb8cb88e1a81
+                  description: Updated through REST
+                  density: Dense
+                  evaluationOrder: 9
+                  enforceSecurity: false
+                  usedIn: [Plan1, Plan2]
+              patchRootMemberProperties:
+                summary: Update root-member properties exposed by the dimension
+                value:
+                  id: Grades
+                  aliasTable: Default
+                  alias: Employee Grades
+                  dataStorage: Never Share
+                  twoPass: false
+      responses:
+        '200':
+          description: Dimension updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DimensionHierarchy'
+              examples:
+                updatedDimension:
+                  summary: Updated dimension response
+                  value:
+                    links:
+                      - rel: self
+                        href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions/013c647f-8570-4637-9644-bb8cb88e1a81"
+                        action: GET
+                    level: 0
+                    usedIn: [Plan1, Plan2]
+                    valid: true
+                    invalidDueToValidIntersection: false
+                    path: /Grades
+                    displayPath: /Grades
+                    aliasPath: /Grades
+                    dimName: Grades
+                    enforceSecurity: false
+                    dimType: Custom
+                    density: Dense
+                    generation: 1
+                    objectType: Dimension
+                    objectTypeId: 2
+                    evaluationOrder: 9
+                    name: Grades
+                    id: 013c647f-8570-4637-9644-bb8cb88e1a81
+        '400':
+          description: Invalid update payload.
+        '401':
+          description: Unauthorized. Authentication is required or failed.
+        '403':
+          description: Forbidden. The user must have the Planning administrator role.
+        '404':
+          description: Not found. The application, plan type, or dimension does not exist.
+        '500':
+          description: Internal server error.
+  /applications/{appname}/dimensions:
+    post:
+      summary: Create a dimension at the application level
+      description: |
+        Creates a dimension without a plan-type path. The `usedIn` payload property
+        controls the cubes in which the new dimension participates. The request body
+        must not include an `id`.
+      parameters:
+        - $ref: '#/components/parameters/AppName'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplicationDimensionCreateRequest'
+            examples:
+              customDimension:
+                value:
+                  name: Product
+                  dimType: Custom
+                  description: Created through application-level REST
+                  density: Sparse
+                  evaluationOrder: 7
+                  enforceSecurity: true
+                  usedIn: [Plan1, Plan2]
+              attributeDimension:
+                value:
+                  name: Product Type
+                  dimType: Attribute Dimension
+                  baseDimensionName: Product
+                  attributeType: Text
+      responses:
+        '201':
+          description: Dimension created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DimensionHierarchy'
+        '400':
+          description: Invalid create payload, including an ID supplied on create.
+        '401':
+          description: Unauthorized. Authentication is required or failed.
+        '403':
+          description: Forbidden. The user must have the Planning administrator role.
+        '404':
+          description: Application or a referenced plan type was not found.
+        '500':
+          description: Internal server error.
+  /applications/{appname}/dimensions/{id}:
+    patch:
+      summary: Update a dimension at the application level
+      description: |
+        Updates mutable properties of a dimension identified by UUID or name,
+        without scoping the request path to a single plan type.
+
+        This documents `ApplicationsResourceV3.updateDimension()`. The endpoint
+        supports partial updates. The `dimType` cannot be changed through this
+        endpoint. The optional payload `id` must identify the same dimension as
+        the path value. When `usedIn` is supplied, it replaces the editable
+        plan-type participation for non-attribute dimensions.
+      parameters:
+        - name: appname
+          in: path
+          required: true
+          schema:
+            type: string
+            example: HP1
+          description: Application name.
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            example: 013c647f-8570-4637-9644-bb8cb88e1a81
+          description: Dimension UUID or name.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DimensionCreateOrUpdateRequest'
+            examples:
+              patchApplicationDimension:
+                summary: Update a dimension across plan types
+                value:
+                  id: 013c647f-8570-4637-9644-bb8cb88e1a81
+                  description: Updated through application-level REST
+                  density: Dense
+                  evaluationOrder: 9
+                  enforceSecurity: false
+                  usedIn: [Plan1, Plan2]
+              patchByName:
+                summary: Update by dimension name
+                value:
+                  id: Grades
+                  description: Patched description
+                  aliasTable: Default
+                  alias: Employee Grades
+      responses:
+        '200':
+          description: Dimension updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DimensionHierarchy'
+              examples:
+                updatedDimension:
+                  summary: Updated dimension response
+                  value:
+                    links:
+                      - rel: self
+                        href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/dimensions/013c647f-8570-4637-9644-bb8cb88e1a81"
+                        action: GET
+                    level: 0
+                    usedIn: [Plan1, Plan2]
+                    valid: true
+                    invalidDueToValidIntersection: false
+                    path: /Grades
+                    displayPath: /Grades
+                    aliasPath: /Grades
+                    dimName: Grades
+                    enforceSecurity: false
+                    dimType: Custom
+                    density: Dense
+                    generation: 1
+                    objectType: Dimension
+                    objectTypeId: 2
+                    evaluationOrder: 9
+                    name: Grades
+                    id: 013c647f-8570-4637-9644-bb8cb88e1a81
+        '400':
+          description: Invalid update payload.
+        '401':
+          description: Unauthorized. Authentication is required or failed.
+        '403':
+          description: Forbidden. The user must have the Planning administrator role.
+        '404':
+          description: Not found. The application or dimension does not exist.
+        '500':
+          description: Internal server error.
+  /applications/{appname}/dimensions/{dimname}/members:
+    post:
+      summary: Create a dynamic child member in a dimension
+      description: |
+        Creates a dynamic child member under the specified parent in an application-level dimension.
+        The parent must be enabled for dynamic children in the dimension editor, and a cube refresh must
+        have completed after enabling the parent. A parent that is not enabled for dynamic children is
+        rejected with HTTP 400. The new member inherits the parent's properties, including plan-type membership.
+
+        For regular hierarchy additions under parents that are not enabled for dynamic children, use the
+        administrator-only `POST /applications/{appname}/plantypes/{plantype}/dimensions/{dimname}/members/batch` endpoint.
+      parameters:
+        - $ref: '#/components/parameters/AppName'
+        - $ref: '#/components/parameters/DimensionName'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddMemberRequest'
+            example:
+              memberName: West
+              parentName: Total Entity
+      responses:
+        '201':
+          description: Member created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RestMember'
+        '400':
+          description: Missing or invalid member creation parameters, including a parent that is not enabled for dynamic children.
+        '401':
+          description: Unauthorized.
+        '404':
+          description: Application, dimension, or parent member not found.
+        '500':
+          description: Internal server error.
+  /applications/{appname}/dimensions/{dimname}/members/{membername}:
+    get:
+      summary: Get a member within a dimension
+      description: |
+        Returns details for a specific member in a dimension, including its
+        hierarchy path and optionally its descendants.
+
+        This documents `ApplicationsResourceV3.getMember()`. When `maxDepth` is
+        omitted, the service returns the member and all descendant levels visible
+        to the caller. Use `maxDepth=0` for the member only, `1` for the member
+        plus immediate children, or `-1` for the full subtree.
+
+        Backward-compatibility exception: this long-established public GET
+        endpoint returns HTTP 201 Created on success, including when retrieving
+        Product members. It retrieves existing member metadata; it does not
+        create a member. The historical 201 status is part of the existing v3
+        contract and must be preserved for compatibility with existing clients.
+        Changing it to HTTP 200 requires a separately versioned API contract,
+        rather than an in-place correction to this endpoint.
+
+        For backward compatibility, a member name that cannot be found returns
+        HTTP 400 Bad Request instead of HTTP 404 Not Found. This historical
+        behavior is part of the existing v3 contract and must be preserved for
+        existing clients. Changing it to HTTP 404 requires a separately
+        versioned API contract.
+      parameters:
+        - name: appname
+          in: path
+          required: true
+          schema:
+            type: string
+            example: HP1
+          description: Application name.
+        - name: dimname
+          in: path
+          required: true
+          schema:
+            type: string
+            example: Entity
+          description: Dimension name.
+        - name: membername
+          in: path
+          required: true
+          schema:
+            type: string
+            example: USA
+          description: Member name.
+        - name: maxDepth
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: -1
+            example: 1
+          description: Maximum descendant depth to include. `0` means the member only.
+        - name: fields
+          in: query
+          required: false
+          schema:
+            type: string
+            example: name,dimName,parentName,children
+          description: |
+            Comma-separated list of member fields to include. If omitted, the
+            service returns all available fields.
+      responses:
+        '201':
+          description: |
+            Member returned successfully. HTTP 201 is the historical success
+            status retained for backward compatibility; this GET does not create
+            a member.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RestMember'
+              examples:
+                memberWithChildren:
+                  value:
+                    links:
+                      - rel: self
+                        href: https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/dimensions/Entity/members/USA
+                        action: GET
+                    id: usa-uuid
+                    name: USA
+                    dimName: Entity
+                    parentName: Total Entity
+                    parentId: total-entity-uuid
+                    path: /Entity/Total Entity/USA
+                    displayPath: /Entity/Total Entity/USA
+                    aliasPath: /Entity/Total Entity/USA
+                    level: 2
+                    generation: 3
+                    objectType: Entity
+                    objectTypeId: 33
+                    valid: true
+                    invalidDueToValidIntersection: false
+                    children:
+                      - id: east-uuid
+                        name: East
+                        dimName: Entity
+                        parentName: USA
+                        path: /Entity/Total Entity/USA/East
+                        level: 3
+        '400':
+          description: Bad request. The parameters are invalid, or the specified member name was not found. HTTP 400 for a missing member is retained for backward compatibility.
+        '401':
+          description: Unauthorized. Authentication is required or failed.
+        '404':
+          description: Not found. The application or dimension does not exist. A missing member name returns HTTP 400 for backward compatibility.
+        '500':
+          description: Internal server error.
+
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+  parameters:
+    AppName:
+      name: appname
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Application name
+    PlanType:
+      name: plantype
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Plan type name
+    DimensionName:
+      name: dimname
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Dimension name
+  schemas:
+    ApplicationDimensionCreateRequest:
+      allOf:
+        - $ref: '#/components/schemas/DimensionCreateOrUpdateRequest'
+        - not:
+            required:
+              - id
+      description: Application-level dimension create request. The dimension name is required and the optional `usedIn` list selects participating cubes; `id` is not permitted.
+    DimensionCreateOrUpdateRequest:
+      type: object
+      description: |
+        Request payload used by the dimension update endpoint. PATCH requests
+        can include only the mutable fields being changed.
+      properties:
+        id:
+          type: string
+          description: Dimension UUID or name. When supplied, it must identify the same dimension as the path value.
+        name:
+          type: string
+          description: Dimension name.
+        dimType:
+          type: string
+          description: Dimension type. Cannot be changed by PATCH.
+          example: Custom
+        baseDimensionName:
+          type: string
+          description: Base dimension name for attribute dimensions.
+        attributeType:
+          type: string
+          description: Attribute type for attribute dimensions.
+          enum:
+            - Boolean
+            - Date
+            - Number
+            - Text
+        description:
+          type: string
+        aliasTable:
+          type: string
+          description: Alias table used with `alias`.
+          example: Default
+        alias:
+          type: string
+          description: Alias value to save for the dimension root member in `aliasTable`.
+        density:
+          type: string
+          description: Cube density for the dimension.
+          enum:
+            - Dense
+            - Sparse
+        evaluationOrder:
+          type: integer
+        enforceSecurity:
+          type: boolean
+        hierarchyType:
+          type: string
+          description: Hierarchy type for dimensions that support hierarchy-type updates.
+          enum:
+            - None
+            - Dynamic
+            - Stored
+        dataStorage:
+          type: string
+          description: Data storage value for the dimension root member.
+          example: Never Share
+        twoPass:
+          type: boolean
+          description: Two-pass calculation setting for the dimension root member.
+        usedIn:
+          type: array
+          items:
+            type: string
+          description: List of plan types where the dimension is used.
+    MemberBatchRequest:
+      type: object
+      description: |
+        Request payload for member batch save and delete operations. Each item is a member property map that can contain common REST member fields, OLU-style property names, and dimension-specific properties.
+
+        For the save endpoint, `Operation` may be omitted for default create/update behavior, set to `update`, or set to `reposition only`; delete `Operation` values are rejected. For the delete endpoint, `Operation` may be omitted to use `delete level 0`, or explicitly set to `delete level 0`, `delete descendants`, or `delete idescendants`.
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/MemberBatchItem'
+        returnUpdatedMemberDetails:
+          type: boolean
+          description: Save endpoint only. When true, successfully saved member representations are returned in response `items`, capped at 1,000 items. Counters still reflect the full batch. When true, this field must appear before `items` in the JSON request body; placing it after `items` returns HTTP 400 and no members are saved. This ordering requirement does not apply when the flag is omitted or false.
+    MemberBatchItem:
+      type: object
+      description: |
+        Member property map accepting supported REST member JSON property names (`HspRestMember` fields), OLU
+        property names, or a mixture of both. For REST property names, see the JSON response of
+        `GET /applications/{appname}/dimensions/{dimname}/members/{membername}` and its
+        [RestMember schema](#/components/schemas/RestMember) in this specification. Only supported writable
+        properties are accepted; the complete GET response cannot be submitted unchanged.
+
+        Examples of supported REST names are `name`, `parentName`, `description`, `formula`, and `dataStorage`.
+        For OLU names such as `Time Balance`, `Aggregation (Plan1)`, and `Alias: Default`, see Oracle's
+        [Dimension Properties reference](https://docs.oracle.com/en/applications/enterprise-performance-management/11.2/pstdi/dimension_properties.html).
+        Supported OLU properties depend on the target dimension and application configuration.
+      externalDocs:
+        description: Oracle Outline Load Utility dimension property reference.
+        url: https://docs.oracle.com/en/applications/enterprise-performance-management/11.2/pstdi/dimension_properties.html
+      additionalProperties: true
+      properties:
+        name:
+          type: string
+          description: Member name.
+          example: BatchRestMember_Account
+        parentName:
+          type: string
+          description: Parent member name for create or move operations.
+          example: Account
+        description:
+          type: string
+          example: Created via batch endpoint
+        dataStorage:
+          type: string
+          example: Store Data
+        dataType:
+          type: string
+          example: Currency
+        twoPass:
+          type: boolean
+          example: true
+        alias:
+          type: string
+          example: Batch Account Alias
+        id:
+          type: string
+          description: Member UUID.
+        parentId:
+          type: string
+          description: Parent member UUID.
+        usedIn:
+          type: array
+          items:
+            type: string
+          example:
+            - Plan1
+            - Plan2
+        businessConceptAssociations:
+          type: array
+          description: |
+            Business Concept associations to replace for this member. Omit this property to preserve existing
+            associations; provide an empty array to remove all associations. Each concept can occur once per member.
+          items:
+            type: object
+            required:
+              - concept
+            additionalProperties: false
+            properties:
+              concept:
+                type: string
+                description: Business Concept code.
+                example: CUSTOM.VISION.FINANCIALS.REVENUE
+              relationship:
+                type: string
+                description: Relationship type. Defaults to ASSOCIATED_WITH when omitted.
+                enum:
+                  - ASSOCIATED_WITH
+                  - REPRESENTS
+                  - RELEVANT_TO
+                  - INPUT_TO
+                  - OUTPUT_FROM
+                  - EXCLUDES
+                example: REPRESENTS
+        Operation:
+          type: string
+          description: |
+            OLU operation. Save requests support default create/update behavior when omitted, `update`, and `reposition only`; values starting with `delete` are rejected. Delete requests support only `delete level 0`, `delete descendants`, and `delete idescendants`; when omitted for delete requests, `delete level 0` is used.
+          enum:
+            - update
+            - reposition only
+            - delete level 0
+            - delete descendants
+            - delete idescendants
+          example: delete level 0
+      example:
+        name: BatchRestMember_Account
+        parentName: Account
+        dataStorage: Store Data
+        Time Balance: balance
+    HspRestMemberBatchSaveResponse:
+      type: object
+      description: Response payload for member batch save and delete operations.
+      properties:
+        items:
+          type: array
+          description: Members successfully returned by save operations. Delete operations do not return deleted member representations.
+          items:
+            $ref: '#/components/schemas/RestMember'
+        details:
+          type: array
+          description: Item-level validation failures and OLU warnings or errors. Rejected records include the OLU error text; warnings may be additional details.
+          items:
+            $ref: '#/components/schemas/HspRestOutlineLoadStatusRecord'
+        recordsRead:
+          type: integer
+          description: Number of input items read.
+          example: 2
+        recordsProcessed:
+          type: integer
+          description: Number of records processed by the member batch operation.
+          example: 2
+        recordsRejected:
+          type: integer
+          description: Number of records rejected by translation, validation, or OLU processing.
+          example: 0
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+    HspRestOutlineLoadStatusRecord:
+      type: object
+      properties:
+        msgType:
+          type: string
+          enum:
+            - Incident Error
+            - Error
+            - Warning
+            - Configuration
+            - Information
+            - Fine
+            - Finer
+            - Finest
+          example: Error
+        msgCategory:
+          type: string
+          example: Data Record
+        msgText:
+          type: string
+          example: 'Item 1 (BatchRestMember_Account): Invalid member property value.'
+        dataRecordIndex:
+          type: integer
+          description: Original one-based index of the related member batch input item when OLU supplies a source-record index.
+          example: 1
+    HspRestMemberSelectionParams:
+      type: object
+      description: Request payload used to evaluate member selection expressions.
+      properties:
+        memberSelectionString:
+          type: string
+          description: Member selection expression to evaluate. The expression can contain member names and supported member selection functions.
+          example: IDescendants(Entity)
+        aliasTableName:
+          type: string
+          description: Alias table used to resolve member aliases. If omitted, the user's preference is used.
+          example: Default
+        context:
+          $ref: '#/components/schemas/HspRestMemberSelectionContextParams'
+        q:
+          type: string
+          description: Additional member filtering criteria in JSON query syntax.
+          example: '{"dataStorage":"Shared"}'
+        fields:
+          type: array
+          description: Member fields to include in each returned item. If omitted, the default member representation is returned.
+          items:
+            type: string
+          example:
+            - name
+            - path
+            - aliasPath
+      required:
+        - memberSelectionString
+    HspRestMemberSelectionContextParams:
+      type: object
+      description: Context used when evaluating member filters, forms, rules, runtime prompts, or user variables.
+      properties:
+        userVariableName:
+          type: string
+          description: User variable name used as context for evaluation.
+          example: EntityUserVar
+        formName:
+          type: string
+          description: Form name used as context for evaluation.
+          example: TestForm
+        contextDimToMemberMap:
+          type: object
+          description: Mapping of context dimension names to member names.
+          additionalProperties:
+            type: string
+          example:
+            Scenario: Budget
+            Year: FY18
+        ruleName:
+          type: string
+          description: Rule name used as context for runtime prompt evaluation.
+          example: TestDimMemberFilteringViaRest
+        ruleType:
+          type: string
+          description: Rule type used with `ruleName`.
+          example: Rule
+        rtpNameToValueMap:
+          type: object
+          description: Mapping of runtime prompt names to selected values.
+          additionalProperties: true
+          example:
+            Scenario: Budget
+            Entity: CA
+        currentRtpName:
+          type: string
+          description: Runtime prompt currently being evaluated.
+          example: Entity
+    HspRestCollectionResponseOfHspRestMember:
+      type: object
+      properties:
+        items:
+          type: array
+          description: Evaluated members.
+          items:
+            $ref: '#/components/schemas/RestMember'
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+        totalResults:
+          type: integer
+          description: Total number of returned members.
+          example: 2
+        hasMore:
+          type: boolean
+          description: Indicates whether additional results are available.
+          example: false
+    Link:
+      type: object
+      properties:
+        rel:
+          type: string
+          example: self
+        href:
+          type: string
+          format: uri
+          example: https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions/Entity
+        action:
+          type: string
+          example: GET
+    DimensionHierarchy:
+      type: object
+      properties:
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/MemberNode'
+        level:
+          type: integer
+          example: 0
+        usedIn:
+          type: array
+          items:
+            type: string
+            example: Plan1
+          example: ["Plan1", "Plan2", "HP1_ASO"]
+        valid:
+          type: boolean
+          example: true
+        invalidDueToValidIntersection:
+          type: boolean
+          example: false
+        path:
+          type: string
+          example: /Entity
+        displayPath:
+          type: string
+          example: /Entity
+        aliasPath:
+          type: string
+          example: /Entity
+        dimName:
+          type: string
+          example: Entity
+        enforceSecurity:
+          type: boolean
+          example: true
+        dimType:
+          type: string
+          enum: ["Attribute Dimension", "Scenario", "Account", "Entity", "Period", "Version", "Currency", "Year", "View", "Custom"]
+          example: Entity
+        attributeType:
+          type: string
+          enum: ["Boolean", "Date", "Number", "Text"]
+          example: Text
+        baseDimensionName:
+          type: string
+          example: Product
+        density:
+          type: string
+          enum: ["Dense", "Sparse"]
+          example: Sparse
+        generation:
+          type: integer
+          example: 1
+        objectType:
+          type: string
+          example: Dimension
+        objectTypeId:
+          type: integer
+          example: 2
+        evaluationOrder:
+          type: integer
+          example: 0
+        name:
+          type: string
+          example: Entity
+        id:
+          type: string
+          example: dim-root-uuid
+    MemberNode:
+      type: object
+      properties:
+        name:
+          type: string
+          example: "East"
+        path:
+          type: string
+          example: "/Entity/Total Entity/USA/East"
+        displayPath:
+          type: string
+          example: "/Entity/Total Entity/USA/East"
+        parentId:
+          type: string
+          example: usa-uuid
+        id:
+          type: string
+          example: east-uuid
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/MemberNode'
+        dimName:
+          type: string
+          example: Entity
+        parentName:
+          type: string
+          example: USA
+        level:
+          type: integer
+          example: 3
+        usedIn:
+          type: array
+          items:
+            type: string
+            example: Plan1
+          example: ["Plan1"]
+        aliasPath:
+          type: string
+          example: "/Entity/Total Entity/USA/East"
+        valid:
+          type: boolean
+          example: true
+        invalidDueToValidIntersection:
+          type: boolean
+          example: false
+        oldName:
+          type: string
+          example: "East"
+        dataStorage:
+          type: string
+          enum: ["Store Data", "Never Share", "Label Only", "Shared", "Dynamic Calc and Store", "Dynamic Calc"]
+          example: "Never Share"
+        dataType:
+          type: string
+          enum: ["Unspecified", "Currency", "Non Currency", "Percentage", "Enumeration", "Date", "Text", "Transient Text"]
+          example: "Unspecified"
+        twoPass:
+          type: boolean
+          example: false
+        udas:
+          type: array
+          items:
+            type: string
+            example: Red
+          example: ["Red", "Blue"]
+        generation:
+          type: integer
+          example: 4
+        objectType:
+          type: integer
+          example: Entity
+        objectTypeId:
+          type: integer
+          example: 33
+        businessConcepts:
+          type: array
+          description: Effective positive Business Concept codes associated with this member, excluding EXCLUDES relationships.
+          items:
+            type: string
+          example:
+            - ORACLE.FINANCIALS.REVENUE
+            - CUSTOM.SALES
+        excludedBusinessConcepts:
+          type: array
+          description: Business Concept codes explicitly associated with this member through the EXCLUDES relationship.
+          items:
+            type: string
+          example:
+            - CUSTOM.NON_OPERATING_REVENUE
+        businessConceptAssociations:
+          type: array
+          description: Detailed Business Concept associations for relationship-aware filtering.
+          items:
+            $ref: '#/components/schemas/BusinessConceptAssociation'
+    RestMember:
+      type: object
+      properties:
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        dimName:
+          type: string
+        parentName:
+          type: string
+        parentId:
+          type: string
+        alias:
+          type: string
+        path:
+          type: string
+        displayPath:
+          type: string
+        aliasPath:
+          type: string
+        uniqueName:
+          type: string
+        oldName:
+          type: string
+        formula:
+          type: string
+        effectiveFormula:
+          type: string
+        dataStorage:
+          type: string
+        dataType:
+          type: string
+        twoPass:
+          type: boolean
+        usedIn:
+          type: array
+          items:
+            type: string
+        level:
+          type: integer
+        generation:
+          type: integer
+        valid:
+          type: boolean
+        invalidDueToValidIntersection:
+          type: boolean
+        udas:
+          type: array
+          items:
+            type: string
+        objectType:
+          type: string
+        objectTypeId:
+          type: integer
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/RestMember'
+        businessConcepts:
+          type: array
+          description: Effective positive Business Concept codes associated with this member, excluding EXCLUDES relationships.
+          items:
+            type: string
+          example: [ORACLE.FINANCIALS.REVENUE, CUSTOM.SALES]
+        excludedBusinessConcepts:
+          type: array
+          description: Business Concept codes explicitly associated with this member through the EXCLUDES relationship.
+          items:
+            type: string
+          example: [CUSTOM.NON_OPERATING_REVENUE]
+        businessConceptAssociations:
+          type: array
+          description: Detailed Business Concept associations for relationship-aware filtering.
+          items:
+            $ref: '#/components/schemas/BusinessConceptAssociation'
+
+    BusinessConceptAssociation:
+      type: object
+      properties:
+        concept:
+          type: string
+          description: Fully qualified Business Concept code.
+          example: CUSTOM.SALES
+        relationship:
+          type: string
+          description: Relationship between the member and Business Concept.
+          enum:
+            - ASSOCIATED_WITH
+            - REPRESENTS
+            - RELEVANT_TO
+            - INPUT_TO
+            - OUTPUT_FROM
+            - EXCLUDES
+          example: REPRESENTS
+
+        accountType:
+          type: string
+          description: Account type. Returned only for Account-dimension members.
+          enum: ["Expense", "Revenue", "Asset", "Liability", "Equity", "Statistical"]
+          example: "Revenue"
+        timeBalance:
+          type: string
+          description: Account time balance. Returned only for Account-dimension members.
+          enum: ["None", "First", "Non Last", "Average", "Weighted Average Actual Actual", "Weighted Average Actual 365", "Fill", "Custom", "Disable"]
+          example: "None"
+        skipValue:
+          type: string
+          description: Account skip value. Returned only for Account-dimension members.
+          enum: ["None", "Missing", "Zero", "Missing or Zero"]
+          example: "None"
+    AddMemberRequest:
+      type: object
+      description: Request to create a dynamic child member under a parent enabled for dynamic children. A cube refresh must have completed after enabling the parent.
+      required:
+        - memberName
+        - parentName
+      properties:
+        memberName:
+          type: string
+          description: Name of the member to create.
+        parentName:
+          type: string
+          description: Name of the parent member, which must be enabled for dynamic children.
+    MemberSearchParams:
+      type: object
+      properties:
+        searchFor:
+          type: string
+          description: Text to search for while suggesting members.
+        aliasTableName:
+          type: string
+          description: Alias table used for alias-based search and output.
+        offset:
+          type: integer
+          minimum: 0
+          default: 0
+        limit:
+          type: integer
+          minimum: 1
+          default: 25
+        context:
+          type: object
+          description: Optional context (page members, RTP values, user variables, and so on).
+          additionalProperties: true
+        q:
+          type: string
+          description: Optional Mongo-style filter JSON, applied before suggestion paging.
+        fields:
+          type: array
+          items:
+            type: string
+        checkName:
+          type: boolean
+          default: false
+        checkAlias:
+          type: boolean
+          default: false
+        securedTreeView:
+          type: boolean
+          default: false
+        excludeExpensivePropertiesByDefault:
+          type: boolean
+          default: true
+      required:
+        - searchFor
+    MemberSelectionParams:
+      type: object
+      properties:
+        memberSelectionString:
+          type: string
+          description: Member selection expression; used by /memberselectionmembers.
+        memberName:
+          type: string
+          description: Parent member name; used by /children.
+        aliasTableName:
+          type: string
+        context:
+          type: object
+          additionalProperties: true
+        q:
+          type: string
+          description: >
+            Optional Mongo-style filter JSON. For /memberselectionmembers, this
+            filter is applied after the member selection expression is evaluated.
+            Business Concept examples: simple match
+            {"businessConcepts":"CUSTOM.SALES"}; match Revenue while excluding
+            explicitly excluded Revenue members
+            {"businessConcepts":"ORACLE.FINANCIALS.REVENUE","excludedBusinessConcepts":{"$nin":["ORACLE.FINANCIALS.REVENUE"]}};
+            relationship-aware association match
+            {"businessConceptAssociations":{"$elemMatch":{"concept":"CUSTOM.SALES","relationship":"REPRESENTS"}}}.
+        fields:
+          type: array
+          items:
+            type: string
+        offset:
+          type: integer
+          minimum: 0
+          default: 0
+        limit:
+          type: integer
+          minimum: 1
+          default: 25
+        securedTreeView:
+          type: boolean
+          default: false
+        excludeExpensivePropertiesByDefault:
+          type: boolean
+          default: true
+        removeInvalid:
+          type: string
+          enum: [NONE, INVALID, INVALID_UNLESS_VALID_DESCENDANTS]
+          default: NONE
+    MemberResult:
+      allOf:
+        - $ref: '#/components/schemas/MemberNode'
+        - type: object
+          properties:
+            alias:
+              type: string
+            uniqueName:
+              type: string
+            filteredLevel:
+              type: integer
+            filteredGeneration:
+              type: integer
+            filteredParentName:
+              type: string
+            filteredParentId:
+              type: string
+            filteredDescendantsCount:
+              type: integer
+            shared:
+              type: boolean
+    MemberCollectionResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/MemberResult'
+        totalResults:
+          type: integer
+          example: 16
+        hasMore:
+          type: boolean
+          example: false
+        links:
+          type: array
+          items:
+            type: object
+            properties:
+              rel:
+                type: string
+              href:
+                type: string
+              action:
+                type: string

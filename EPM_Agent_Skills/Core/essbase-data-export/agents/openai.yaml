@@ -1,0 +1,6 @@
+interface:
+  display_name: "Essbase Data Export"
+  short_description: "Secure Essbase Data Export REST operations"
+  default_prompt: "Use $epm-core to route and safely run a Essbase Data Export REST operation."
+policy:
+  allow_implicit_invocation: false

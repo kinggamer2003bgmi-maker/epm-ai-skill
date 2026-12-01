@@ -1,0 +1,424 @@
+openapi: 3.0.1
+info:
+  title: Oracle EPM PBCS IPM Calendar API
+  version: 1.0.0
+  description: >-
+    Standalone Calendar APIs using native persistence. Discover calendars through GET /applications/{application}/objects with
+    q={"objectType":"IPM Calendar"}; no separate calendar-list endpoint is exposed. CREATE uses descriptive member-selection names, while read representations retain native property names. Calendar creation
+    does not associate forms or generate Insights. Calendar item GET uses the UUID; Insights generation looks up the Calendar by name.
+    After an uncertain POST response, check calendars through the objects API before retrying. Calendar responses use Cache-Control: no-store
+    and do not support conditional GET.
+servers:
+  - url: https://{host}/HyperionPlanning/rest/v3
+    variables:
+      host:
+        default: example.invalid
+        description: Planning service host including port if needed.
+security:
+  - basicAuth: []
+paths:
+  /applications/{application}/ipm/calendars:
+    parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          example: Vision
+    post:
+      operationId: createIpmCalendar
+      summary: Create an IPM calendar
+      description: >-
+        Requires Service Administrator or IPM - Manage. Uses native calendar access policy; the role check does not impose creator-only
+        calendar ownership. Does not associate forms or generate Insights. Input must be a nonempty object without unknown, duplicate or
+        null-valued fields. Native validation checks cubes, mappings and period ranges. Identical names in the native common parent are
+        protected by the database unique index; detected case-insensitive name conflicts are also rejected, but concurrent case-only
+        conflicts are not guaranteed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CalendarCreate'
+      responses:
+        '201':
+          description: Created calendar.
+          headers:
+            Location:
+              description: Canonical UUID item URI; retrieve it with GET.
+              schema:
+                type: string
+            Cache-Control:
+              description: Responses must not be stored.
+              schema:
+                type: string
+                enum: [no-store]
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Calendar'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                status: 400
+                detail: Historical period count must be at least twice the future period count.
+        '401':
+          description: Authentication required, or the Planning application is unavailable to this caller under the shared Planning status mapping.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Insufficient access.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Conflicting calendar name.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server processing failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /applications/{application}/ipm/calendars/{calendarUuid}:
+    parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          example: Vision
+      - name: calendarUuid
+        in: path
+        required: true
+        description: Server-assigned Calendar UUID from POST or object discovery; Calendar name is accepted only by Insights generation, not this GET.
+        schema:
+          type: string
+          format: uuid
+          example: 1d81ea90-62f0-4a45-ada4-6a5113524bf8
+    get:
+      operationId: getIpmCalendar
+      summary: Get an IPM calendar by UUID
+      description: >-
+        Retrieves an accessible calendar using its UUID. IPM - Manage and Service Administrator follow native calendar read access, which
+        can include calendars created by other users. Responses use Cache-Control: no-store; conditional GET is not supported.
+      responses:
+        '200':
+          description: Effective calendar definition.
+          headers:
+            Cache-Control:
+              description: Responses must not be stored.
+              schema:
+                type: string
+                enum: [no-store]
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Calendar'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication required, or the Planning application is unavailable to this caller under the shared Planning status mapping.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Insufficient access.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Calendar unavailable to this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server processing failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+  schemas:
+    CalendarCreate:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - planTypes
+        - currentPeriodMemberSelection
+      properties:
+        name:
+          type: string
+          description: >-
+            Native calendar name. Exact same-parent names are protected by the database unique index; detected case-insensitive conflicts
+            return 409. Concurrent case-only creates require further coordination.
+          example: Insights_FY26
+          maxLength: 80
+          minLength: 1
+        description:
+          type: string
+          description: Description. Use an empty string to clear it; explicit null is rejected.
+          example: Prediction reconciliation pilot
+          maxLength: 2000
+        planTypes:
+          type: array
+          description: Cube names covered by the calendar.
+          example:
+            - Plan1
+          minItems: 1
+          items:
+            type: string
+        timeMemberSelection:
+          type: string
+          description: Member-selection expression defining the calendar time axis; for example, Year and Period members. Omission uses the native default.
+          example: ILvl0Descendants(Year)->ILvl0Descendants(YearTotal)
+        historicalStartMemberSelection:
+          type: string
+          description: Historical start coordinate. Mutually exclusive with historicalPeriods on input.
+          example: FY23->Jan
+        currentPeriodMemberSelection:
+          type: string
+          description: Current period coordinate and first prediction period. Historical periods precede it. Supply a member-selection expression, not an ISO date.
+          example: FY26->Jan
+        predictionEndMemberSelection:
+          type: string
+          description: Inclusive prediction end coordinate. Mutually exclusive with futurePeriods on input.
+          example: FY26->Jun
+        historicalPeriods:
+          type: integer
+          description: Historical period count, requiring at least twice the future period count.
+          example: 36
+          minimum: 1
+        futurePeriods:
+          type: integer
+          description: Prediction period count.
+          example: 6
+          minimum: 1
+      description: >-
+        Supply exactly one historical boundary/count and exactly one future boundary/count. A future count requires a historical count;
+        otherwise use an explicit prediction end coordinate. Native defaults supply the calendar mapping when omitted. Server validates
+        historicalPeriods >= 2 * futurePeriods using effective periods; invalid ratios return 400.
+      allOf:
+        - oneOf:
+            - required:
+                - historicalPeriods
+              not:
+                required:
+                  - historicalStartMemberSelection
+            - required:
+                - historicalStartMemberSelection
+              not:
+                required:
+                  - historicalPeriods
+        - not:
+            required:
+              - futurePeriods
+              - historicalStartMemberSelection
+        - oneOf:
+            - required:
+                - futurePeriods
+              not:
+                required:
+                  - predictionEndMemberSelection
+            - required:
+                - predictionEndMemberSelection
+              not:
+                required:
+                  - futurePeriods
+    Calendar:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Server-assigned calendar UUID.
+          example: 00000000-0000-0000-0000-000000000001
+          format: uuid
+          readOnly: true
+        revision:
+          type: string
+          description: Existing modification timestamp; treat as an opaque revision.
+          example: '2026-10-06 10:00:00.0'
+          readOnly: true
+        name:
+          type: string
+          description: >-
+            Native calendar name. Exact same-parent names are protected by the database unique index; detected case-insensitive conflicts
+            return 409. Concurrent case-only creates require further coordination.
+          example: Insights_FY26
+          maxLength: 80
+          minLength: 1
+        description:
+          type: string
+          description: Description. Use an empty string to clear it; explicit null is rejected.
+          example: Prediction reconciliation pilot
+          maxLength: 2000
+        planType:
+          type: array
+          description: Cube names covered by the calendar.
+          example:
+            - Plan1
+          minItems: 1
+          items:
+            type: string
+        calendarMbrSel:
+          type: string
+          description: Existing calendar member-selection expression; omitted creation uses the native default.
+          example: ILvl0Descendants(Year)->ILvl0Descendants(YearTotal)
+        startMbrSel:
+          type: string
+          description: Historical start coordinate. Mutually exclusive with historicalPeriods on input.
+          example: FY23->Jan
+        currentMbrSel:
+          type: string
+          description: Prediction start coordinate.
+          example: FY26->Jan
+        endMbrSel:
+          type: string
+          description: Inclusive prediction end coordinate. Mutually exclusive with futurePeriods on input.
+          example: FY26->Jun
+        historicalPeriods:
+          type: integer
+          description: Historical period count, requiring at least twice the future period count.
+          example: 36
+          minimum: 1
+        futurePeriods:
+          type: integer
+          description: Prediction period count.
+          example: 6
+          minimum: 1
+        links:
+          type: array
+          minItems: 1
+          description: Includes a rel=canonical GET link to this Calendar's public UUID item URI in both POST and GET responses.
+          items:
+            $ref: '#/components/schemas/Link'
+      description: Effective representation. May contain both boundary selections and counts; do not echo the full response as a write request.
+      required:
+        - id
+        - name
+        - links
+    ErrorResponse:
+      type: object
+      description: >-
+        Shared Planning exception representation. Problem-detail fields are documented where supplied; type/title and Oracle extensions are
+        optional because the shared mapper does not guarantee them. This is an accepted Planning compatibility deviation from
+        Oracle's exception-detail contract, which requires type and title. This Calendar endpoint represents nested o:errorDetails
+        as an array without changing the shared Planning exception mapper.
+      required:
+        - status
+        - detail
+      properties:
+        status:
+          type: integer
+          description: HTTP failure status.
+          example: 400
+        detail:
+          type: string
+          description: Safe localized failure explanation.
+          example: The calendar request is invalid. Check the required fields, supported field names, data types and value limits. Do not supply duplicate fields or null values.
+        message:
+          type: string
+          description: Planning compatibility error message when supplied.
+          example: The calendar request is invalid. Check the required fields, supported field names, data types and value limits. Do not supply duplicate fields or null values.
+        localizedMessage:
+          type: string
+          description: Localized Planning compatibility message when supplied.
+          example: The calendar request is invalid. Check the required fields, supported field names, data types and value limits. Do not supply duplicate fields or null values.
+        type:
+          type: string
+          description: Problem type URI when supplied.
+          example: about:blank
+        title:
+          type: string
+          description: Problem title when supplied.
+          example: Bad Request
+        instance:
+          type: string
+          description: Problem instance URI when supplied.
+          example: /applications/Vision/ipm/calendars
+        o:errorCode:
+          type: string
+          description: Oracle error code when supplied.
+          example: INVALID_PARAMETER
+        o:errorPath:
+          type: string
+          description: Invalid field path when supplied.
+          example: calendar
+        o:errorDetails:
+          type: array
+          description: Oracle error-detail objects when supplied.
+          items:
+            $ref: '#/components/schemas/ErrorDetail'
+    ErrorDetail:
+      type: object
+      description: One optional Oracle error detail in the Calendar response; examples illustrate fields only when present.
+      properties:
+        type:
+          type: string
+          description: Problem type URI, when supplied by the shared mapper.
+          example: about:blank
+        title:
+          type: string
+          description: Short problem title, when supplied by the shared mapper.
+          example: Invalid request
+        detail:
+          type: string
+          description: Human-readable explanation of the invalid request, when supplied.
+          example: The calendar request is invalid.
+        o:errorCode:
+          type: string
+          description: Oracle error identifier, when supplied by the shared mapper.
+          example: INVALID_PARAMETER
+        o:errorPath:
+          type: string
+          description: Request field associated with the error, when supplied.
+          example: calendarUuid
+    Link:
+      type: object
+      required:
+        - href
+        - action
+        - rel
+      properties:
+        href:
+          type: string
+          format: uri
+          description: Absolute resource or page URI.
+          example: https://example.test/HyperionPlanning/rest/v3/applications/Vision/ipm/calendars/00000000-0000-0000-0000-000000000001
+        action:
+          type: string
+          description: HTTP method for the link.
+          example: GET
+        rel:
+          type: string
+          description: Link relation.
+          enum:
+            - self
+            - canonical
+            - next
+            - prev
+          example: self

@@ -1,0 +1,817 @@
+{
+  "operations": [
+    {
+      "aliases": [
+        "update granular roles for groups",
+        "replace group granular role assignments"
+      ],
+      "category": "access-control",
+      "dry_run": "local-preview",
+      "effect": "update",
+      "id": "infra.access.granular-roles.update-groups",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_update_application_roles_for_groups.html"
+      ],
+      "subcategory": "granular-roles",
+      "summary": "Update granular-role assignments for EPM or IDCS groups",
+      "variants": [
+        {
+          "default": true,
+          "id": "security-v1",
+          "item_rules": [
+            {
+              "path": "body.groups",
+              "required": [
+                "groupname",
+                "roles"
+              ],
+              "types": {
+                "groupname": "string",
+                "roles": "array"
+              },
+              "unique_by": "groupname"
+            }
+          ],
+          "method": "PUT",
+          "path": "/interop/rest/security/v1/roles/application/groups/update",
+          "priority": 100,
+          "required": [
+            "body.groups"
+          ],
+          "response_profile": "sync-zero",
+          "version": "v1"
+        }
+      ],
+      "warnings": [
+        "Inspect details.failed and faileditems because status 0 can include partial record failures."
+      ]
+    },
+    {
+      "aliases": [
+        "update granular roles for users",
+        "replace user granular role assignments"
+      ],
+      "category": "access-control",
+      "dry_run": "local-preview",
+      "effect": "update",
+      "id": "infra.access.granular-roles.update-users",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_update_application_roles_for_users.html"
+      ],
+      "subcategory": "granular-roles",
+      "summary": "Update granular-role assignments for users",
+      "variants": [
+        {
+          "default": true,
+          "id": "security-v1",
+          "item_rules": [
+            {
+              "path": "body.users",
+              "required": [
+                "userlogin",
+                "roles"
+              ],
+              "types": {
+                "roles": "array",
+                "userlogin": "string"
+              },
+              "unique_by": "userlogin"
+            }
+          ],
+          "method": "PUT",
+          "path": "/interop/rest/security/v1/roles/application/users/update",
+          "priority": 100,
+          "required": [
+            "body.users"
+          ],
+          "response_profile": "sync-zero",
+          "version": "v1"
+        }
+      ],
+      "warnings": [
+        "Inspect details.failed and faileditems because status 0 can include partial record failures.",
+        "Oracle's OAuth sample shows undocumented option values append and overwrite; this registry does not assign a default for that undocumented field."
+      ]
+    },
+    {
+      "aliases": [
+        "add users to epm group",
+        "assign users to access control group"
+      ],
+      "category": "access-control",
+      "dry_run": "local-preview",
+      "effect": "update",
+      "id": "infra.access.group.add-users",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_add_user_to_group_v2.html"
+      ],
+      "subcategory": "group-membership",
+      "summary": "Add users to an EPM group",
+      "variants": [
+        {
+          "default": true,
+          "id": "security-v2",
+          "item_rules": [
+            {
+              "path": "body.users",
+              "required": [
+                "userlogin"
+              ],
+              "types": {
+                "userlogin": "string"
+              },
+              "unique_by": "userlogin"
+            }
+          ],
+          "method": "PUT",
+          "path": "/interop/rest/security/v2/groups/adduserstogroup",
+          "priority": 200,
+          "required": [
+            "body.groupname",
+            "body.users"
+          ],
+          "response_profile": "sync-zero",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "remove users from epm group",
+        "unassign users from access control group"
+      ],
+      "category": "access-control",
+      "dry_run": "local-preview",
+      "effect": "delete",
+      "id": "infra.access.group.remove-users",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_remove_user_from_group_v2.html"
+      ],
+      "subcategory": "group-membership",
+      "summary": "Remove users from an EPM group",
+      "variants": [
+        {
+          "default": true,
+          "id": "security-v2",
+          "item_rules": [
+            {
+              "path": "body.users",
+              "required": [
+                "userlogin"
+              ],
+              "types": {
+                "userlogin": "string"
+              },
+              "unique_by": "userlogin"
+            }
+          ],
+          "method": "PUT",
+          "path": "/interop/rest/security/v2/groups/removeusersfromgroup",
+          "priority": 200,
+          "required": [
+            "body.groupname",
+            "body.users"
+          ],
+          "response_profile": "sync-zero",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "assign epm role to user",
+        "grant application role to user",
+        "grant granular role to user"
+      ],
+      "category": "access-control",
+      "dry_run": "local-preview",
+      "effect": "update",
+      "id": "infra.access.roles.assign-user",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_assign_role_v2.html"
+      ],
+      "subcategory": "role-assignment",
+      "summary": "Assign application or granular roles to users",
+      "variants": [
+        {
+          "default": true,
+          "id": "security-v2",
+          "item_rules": [
+            {
+              "path": "body.users",
+              "required": [
+                "userlogin"
+              ],
+              "types": {
+                "userlogin": "string"
+              },
+              "unique_by": "userlogin"
+            }
+          ],
+          "method": "PUT",
+          "path": "/interop/rest/security/v2/role/assign/user",
+          "priority": 200,
+          "required": [
+            "body.rolename",
+            "body.users"
+          ],
+          "response_profile": "sync-zero",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "list available epm roles",
+        "get access control roles"
+      ],
+      "category": "access-control",
+      "effect": "read",
+      "id": "infra.access.roles.list",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_get_available_roles.html"
+      ],
+      "subcategory": "roles",
+      "summary": "Get available EPM roles",
+      "variants": [
+        {
+          "default": true,
+          "enums": {
+            "query.type": [
+              "application",
+              "granular"
+            ]
+          },
+          "id": "security-v2",
+          "method": "GET",
+          "path": "/interop/rest/security/v2/role/getavailableroles",
+          "priority": 200,
+          "response_profile": "sync-zero",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "remove epm role from user",
+        "revoke application role from user",
+        "unassign granular role from user"
+      ],
+      "category": "access-control",
+      "dry_run": "local-preview",
+      "effect": "delete",
+      "id": "infra.access.roles.unassign-user",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_unassign_role_v2.html"
+      ],
+      "subcategory": "role-assignment",
+      "summary": "Remove application or granular role assignments from users",
+      "variants": [
+        {
+          "default": true,
+          "id": "security-v2",
+          "item_rules": [
+            {
+              "path": "body.users",
+              "required": [
+                "userlogin"
+              ],
+              "types": {
+                "userlogin": "string"
+              },
+              "unique_by": "userlogin"
+            }
+          ],
+          "method": "PUT",
+          "path": "/interop/rest/security/v2/role/unassign/user",
+          "priority": 200,
+          "required": [
+            "body.rolename",
+            "body.users"
+          ],
+          "response_profile": "sync-zero",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "import user group assignments csv",
+        "load epm group memberships file"
+      ],
+      "category": "access-control",
+      "dry_run": "local-preview",
+      "effect": "import",
+      "id": "infra.access.user-group-assignments.import",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_import_user_group_assignments_as_csv.html"
+      ],
+      "subcategory": "group-membership",
+      "summary": "Import user-to-group assignments from a local CSV file",
+      "variants": [
+        {
+          "body_encoding": "raw",
+          "content_type": "application/octet-stream",
+          "default": true,
+          "file_bindings": [
+            {
+              "allow_empty": false,
+              "content_type": "text/csv",
+              "name": "csv",
+              "required": true
+            }
+          ],
+          "id": "security-v1-raw",
+          "method": "POST",
+          "path": "/interop/rest/security/v1/import/usergroupassignments",
+          "priority": 100,
+          "response_profile": "sync-zero",
+          "version": "v1"
+        }
+      ],
+      "warnings": [
+        "Inspect partial-failure records even when the HTTP request succeeds."
+      ]
+    },
+    {
+      "aliases": [
+        "add one user to many epm groups",
+        "assign user to group batch"
+      ],
+      "category": "access-control",
+      "dry_run": "local-preview",
+      "effect": "update",
+      "id": "infra.access.user.add-to-groups-batch",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_add_user_to_batch_of_groups.html"
+      ],
+      "subcategory": "group-membership",
+      "summary": "Add one user to a batch of groups listed in an uploaded CSV file",
+      "variants": [
+        {
+          "body_encoding": "form",
+          "content_type": "application/x-www-form-urlencoded",
+          "default": true,
+          "fixed_body": {
+            "jobtype": "ADD_USER_TO_GROUPS"
+          },
+          "id": "security-v1",
+          "method": "PUT",
+          "path": "/interop/rest/security/v1/groups",
+          "priority": 100,
+          "required": [
+            "body.filename",
+            "body.username"
+          ],
+          "response_profile": "migration",
+          "version": "v1"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "remove one user from many epm groups",
+        "unassign user from group batch"
+      ],
+      "category": "access-control",
+      "dry_run": "local-preview",
+      "effect": "delete",
+      "id": "infra.access.user.remove-from-groups-batch",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_remove_user_from_batch_of_groups.html"
+      ],
+      "subcategory": "group-membership",
+      "summary": "Remove one user from a batch of groups listed in an uploaded CSV file",
+      "variants": [
+        {
+          "body_encoding": "form",
+          "content_type": "application/x-www-form-urlencoded",
+          "default": true,
+          "fixed_body": {
+            "jobtype": "REMOVE_USER_FROM_GROUPS"
+          },
+          "id": "security-v1",
+          "method": "PUT",
+          "path": "/interop/rest/security/v1/groups",
+          "priority": 100,
+          "required": [
+            "body.filename",
+            "body.username"
+          ],
+          "response_profile": "migration",
+          "version": "v1"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "add epm group",
+        "add epm groups",
+        "create access control group",
+        "create access control groups",
+        "create a native group",
+        "create an epm native group",
+        "create epm group",
+        "create epm native group",
+        "create group",
+        "create native group",
+        "create planning native group"
+      ],
+      "category": "identity",
+      "dry_run": "local-preview",
+      "effect": "create",
+      "id": "infra.identity.groups.add",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_add_a_batch_of_groups_v2.html"
+      ],
+      "subcategory": "groups",
+      "summary": "Add EPM groups and optional members",
+      "variants": [
+        {
+          "default": true,
+          "id": "security-v2",
+          "item_rules": [
+            {
+              "path": "body.groups",
+              "required": [
+                "groupname"
+              ],
+              "types": {
+                "groupname": "string"
+              },
+              "unique_by": "groupname"
+            }
+          ],
+          "method": "POST",
+          "path": "/interop/rest/security/v2/groups/add",
+          "priority": 200,
+          "required": [
+            "body.groups"
+          ],
+          "response_profile": "sync-zero",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "list epm groups",
+        "show access control groups",
+        "find epm group"
+      ],
+      "category": "identity",
+      "effect": "read",
+      "id": "infra.identity.groups.list",
+      "negative_phrases": [
+        "add group",
+        "remove group"
+      ],
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_list_groups.html"
+      ],
+      "subcategory": "groups",
+      "summary": "List EPM groups and optionally their members and roles",
+      "variants": [
+        {
+          "default": true,
+          "id": "security-v1",
+          "method": "POST",
+          "path": "/interop/rest/security/v1/groups/list",
+          "priority": 100,
+          "response_profile": "sync-zero",
+          "types": {
+            "body.groupname": "string",
+            "body.members": "boolean",
+            "body.roles": "boolean",
+            "body.type": "array"
+          },
+          "version": "v1"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "remove epm groups",
+        "delete access control groups"
+      ],
+      "category": "identity",
+      "dry_run": "local-preview",
+      "effect": "delete",
+      "id": "infra.identity.groups.remove",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_remove_a_batch_of_groups_v2.html"
+      ],
+      "subcategory": "groups",
+      "summary": "Remove EPM groups",
+      "variants": [
+        {
+          "default": true,
+          "id": "security-v2",
+          "item_rules": [
+            {
+              "path": "body.groups",
+              "required": [
+                "groupname"
+              ],
+              "types": {
+                "groupname": "string"
+              },
+              "unique_by": "groupname"
+            }
+          ],
+          "method": "POST",
+          "path": "/interop/rest/security/v2/groups/remove",
+          "priority": 200,
+          "required": [
+            "body.groups"
+          ],
+          "response_profile": "sync-zero",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "update epm group",
+        "modify access control group members",
+        "change epm group description"
+      ],
+      "category": "identity",
+      "dry_run": "local-preview",
+      "effect": "update",
+      "id": "infra.identity.groups.update",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_update_groups.html"
+      ],
+      "subcategory": "groups",
+      "summary": "Update EPM group attributes and optional user or group members",
+      "variants": [
+        {
+          "default": true,
+          "id": "security-v1",
+          "item_rules": [
+            {
+              "open_objects": [
+                "members"
+              ],
+              "path": "body.groups",
+              "required": [
+                "type",
+                "identity"
+              ],
+              "types": {
+                "description": "string",
+                "groupname": "string",
+                "identity": "string",
+                "members": "object",
+                "type": "string"
+              },
+              "unique_by": "identity"
+            }
+          ],
+          "method": "PUT",
+          "path": "/interop/rest/security/v1/groups/update",
+          "priority": 100,
+          "required": [
+            "body.groups"
+          ],
+          "response_profile": "sync-zero",
+          "version": "v1"
+        }
+      ],
+      "warnings": [
+        "Use the immutable group identity returned by List Groups. Inspect faileditems for partial errors."
+      ]
+    },
+    {
+      "aliases": [
+        "add identity users",
+        "add identity user",
+        "add epm user",
+        "create epm users",
+        "create epm user",
+        "provision epm users",
+        "provision epm user",
+        "reset password on first login"
+      ],
+      "category": "identity",
+      "dry_run": "local-preview",
+      "effect": "create",
+      "id": "infra.identity.users.add",
+      "negative_phrases": [
+        "add user to group"
+      ],
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_add_user_to_identity_domain_v2.html"
+      ],
+      "subcategory": "users",
+      "summary": "Add users to an identity domain",
+      "variants": [
+        {
+          "default": true,
+          "forbid_when": {
+            "input_format": [
+              "uploaded-csv",
+              "csv"
+            ]
+          },
+          "id": "security-v2-inline",
+          "item_rules": [
+            {
+              "conditional_required": [
+                {
+                  "equals": false,
+                  "field": "resetpassword",
+                  "required": [
+                    "password"
+                  ]
+                }
+              ],
+              "formats": {
+                "email": "email"
+              },
+              "path": "body.users",
+              "required": [
+                "firstname",
+                "lastname",
+                "email",
+                "userlogin",
+                "resetpassword"
+              ],
+              "types": {
+                "email": "string",
+                "firstname": "string",
+                "lastname": "string",
+                "resetpassword": "boolean",
+                "userlogin": "string"
+              },
+              "unique_by": "userlogin"
+            }
+          ],
+          "method": "POST",
+          "path": "/interop/rest/security/v2/users/add",
+          "priority": 200,
+          "required": [
+            "body.users"
+          ],
+          "response_profile": "sync-zero",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "list epm users",
+        "show access control users",
+        "find epm user"
+      ],
+      "category": "identity",
+      "effect": "read",
+      "id": "infra.identity.users.list",
+      "negative_phrases": [
+        "add user",
+        "remove user",
+        "assign role"
+      ],
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_list_users.html"
+      ],
+      "subcategory": "users",
+      "summary": "List users and optionally their EPM groups and roles",
+      "variants": [
+        {
+          "default": true,
+          "id": "security-v1",
+          "method": "POST",
+          "path": "/interop/rest/security/v1/users/list",
+          "priority": 100,
+          "response_profile": "sync-zero",
+          "types": {
+            "body.applicationroles": "boolean",
+            "body.epmgroups": "boolean",
+            "body.granularroles": "boolean",
+            "body.idcsgroups": "boolean",
+            "body.indirect": "boolean",
+            "body.userattribute": "string",
+            "body.userlogin": "string"
+          },
+          "version": "v1"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "remove identity users",
+        "delete epm users",
+        "deprovision epm users"
+      ],
+      "category": "identity",
+      "dry_run": "local-preview",
+      "effect": "delete",
+      "id": "infra.identity.users.remove",
+      "negative_phrases": [
+        "remove user from group"
+      ],
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_remove_user_from_identity_domain_v2.html"
+      ],
+      "subcategory": "users",
+      "summary": "Remove users from an identity domain",
+      "variants": [
+        {
+          "default": true,
+          "id": "security-v2-inline",
+          "item_rules": [
+            {
+              "path": "body.users",
+              "required": [
+                "userlogin"
+              ],
+              "types": {
+                "userlogin": "string"
+              },
+              "unique_by": "userlogin"
+            }
+          ],
+          "method": "POST",
+          "path": "/interop/rest/security/v2/users/remove",
+          "priority": 200,
+          "required": [
+            "body.users"
+          ],
+          "response_profile": "sync-zero",
+          "version": "v2",
+          "when": {
+            "input_format": [
+              "inline-json",
+              "json"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "update epm user attributes",
+        "change identity user email",
+        "modify cloud epm user"
+      ],
+      "category": "identity",
+      "dry_run": "local-preview",
+      "effect": "update",
+      "id": "infra.identity.users.update",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_update_users_v2.html"
+      ],
+      "subcategory": "users",
+      "summary": "Update identity-domain user attributes",
+      "variants": [
+        {
+          "default": true,
+          "forbid_when": {
+            "input_format": [
+              "uploaded-csv",
+              "csv"
+            ]
+          },
+          "id": "security-v2-inline",
+          "item_rules": [
+            {
+              "formats": {
+                "email": "email"
+              },
+              "path": "body.users",
+              "required": [
+                "userlogin"
+              ],
+              "types": {
+                "email": "string",
+                "firstname": "string",
+                "lastname": "string",
+                "userlogin": "string"
+              },
+              "unique_by": "userlogin"
+            }
+          ],
+          "method": "PUT",
+          "path": "/interop/rest/security/v2/users/update",
+          "priority": 200,
+          "required": [
+            "body.users"
+          ],
+          "response_profile": "sync-zero",
+          "version": "v2"
+        }
+      ],
+      "warnings": [
+        "The v2 operation can return status 0 with failed records. Inspect details.failed and faileditems, not only top-level status."
+      ]
+    }
+  ],
+  "schema_version": "1.0",
+  "team": {
+    "description": "Workbook-defined Oracle EPM REST group for Planning, FreeForm, FCCS, TRCS, PCMCS, EPCMCS, ARCS, NR, EDMCS",
+    "display_name": "Identity & Access Management",
+    "id": "identity-access-management"
+  }
+}

@@ -1,0 +1,752 @@
+openapi: 3.0.1
+info:
+  title: Oracle EPM PBCS Signals API
+  version: 1.0.0
+  description: Planning REST API for creating and managing Forecast Signals.
+servers:
+  - url: https://<server>:<port>/HyperionPlanning/rest/v3
+
+security:
+  - basicAuth: []
+tags:
+  - name: Signals
+    description: Create, retrieve, and manage Forecast Signals.
+paths:
+  /applications/{application}/signals/definitions:
+    post:
+      tags: [Signals]
+      summary: Create a Signal Job Definition
+      description: Creates a Signal Job Definition. Service Administrator access is required.
+      operationId: createSignalDefinition
+      parameters:
+        - $ref: '#/components/parameters/Application'
+      requestBody:
+        required: true
+        description: Signal Job Definition request body.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignalDefinitionRequest'
+            examples:
+              workforceOptimizationSignal:
+                summary: Workforce Optimization Signal definition
+                value:
+                  name: Workforce Optimization Signal Job
+                  description: Compare Actual and Forecast workforce investment.
+                  calendarUuid: a66e1da7-3238-46d9-b525-c0e7f9b6fce1
+                  signalType: Workforce Optimization Signal
+                  approvedCommentaryPov:
+                    - dimension: Period
+                      member: BegBalance
+                    - dimension: Plan Element
+                      member: CW_Insight
+                    - dimension: Version
+                      member: Target
+                  slicePOV:
+                    SOURCE:
+                      planType: OEP_FS
+                      dimMembers:
+                        - dimension: Scenario
+                          member: OEP_Actual
+                        - dimension: Version
+                          member: OEP_Working
+                    FUTURE_FORECAST:
+                      planType: OEP_FS
+                      dimMembers:
+                        - dimension: Scenario
+                          member: OEP_Plan
+                        - dimension: Version
+                          member: OEP_Working
+                  insightResource:
+                    insightConfigMap:
+                      FORECAST_SIGNAL:
+                        eventsIncluded: false
+                        measureMetricMap:
+                          THRESHOLD_METRIC:
+                            metric: THRESHOLD_PERCENTAGE
+                            threshold: 0.04
+                            toleranceLevel: 0
+                            customPeriods: 0
+                    magnitudeOfImpact:
+                      highVal: 0.2
+                      lowVal: 0.1
+                      materialityThresholdType: 1
+                    advanceSetting: true
+                    dimsToDisplay:
+                      - { dimName: Entity }
+                      - { dimName: Product }
+                      - { dimName: Market }
+      responses:
+        '201':
+          description: Signal Job Definition created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignalDefinition'
+              examples:
+                createdWorkforceOptimizationSignal:
+                  summary: Created Workforce Optimization Signal definition
+                  value:
+                    id: ea72ed5e-995f-4ec3-b7a9-9bb77b8abf49
+                    name: Workforce Optimization Signal Job
+                    description: Compare Actual and Forecast workforce investment.
+                    calendarUuid: a66e1da7-3238-46d9-b525-c0e7f9b6fce1
+                    signalType: Workforce Optimization Signal
+                    approvedCommentaryPov:
+                      - { dimension: Period, member: BegBalance }
+                      - { dimension: Plan Element, member: CW_Insight }
+                      - { dimension: Version, member: Target }
+                    dateSelection:
+                      historicalStartDate: { period: YearTotal, year: FY25 }
+                      historicalEndDate: { period: YearTotal, year: FY26 }
+                      startDate: { period: YearTotal, year: FY27 }
+                      endDate: { period: YearTotal, year: FY27 }
+                    slicePOV:
+                      SOURCE:
+                        planType: OEP_FS
+                        dimMembers: [{ dimension: Scenario, member: OEP_Actual }]
+                      FUTURE_FORECAST:
+                        planType: OEP_FS
+                        dimMembers: [{ dimension: Scenario, member: OEP_Plan }]
+                    insightResource:
+                      insightConfigMap:
+                        FORECAST_SIGNAL:
+                          eventsIncluded: false
+                          measureMetricMap:
+                            THRESHOLD_METRIC: { metric: THRESHOLD_PERCENTAGE, threshold: 0.04, toleranceLevel: 0, customPeriods: 0 }
+                      magnitudeOfImpact: { highVal: 0.2, lowVal: 0.1, materialityThresholdType: 1 }
+                      advanceSetting: true
+                      dimsToDisplay: [{ dimName: Entity }, { dimName: Product }, { dimName: Market }]
+        '400':
+          $ref: '#/components/responses/InvalidSignalDefinition'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/SignalDefinitionForbidden'
+        '404':
+          $ref: '#/components/responses/ApplicationNotFound'
+        '500':
+          $ref: '#/components/responses/SignalDefinitionCreationError'
+  /applications/{application}/signals/types:
+    get:
+      tags: [Signals]
+      summary: List Signal types
+      description: Returns distinct user-defined Signal type names from persisted Signal Job Definitions. A type becomes available when its definition is created; it does not require a Signal job run.
+      operationId: getSignalTypes
+      parameters:
+        - $ref: '#/components/parameters/Application'
+        - $ref: '#/components/parameters/Offset'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Signal type collection returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignalTypeCollectionResponse'
+              examples:
+                configuredSignalTypes:
+                  summary: User-defined Signal types configured for the application
+                  value:
+                    items:
+                      - Workforce Optimization Signal
+                      - Inventory Optimization Signal
+                    totalResults: 2
+                    hasMore: false
+                    offset: 0
+                    limit: 25
+                    count: 2
+        '400':
+          $ref: '#/components/responses/InvalidSignalTypePaging'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/ApplicationNotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /applications/{application}/signals:
+    post:
+      tags: [Signals]
+      summary: List Signals
+      description: Returns persisted Signals matching the optional request-body filters. Signal Summary items include a related link to Signal detail. Omit the body or send an empty JSON object to return all Signals the caller is authorized to view.
+      operationId: getSignals
+      parameters:
+        - $ref: '#/components/parameters/Application'
+        - $ref: '#/components/parameters/Offset'
+        - $ref: '#/components/parameters/Limit'
+      requestBody:
+        required: false
+        description: Optional Signal retrieval criteria. Named filters and q are cumulative. To retrieve another page, resend the same body with a new offset.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignalListRequest'
+            examples:
+              filterWorkforceSignals:
+                summary: Open Workforce Signals for a selected Planning context
+                value:
+                  status: OPEN
+                  definitionId: ea72ed5e-995f-4ec3-b7a9-9bb77b8abf49
+                  signalType: Workforce Optimization Signal
+                  scenario: OEP_Plan
+                  version: OEP_Working
+                  entity: Sales US
+                  period: YearTotal
+                  q: '{"Product":"No Product","Plan Element":"OFS_Direct Input"}'
+              mongoStyleFilter:
+                summary: Signals whose Product is one of two selected members
+                value:
+                  q: '{"Product":{"$in":["No Product","Services"]}}'
+      responses:
+        '200':
+          description: Signal collection returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignalResponse'
+              examples:
+                workforceSignalSummary:
+                  summary: Signal Summary collection item
+                  value:
+                    items:
+                      - signalId: 2b2f4d4f-fdb8-4ff0-b3b5-c44d46046c2e
+                        signalType: Workforce Optimization Signal
+                        status: OPEN
+                        priority: High
+                        planningContext: { Scenario: OEP_Plan, Version: OEP_Working, Entity: Sales US }
+                        insight: Workforce investment shows a mixed pattern versus the comparison period, with targeted investments in AI learning and digital enablement. These increases are partly offset by lower contractor workforce and external hiring costs as the operating model shifts toward internal capability building.
+                        links:
+                          - href: https://<server>:<port>/HyperionPlanning/rest/v3/applications/EPBCS/signals/2b2f4d4f-fdb8-4ff0-b3b5-c44d46046c2e
+                            action: GET
+                            rel: related
+                    totalResults: 1
+                    hasMore: false
+                    offset: 0
+                    limit: 25
+                    count: 1
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/ApplicationNotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /applications/{application}/signals/{signalId}:
+    get:
+      tags: [Signals]
+      summary: Get Signal Detail
+      description: Returns the Signal identified by signalId. Signal Summary detail includes its individual Signals in items, and each individual Signal includes an updateStatus link.
+      operationId: getSignalDetail
+      parameters:
+        - $ref: '#/components/parameters/Application'
+        - $ref: '#/components/parameters/SignalId'
+      responses:
+        '200':
+          description: Signal detail returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignalDetail'
+              examples:
+                workforceSignalSummaryDetail:
+                  summary: Workforce Optimization Signal Summary
+                  value:
+                    signalId: 143fcd9d-498a-48bf-9f9a-dde5a66c0f84
+                    signalType: Workforce Optimization Signal
+                    status: OPEN
+                    priority: High
+                    planningContext: { Entity: Sales US, Period: YearTotal }
+                    insight: Workforce investment decreases versus the comparison period as reductions in contractor workforce, external hiring, and professional services outweigh targeted investments in AI-enabled workforce capabilities. The change reflects a planned rebalancing of spend toward internal reskilling and digital operating-model transformation.
+                    items:
+                      - signalId: 2b2f4d4f-fdb8-4ff0-b3b5-c44d46046c2e
+                        signalType: Workforce Optimization Signal
+                        status: OPEN
+                        priority: Medium
+                        planningContext: { Account: CW_Total Workforce Investment }
+                        insight: Total Workforce Investment is planned to decrease by 5.0% versus the comparison period, driven by lower external labor and consulting costs. The savings are being redirected toward priority workforce programs that build internal AI and digital capabilities.
+                        evidence:
+                          - dimensions: { Account: CW_Total Workforce Investment }
+                            currentValue: 381000000
+                            comparisonValue: 401000000
+                            varianceAmount: -20000000
+                            variancePercent: -4.9875
+                            currentPov: { Scenario: OEP_Plan, Years: FY27 }
+                            comparisonPov: { Scenario: OEP_Actual, Years: FY26 }
+                        approvedCommentary:
+                          - text: Total Workforce Investment is planned to decrease through targeted cost optimization while protecting investments in strategic workforce capabilities.
+                        links:
+                          - href: https://<server>:<port>/HyperionPlanning/rest/v3/applications/EPBCS/signals/2b2f4d4f-fdb8-4ff0-b3b5-c44d46046c2e/action/updatestatus
+                            action: POST
+                            rel: updateStatus
+                            data: null
+                workforceSignalDetail:
+                  summary: Individual Workforce Optimization Signal
+                  value:
+                    signalId: 2b2f4d4f-fdb8-4ff0-b3b5-c44d46046c2e
+                    signalType: Workforce Optimization Signal
+                    status: OPEN
+                    priority: High
+                    planningContext: { Scenario: OEP_Plan, Version: OEP_Working, Entity: Sales US }
+                    insight: AI Learning & Upskilling investment is planned to increase by $0.028B (54.9%) versus the comparison period, reflecting accelerated reskilling for AI-assisted operations. The additional funding prepares employees to adopt new digital workflows and supports the enterprise AI transformation strategy.
+                    evidence:
+                      - dimensions: { Account: AI Learning & Upskilling }
+                        currentValue: 79000000
+                        comparisonValue: 51000000
+                        varianceAmount: 28000000
+                        variancePercent: 54.90196
+                        currentPov: { Scenario: OEP_Plan }
+                        comparisonPov: { Scenario: OEP_Actual }
+                    approvedCommentary:
+                      - text: Management is increasing AI Learning & Upskilling investment to prepare employees for AI-assisted operations. The additional funding supports the enterprise AI transformation strategy.
+                    links:
+                      - href: https://<server>:<port>/HyperionPlanning/rest/v3/applications/EPBCS/signals/2b2f4d4f-fdb8-4ff0-b3b5-c44d46046c2e/action/updatestatus
+                        action: POST
+                        rel: updateStatus
+                        data: null
+        '400':
+          $ref: '#/components/responses/InvalidSignalId'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/SignalNotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /applications/{application}/signals/{signalId}/action/updatestatus:
+    post:
+      tags: [Signals]
+      summary: Update Signal status
+      description: Updates the lifecycle status of an individual Signal identified by items[].signalId or by an individual Signal detail response.
+      operationId: updateSignalStatus
+      parameters:
+        - $ref: '#/components/parameters/Application'
+        - $ref: '#/components/parameters/SignalStatusId'
+      requestBody:
+        required: true
+        description: Requested Signal lifecycle state.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignalStatusUpdateRequest'
+            examples:
+              beginReview:
+                summary: Move an open Signal to review
+                value: { status: IN_REVIEW }
+      responses:
+        '200':
+          description: Signal lifecycle status updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignalStatusUpdateResponse'
+              examples:
+                updatedSignalStatus:
+                  summary: Signal moved to review
+                  value: { signalId: 2b2f4d4f-fdb8-4ff0-b3b5-c44d46046c2e, status: IN_REVIEW }
+        '400':
+          $ref: '#/components/responses/InvalidSignalStatusUpdate'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/SignalNotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+      description: Planning REST authentication.
+  parameters:
+    Application:
+      name: application
+      in: path
+      required: true
+      description: Planning application name.
+      schema:
+        type: string
+      example: EPBCS
+    SignalId:
+      name: signalId
+      in: path
+      required: true
+      description: External Signal UUID returned by List Signals and used to retrieve Signal detail.
+      schema:
+        type: string
+        format: uuid
+      example: 2b2f4d4f-fdb8-4ff0-b3b5-c44d46046c2e
+    SignalStatusId:
+      name: signalId
+      in: path
+      required: true
+      description: External Signal UUID from items[].signalId or an individual Signal detail response.
+      schema:
+        type: string
+        format: uuid
+      example: 2b2f4d4f-fdb8-4ff0-b3b5-c44d46046c2e
+    Offset:
+      name: offset
+      in: query
+      required: false
+      description: Zero-based collection offset.
+      schema:
+        type: integer
+        format: int32
+        minimum: 0
+        default: 0
+    Limit:
+      name: limit
+      in: query
+      required: false
+      description: Maximum number of items to return.
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        maximum: 100
+        default: 25
+  responses:
+    InvalidSignalTypePaging:
+      description: Bad request. The Signal type collection offset or limit is invalid.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    InvalidSignalDefinition:
+      description: Bad request. Signal definition fields, approved commentary POV, or slice configuration are invalid.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    SignalDefinitionForbidden:
+      description: Forbidden. Service Administrator access is required to create a Signal definition.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    SignalDefinitionCreationError:
+      description: Internal server error while creating the Signal definition.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    BadRequest:
+      description: Bad request. The request body, Mongo-style q filter, or paging parameters are invalid.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    InvalidSignalId:
+      description: Bad request. The Signal UUID is invalid.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    InvalidSignalStatusUpdate:
+      description: Bad request. The Signal UUID or requested lifecycle status transition is invalid.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Unauthorized:
+      description: Unauthorized. Authentication is required.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Forbidden:
+      description: Forbidden. The caller does not have access to the requested application or Signal resource.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    ApplicationNotFound:
+      description: Application was not found or is not accessible.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    SignalNotFound:
+      description: Application or Signal was not found or is not accessible.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    InternalServerError:
+      description: Internal server error while processing the Signal request.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+  schemas:
+    SignalListRequest:
+      type: object
+      additionalProperties: false
+      description: Optional criteria for retrieving persisted Signals. Every property is optional; omit the request body or send an empty object to retrieve all Signals the caller may access. Named filters and q are applied together.
+      properties:
+        status: { type: string, enum: [OPEN, IN_REVIEW, COMPLETED, DISMISSED], description: Optional Signal lifecycle status., example: OPEN }
+        definitionId: { type: string, format: uuid, description: Optional Signal Job Definition UUID., example: ea72ed5e-995f-4ec3-b7a9-9bb77b8abf49 }
+        signalType: { type: string, minLength: 1, description: Optional exact match for a user-defined Signal type name., example: Workforce Optimization Signal }
+        scenario: { type: string, description: Optional Scenario member filter., example: OEP_Plan }
+        version: { type: string, description: Optional Version member filter., example: OEP_Working }
+        entity: { type: string, description: Optional Entity member filter., example: Sales US }
+        period: { type: string, description: Optional Period member filter., example: YearTotal }
+        q:
+          type: string
+          description: Optional case-sensitive Mongo-style JSON filter for Planning dimension/member names. Supports direct string equality, $eq, $ne, $in, $nin, $and, and $or. Maximum 16,384 characters, eight nested logical levels, and 100 terms. The service applies q cumulatively with named filters before paging.
+          example: '{"Product":{"$in":["No Product","Services"]},"Plan Element":"OFS_Direct Input"}'
+    SignalTypeCollectionResponse:
+      type: object
+      required: [items, totalResults, hasMore, offset, limit, count]
+      description: Page of distinct user-defined Signal type names available in the application.
+      properties:
+        items:
+          type: array
+          description: Distinct user-defined Signal type names in this page.
+          items:
+            type: string
+            minLength: 1
+            example: Workforce Optimization Signal
+        totalResults: { type: integer, format: int32, description: Total distinct Signal type names before paging., example: 2 }
+        hasMore: { type: boolean, description: Whether more Signal type names exist after this page., example: false }
+        offset: { type: integer, format: int32, minimum: 0, description: Effective zero-based offset for this page., example: 0 }
+        limit: { type: integer, format: int32, minimum: 1, maximum: 100, description: Effective page limit for this response., example: 25 }
+        count: { type: integer, format: int32, minimum: 0, description: Number of Signal type names returned in this page., example: 2 }
+    SignalDefinitionRequest:
+      type: object
+      required: [name, calendarUuid, signalType, slicePOV, insightResource]
+      additionalProperties: false
+      description: Signal Job Definition input. Calendar, slice, and insight configuration are validated by the shared job-definition flow and during execution.
+      properties:
+        name: { type: string, description: User-facing Signal Job Definition name., example: Forecast Signals Job }
+        description: { type: string, description: Optional Signal Job Definition description., example: Forecast Signal generation for Sales US operating expenses. }
+        calendarUuid: { type: string, format: uuid, description: Planning calendar UUID., example: 87ad0334-33d5-4cbf-b550-a45ff4339f10 }
+        signalType: { type: string, minLength: 1, description: User-defined Signal type name supplied when the Signal definition is created., example: Workforce Optimization Signal }
+        slicePOV: { $ref: '#/components/schemas/SlicePov' }
+        approvedCommentaryPov:
+          type: array
+          description: Slice member selections used to retrieve approved commentary for related Signals.
+          items: { $ref: '#/components/schemas/SliceMember' }
+        insightResource: { $ref: '#/components/schemas/InsightResource' }
+    SignalDefinition:
+      type: object
+      required: [id, name, calendarUuid, signalType, dateSelection, slicePOV, insightResource]
+      properties:
+        id: { type: string, format: uuid, description: Persisted Signal Job Definition UUID., example: ea72ed5e-995f-4ec3-b7a9-9bb77b8abf49 }
+        name: { type: string, description: Signal Job Definition name., example: Forecast Signals Job }
+        description: { type: string, description: Signal Job Definition description., example: Forecast Signal generation for Sales US operating expenses. }
+        calendarUuid: { type: string, format: uuid, description: Planning calendar UUID., example: 87ad0334-33d5-4cbf-b550-a45ff4339f10 }
+        signalType: { type: string, minLength: 1, description: Persisted user-defined Signal type name., example: Workforce Optimization Signal }
+        dateSelection: { $ref: '#/components/schemas/DateSelection' }
+        slicePOV: { $ref: '#/components/schemas/SlicePov' }
+        approvedCommentaryPov:
+          type: array
+          description: Slice member selections used to retrieve approved commentary for related Signals.
+          items: { $ref: '#/components/schemas/SliceMember' }
+        insightResource: { $ref: '#/components/schemas/InsightResource' }
+        createdBy: { type: string, description: Server-managed creator name., readOnly: true, example: Administrator }
+        modifiedUTC: { type: integer, format: int64, description: Server-managed modification time in UTC milliseconds., readOnly: true, example: 0 }
+    DateSelection:
+      type: object
+      description: Date range derived from the selected Planning calendar.
+      required: [historicalStartDate, historicalEndDate, startDate, endDate]
+      additionalProperties: false
+      properties:
+        historicalStartDate: { $ref: '#/components/schemas/DatePoint' }
+        historicalEndDate: { $ref: '#/components/schemas/DatePoint' }
+        startDate: { $ref: '#/components/schemas/DatePoint' }
+        endDate: { $ref: '#/components/schemas/DatePoint' }
+        historicalPeriods: { type: integer, format: int32, description: Number of historical periods when applicable., example: 0 }
+    DatePoint:
+      type: object
+      required: [period, year]
+      additionalProperties: false
+      properties:
+        dateRangeSelectionType: { type: string, description: Date-selection mode when needed by the endpoint., example: SPECIFIC_PERIOD }
+        period: { type: string, description: Planning Period member., example: YearTotal }
+        year: { type: string, description: Planning Years member., example: FY27 }
+    SlicePov:
+      type: object
+      required: [SOURCE, FUTURE_FORECAST]
+      additionalProperties: false
+      description: Actual source and future forecast slices compared by the Signal job.
+      properties:
+        SOURCE: { $ref: '#/components/schemas/Slice' }
+        FUTURE_FORECAST: { $ref: '#/components/schemas/Slice' }
+      example:
+        SOURCE:
+          planType: OEP_FS
+          dimMembers:
+            - { dimension: Scenario, member: OEP_Actual }
+            - { dimension: Version, member: OEP_Working }
+        FUTURE_FORECAST:
+          planType: OEP_FS
+          dimMembers:
+            - { dimension: Scenario, member: OEP_Plan }
+            - { dimension: Version, member: OEP_Working }
+    Slice:
+      type: object
+      required: [planType, dimMembers]
+      additionalProperties: false
+      properties:
+        planType: { type: string, description: Plan type name., example: OEP_FS }
+        planTypeIndex: { type: integer, format: int32, readOnly: true, description: Planning plan type identifier returned by Planning., example: 3 }
+        mbrSelectionStr:
+          type: string
+          readOnly: true
+          description: Server-generated internal member-selection expression derived from dimMembers.
+          example: OEP_Plan->OEP_Working->USD->Sales US->OFS_Direct Input->No Product->CW_Investment->CW_Total Workforce Investment->
+        dimMembers:
+          type: array
+          minItems: 1
+          description: Structured dimension/member selections. The service derives the internal member-selection expression.
+          items: { $ref: '#/components/schemas/SliceMember' }
+    SliceMember:
+      type: object
+      required: [dimension, member]
+      additionalProperties: false
+      properties:
+        dimId: { type: integer, format: int32, description: Planning dimension identifier., example: 31 }
+        dimension: { type: string, description: Planning dimension name., example: Scenario }
+        memberId: { type: integer, format: int32, description: Planning member identifier when returned by Planning., example: 1001 }
+        member: { type: string, description: Planning member selection., example: OEP_Actual }
+        members: { type: array, description: Expanded member selections when returned by Planning., items: { type: string } }
+        dimType: { type: integer, format: int32, description: Planning dimension type identifier., example: 31 }
+        pov: { type: boolean, description: Whether the member is a POV selection., example: true }
+        unMapped: { type: boolean, description: Whether the selection is not mapped between slices., example: false }
+    InsightResource:
+      type: object
+      required: [insightConfigMap, magnitudeOfImpact]
+      additionalProperties: false
+      properties:
+        insightConfigMap:
+          type: object
+          required: [FORECAST_SIGNAL]
+          additionalProperties: false
+          description: Forecast Signal metric configuration.
+          properties:
+            FORECAST_SIGNAL: { $ref: '#/components/schemas/InsightConfiguration' }
+        magnitudeOfImpact: { $ref: '#/components/schemas/MagnitudeOfImpact' }
+        advanceSetting: { type: boolean, description: Whether advanced settings are enabled., example: true }
+        dimsToDisplay:
+          type: array
+          description: Dimensions displayed by the generated insight.
+          items:
+            type: object
+            required: [dimName]
+            additionalProperties: false
+            properties:
+              dimName: { type: string, description: Planning dimension name., example: Entity }
+    InsightConfiguration:
+      type: object
+      required: [measureMetricMap]
+      additionalProperties: false
+      properties:
+        eventsIncluded:
+          type: boolean
+          description: Whether event data is included when the Signal is generated.
+          example: false
+        measureMetricMap:
+          type: object
+          description: Required metric configuration keyed by metric name. Forecast Signals always use a Year-on-Year comparison; comparisonPeriodList is not supported.
+          additionalProperties: { $ref: '#/components/schemas/MetricConfiguration' }
+    MetricConfiguration:
+      type: object
+      additionalProperties: false
+      properties:
+        metric: { type: string, description: Insight metric name., example: THRESHOLD_PERCENTAGE }
+        threshold: { type: number, format: double, description: Metric threshold., example: 0.1 }
+        toleranceLevel: { type: number, format: double, description: Optional tolerance level., example: 0 }
+        customPeriods: { type: integer, format: int32, description: Optional custom-period count when supported by the metric., example: 0 }
+    MagnitudeOfImpact:
+      type: object
+      required: [highVal, lowVal]
+      additionalProperties: false
+      properties:
+        highVal: { type: number, format: double, description: High impact threshold., example: 0.3 }
+        lowVal: { type: number, format: double, description: Low impact threshold., example: 0.2 }
+        materialityThresholdType: { type: integer, format: int32, description: Materiality threshold type., example: 1 }
+    ErrorResponse:
+      type: object
+      description: Planning REST error response.
+      properties:
+        detail: { type: string, description: Detailed error message when available., example: The Signal identifier is invalid. }
+        status: { type: integer, format: int32, description: Planning error status., example: 400 }
+        message: { type: string, description: Summary error message., example: The request could not be processed. }
+        localizedMessage: { type: string, description: Localized error message when available., example: The Signal identifier is invalid. }
+    SignalResponse:
+      type: object
+      required: [items, totalResults, hasMore, offset, limit, count]
+      properties:
+        items: { type: array, description: Signal items in the current page., items: { $ref: '#/components/schemas/Signal' } }
+        totalResults: { type: integer, format: int32, description: Total matching Signals before paging., example: 1 }
+        hasMore: { type: boolean, description: Whether more matching Signals exist after this page., example: false }
+        offset: { type: integer, format: int32, minimum: 0, description: Effective zero-based offset for this page., example: 0 }
+        limit: { type: integer, format: int32, minimum: 1, maximum: 100, description: Effective page limit for this response., example: 25 }
+        count: { type: integer, format: int32, minimum: 0, description: Number of Signal items returned in this page., example: 1 }
+    Signal:
+      type: object
+      required: [signalId, signalType, status, priority, planningContext]
+      properties:
+        signalId: { type: string, format: uuid, description: External Signal UUID. The server resolves it to an internal identifier., example: 2b2f4d4f-fdb8-4ff0-b3b5-c44d46046c2e }
+        signalType: { type: string, minLength: 1, description: User-defined Signal type name inherited by related Signal Summaries and returned for filtering., example: Workforce Optimization Signal }
+        status: { type: string, enum: [OPEN, IN_REVIEW, COMPLETED, DISMISSED], description: Signal lifecycle state., example: OPEN }
+        priority: { type: string, enum: [High, Medium, Low], description: Signal materiality priority., example: High }
+        planningContext: { type: object, description: Signal Planning context., additionalProperties: { type: string } }
+        insight: { type: string, description: Generated insight text on Signal Summary list items and Signal detail items., example: AI Learning & Upskilling investment is planned to increase by $0.028B (54.9%) versus the comparison period. The increase reflects accelerated workforce reskilling for AI-assisted operations. }
+        links: { type: array, description: Related or lifecycle-action links applicable to the Signal., items: { $ref: '#/components/schemas/Link' } }
+    SignalDetail:
+      allOf:
+        - $ref: '#/components/schemas/SignalItem'
+        - type: object
+          properties:
+            items: { type: array, description: Individual Signals associated with a Signal Summary. This property is present only for Signal Summary detail., items: { $ref: '#/components/schemas/SignalItem' } }
+    SignalItem:
+      allOf:
+        - $ref: '#/components/schemas/Signal'
+        - type: object
+          properties:
+            evidence: { type: array, description: Structured calculation evidence., items: { $ref: '#/components/schemas/SignalEvidence' } }
+            approvedCommentary: { type: array, description: Approved cell text resolved at request time., items: { $ref: '#/components/schemas/SignalCommentary' } }
+    SignalEvidence:
+      type: object
+      properties:
+        dimensions: { type: object, description: Detail member context., additionalProperties: { type: string } }
+        currentValue: { type: number, format: double, description: Current value., example: 381000000 }
+        comparisonValue: { type: number, format: double, description: Comparison value., example: 401000000 }
+        varianceAmount: { type: number, format: double, description: Current value minus comparison value., example: -20000000 }
+        variancePercent: { type: number, format: double, description: Variance percentage., example: -4.9875 }
+        currentPov: { type: object, description: Current POV coordinates., additionalProperties: { type: string } }
+        comparisonPov: { type: object, description: Comparison POV coordinates., additionalProperties: { type: string } }
+    SignalCommentary:
+      type: object
+      properties:
+        text: { type: string, description: Approved commentary text., example: AI Learning & Upskilling investment is planned to increase by $0.028B (54.9%), reflecting accelerated workforce reskilling for AI-assisted operations. The increased investment supports the enterprise AI transformation strategy. }
+    SignalStatusUpdateRequest:
+      type: object
+      required: [status]
+      additionalProperties: false
+      properties:
+        status: { type: string, enum: [IN_REVIEW, COMPLETED, DISMISSED], description: 'Requested Signal lifecycle status. Valid transitions are OPEN to IN_REVIEW or DISMISSED, and IN_REVIEW to COMPLETED.', example: IN_REVIEW }
+    SignalStatusUpdateResponse:
+      type: object
+      required: [signalId, status]
+      properties:
+        signalId: { type: string, format: uuid, description: External UUID of the updated Signal., example: 2b2f4d4f-fdb8-4ff0-b3b5-c44d46046c2e }
+        status: { type: string, enum: [IN_REVIEW, COMPLETED, DISMISSED], description: Persisted Signal lifecycle status., example: IN_REVIEW }
+    Link:
+      type: object
+      required: [href, action, rel]
+      properties:
+        href: { type: string, format: uri, description: Request-derived EPM REST resource URL., example: 'https://<server>:<port>/HyperionPlanning/rest/v3/applications/EPBCS/signals/2b2f4d4f-fdb8-4ff0-b3b5-c44d46046c2e' }
+        action: { type: string, enum: [GET, POST], description: HTTP method used to follow the link., example: GET }
+        rel: { type: string, enum: [self, related, updateStatus, prev, next], description: Link relation., example: self }
+        data: { type: object, nullable: true, description: Optional request payload when the link action requires one. }

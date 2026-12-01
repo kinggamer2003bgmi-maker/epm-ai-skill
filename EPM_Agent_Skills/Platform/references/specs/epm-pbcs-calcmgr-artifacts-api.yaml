@@ -1,0 +1,1328 @@
+openapi: 3.0.1
+info:
+  title: PBCS Calculation Manager Artifacts API
+  version: v3
+  description: |
+    OpenAPI contract for self-contained Calculation Manager rule and ruleset
+    package endpoints.
+
+    Package create and update endpoints persist artifacts in Calculation Manager
+    only. Deploy endpoints create Planning-visible business rule artifacts.
+    Validate endpoints return validation status and deploy only when
+    `mode=VALIDATE_AND_DEPLOY` and validation succeeds.
+servers:
+  - url: https://<server>:<port>/HyperionPlanning/rest/v3
+security:
+  - basicAuth: []
+paths:
+  /applications/{application}/calcmanager/rules:
+    get:
+      tags:
+        - Calculation Manager Artifacts
+      summary: List Calculation Manager rule packages
+      description: |
+        Retrieves rule packages from Calculation Manager. `planType` is required
+        by the current rule package retrieval path. When `name` is omitted, all
+        rules for the supplied plan type are returned.
+      parameters:
+        - $ref: '#/components/parameters/ApplicationName'
+        - $ref: '#/components/parameters/RuleNameQuery'
+        - $ref: '#/components/parameters/RequiredPlanTypeQuery'
+      responses:
+        '200':
+          description: Rule package or packages retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalcMgrPackage'
+              examples:
+                rulePackage:
+                  $ref: '#/components/examples/RulePackageResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags:
+        - Calculation Manager Artifacts
+      summary: Create a Calculation Manager rule package
+      description: |
+        Creates a self-contained rule package in Calculation Manager only. The
+        rule is not deployed to Planning by this endpoint. The request fails if
+        a rule with the same name and plan type already exists.
+      parameters:
+        - $ref: '#/components/parameters/ApplicationName'
+      requestBody:
+        $ref: '#/components/requestBodies/CalcMgrPackage'
+      responses:
+        '201':
+          description: Rule package created in Calculation Manager
+          headers:
+            Location:
+              description: URI of the created rule package resource.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalcMgrArtifactReference'
+              examples:
+                createdRule:
+                  $ref: '#/components/examples/RuleReferenceResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /applications/{application}/calcmanager/rules/validate:
+    post:
+      tags:
+        - Calculation Manager Artifacts
+      summary: Validate a rule package payload
+      description: |
+        Validates a self-contained rule package supplied in the request body.
+        Runtime prompt values for calc script rules must be supplied in the
+        package by `validationValue` or `overrideValue` on variable references.
+        The request body for this payload endpoint is the package itself, not an
+        RTP wrapper.
+      parameters:
+        - $ref: '#/components/parameters/ApplicationName'
+        - $ref: '#/components/parameters/ValidationModeQuery'
+      requestBody:
+        $ref: '#/components/requestBodies/CalcMgrPackage'
+      responses:
+        '200':
+          description: Validation completed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalcMgrValidationResult'
+              examples:
+                validateOnly:
+                  $ref: '#/components/examples/RuleValidationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /applications/{application}/calcmanager/rules/{idorname}:
+    get:
+      tags:
+        - Calculation Manager Artifacts
+      summary: Retrieve a Calculation Manager rule package
+      description: |
+        Retrieves a self-contained package for the specified rule from
+        Calculation Manager. `planType` is required by the current rule package
+        retrieval path.
+      parameters:
+        - $ref: '#/components/parameters/ApplicationName'
+        - $ref: '#/components/parameters/ArtifactIdOrName'
+        - $ref: '#/components/parameters/RequiredPlanTypeQuery'
+      responses:
+        '200':
+          description: Rule package retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalcMgrPackage'
+              examples:
+                rulePackage:
+                  $ref: '#/components/examples/RulePackageResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      tags:
+        - Calculation Manager Artifacts
+      summary: Replace a Calculation Manager rule package
+      description: |
+        Replaces the specified rule package in Calculation Manager only. The
+        target identifier must match the primary rule name in the payload.
+      parameters:
+        - $ref: '#/components/parameters/ApplicationName'
+        - $ref: '#/components/parameters/ArtifactIdOrName'
+      requestBody:
+        $ref: '#/components/requestBodies/CalcMgrPackage'
+      responses:
+        '200':
+          description: Rule package updated in Calculation Manager
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalcMgrArtifactReference'
+              examples:
+                updatedRule:
+                  $ref: '#/components/examples/RuleReferenceResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags:
+        - Calculation Manager Artifacts
+      summary: Delete a Calculation Manager rule
+      description: |
+        Deletes a rule from Calculation Manager, Planning, or both depending on
+        `deleteFrom`. When omitted, `deleteFrom` defaults to `CALC_MANAGER`.
+      parameters:
+        - $ref: '#/components/parameters/ApplicationName'
+        - $ref: '#/components/parameters/ArtifactIdOrName'
+        - $ref: '#/components/parameters/OptionalPlanTypeQuery'
+        - $ref: '#/components/parameters/DeleteFromQuery'
+      responses:
+        '204':
+          description: Rule deleted
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /applications/{application}/calcmanager/rules/{idorname}/validate:
+    post:
+      tags:
+        - Calculation Manager Artifacts
+      summary: Validate an existing rule package by id or name
+      description: |
+        Reads the rule package from Calculation Manager, falling back to Planning
+        artifact export when appropriate, then validates it. The optional request
+        body supplies runtime prompt values using either `rtps` or the legacy
+        alias `variables`. `planType` is required for the current Calc Manager
+        rule retrieval path.
+      parameters:
+        - $ref: '#/components/parameters/ApplicationName'
+        - $ref: '#/components/parameters/ArtifactIdOrName'
+        - $ref: '#/components/parameters/ValidationModeQuery'
+        - $ref: '#/components/parameters/RequiredPlanTypeQuery'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CalcMgrValidationRequest'
+            examples:
+              rtps:
+                $ref: '#/components/examples/ValidationRequest'
+      responses:
+        '200':
+          description: Validation completed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalcMgrValidationResult'
+              examples:
+                validateAndDeploy:
+                  $ref: '#/components/examples/RuleValidateAndDeployResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /applications/{application}/calcmanager/rules/{idorname}/deploy:
+    post:
+      tags:
+        - Calculation Manager Artifacts
+      summary: Deploy an existing rule package to Planning
+      description: |
+        Reads an existing rule package from Calculation Manager and deploys it to
+        Planning. `planType` is required for the current Calc Manager rule
+        retrieval path.
+      parameters:
+        - $ref: '#/components/parameters/ApplicationName'
+        - $ref: '#/components/parameters/ArtifactIdOrName'
+        - $ref: '#/components/parameters/RequiredPlanTypeQuery'
+      responses:
+        '200':
+          description: Rule package deployed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalcMgrArtifactReferenceCollection'
+              examples:
+                deployedRule:
+                  $ref: '#/components/examples/RuleDeployResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /applications/{application}/calcmanager/rulesets:
+    get:
+      tags:
+        - Calculation Manager Artifacts
+      summary: List Calculation Manager ruleset packages
+      description: |
+        Retrieves ruleset packages from Calculation Manager. `name` narrows the
+        response to one ruleset.
+      parameters:
+        - $ref: '#/components/parameters/ApplicationName'
+        - $ref: '#/components/parameters/RulesetNameQuery'
+      responses:
+        '200':
+          description: Ruleset package or packages retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalcMgrPackage'
+              examples:
+                rulesetPackage:
+                  $ref: '#/components/examples/RulesetPackageResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags:
+        - Calculation Manager Artifacts
+      summary: Create a Calculation Manager ruleset package
+      description: |
+        Creates a self-contained ruleset package in Calculation Manager only.
+        The package can contain nested rulesets and embedded rules, or reference
+        existing Calc Manager rules by step. Ruleset step paths support nested
+        rulesets, and `variableReferences[].ruleName` is matched to the resolved
+        rule step case-insensitively. The request fails if a ruleset with the
+        same name already exists.
+      parameters:
+        - $ref: '#/components/parameters/ApplicationName'
+      requestBody:
+        $ref: '#/components/requestBodies/CalcMgrPackage'
+      responses:
+        '201':
+          description: Ruleset package created in Calculation Manager
+          headers:
+            Location:
+              description: URI of the created ruleset package resource.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalcMgrArtifactReference'
+              examples:
+                createdRuleset:
+                  $ref: '#/components/examples/RulesetReferenceResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /applications/{application}/calcmanager/rulesets/validate:
+    post:
+      tags:
+        - Calculation Manager Artifacts
+      summary: Validate a ruleset package payload
+      description: |
+        Validates a self-contained ruleset package supplied in the request body.
+        Runtime prompt values for calc script rules must be supplied in the
+        package by `validationValue` or `overrideValue` on rule or ruleset
+        variable references. The request body for this payload endpoint is the
+        package itself, not an RTP wrapper.
+        RULE steps not defined in the package must reference existing Calc
+        Manager rules in the current application and target plan type;
+        unresolved references return HTTP 400.
+      parameters:
+        - $ref: '#/components/parameters/ApplicationName'
+        - $ref: '#/components/parameters/ValidationModeQuery'
+      requestBody:
+        $ref: '#/components/requestBodies/CalcMgrPackage'
+      responses:
+        '200':
+          description: Validation completed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalcMgrValidationResult'
+              examples:
+                validateOnly:
+                  $ref: '#/components/examples/RulesetValidationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /applications/{application}/calcmanager/rulesets/{idorname}:
+    get:
+      tags:
+        - Calculation Manager Artifacts
+      summary: Retrieve a Calculation Manager ruleset package
+      description: |
+        Retrieves a self-contained package for the specified ruleset from
+        Calculation Manager.
+      parameters:
+        - $ref: '#/components/parameters/ApplicationName'
+        - $ref: '#/components/parameters/ArtifactIdOrName'
+      responses:
+        '200':
+          description: Ruleset package retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalcMgrPackage'
+              examples:
+                rulesetPackage:
+                  $ref: '#/components/examples/RulesetPackageResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      tags:
+        - Calculation Manager Artifacts
+      summary: Replace a Calculation Manager ruleset package
+      description: |
+        Replaces the specified ruleset package in Calculation Manager only. The
+        target identifier must match the primary ruleset name in the payload.
+        The package can contain nested rulesets and can reference existing Calc
+        Manager rules by step.
+      parameters:
+        - $ref: '#/components/parameters/ApplicationName'
+        - $ref: '#/components/parameters/ArtifactIdOrName'
+      requestBody:
+        $ref: '#/components/requestBodies/CalcMgrPackage'
+      responses:
+        '200':
+          description: Ruleset package updated in Calculation Manager
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalcMgrArtifactReference'
+              examples:
+                updatedRuleset:
+                  $ref: '#/components/examples/RulesetReferenceResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags:
+        - Calculation Manager Artifacts
+      summary: Delete a Calculation Manager ruleset
+      description: |
+        Deletes a ruleset from Calculation Manager, Planning, or both depending
+        on `deleteFrom`. When omitted, `deleteFrom` defaults to `CALC_MANAGER`.
+      parameters:
+        - $ref: '#/components/parameters/ApplicationName'
+        - $ref: '#/components/parameters/ArtifactIdOrName'
+        - $ref: '#/components/parameters/DeleteFromQuery'
+      responses:
+        '204':
+          description: Ruleset deleted
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /applications/{application}/calcmanager/rulesets/{idorname}/validate:
+    post:
+      tags:
+        - Calculation Manager Artifacts
+      summary: Validate an existing ruleset package by id or name
+      description: |
+        Reads the ruleset package from Calculation Manager, falling back to
+        Planning artifact export when appropriate, then validates it. The
+        optional request body supplies runtime prompt values using either `rtps`
+        or the legacy alias `variables`.
+        Unresolved external RULE references return HTTP 400.
+      parameters:
+        - $ref: '#/components/parameters/ApplicationName'
+        - $ref: '#/components/parameters/ArtifactIdOrName'
+        - $ref: '#/components/parameters/ValidationModeQuery'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CalcMgrValidationRequest'
+            examples:
+              rtps:
+                $ref: '#/components/examples/ValidationRequest'
+      responses:
+        '200':
+          description: Validation completed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalcMgrValidationResult'
+              examples:
+                validateAndDeploy:
+                  $ref: '#/components/examples/RulesetValidateAndDeployResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /applications/{application}/calcmanager/rulesets/{idorname}/deploy:
+    post:
+      tags:
+        - Calculation Manager Artifacts
+      summary: Deploy an existing ruleset package to Planning
+      description: |
+        Reads an existing ruleset package from Calculation Manager and deploys it
+        to Planning.
+      parameters:
+        - $ref: '#/components/parameters/ApplicationName'
+        - $ref: '#/components/parameters/ArtifactIdOrName'
+      responses:
+        '200':
+          description: Ruleset package deployed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalcMgrArtifactReferenceCollection'
+              examples:
+                deployedRuleset:
+                  $ref: '#/components/examples/RulesetDeployResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+  examples:
+    RulePackageResponse:
+      summary: Rule package
+      value:
+        primaryArtifact:
+          type: RULE
+          name: Allocate Plan Targets
+          planType: Plan1
+        variables: []
+        rules:
+          - name: Allocate Plan Targets
+            planType: Plan1
+            script:
+              language: CALCSCRIPT
+              source: SET UPDATECALC OFF;
+            variableReferences: []
+        rulesets: []
+    RulesetPackageResponse:
+      summary: Ruleset package
+      value:
+        primaryArtifact:
+          type: RULESET
+          name: Plan Allocation
+        variables: []
+        rules:
+          - name: Calc Step
+            planType: Plan1
+            script:
+              language: CALCSCRIPT
+              source: SET UPDATECALC OFF;
+            variableReferences: []
+        rulesets:
+          - name: Plan Allocation
+            mergeVariables: true
+            steps:
+              - sequence: 1
+                type: RULE
+                targetName: Calc Step
+                targetPlanType: Plan1
+            variableReferences: []
+    RuleReferenceResponse:
+      summary: Rule artifact reference
+      value:
+        id: 3208f997-b5c4-44aa-9dfd-596bf2214a62
+        name: Allocate Plan Targets
+        links:
+          - href: https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/calcmanager/rules/3208f997-b5c4-44aa-9dfd-596bf2214a62?planType=Plan1
+            action: GET
+            rel: self
+    RulesetReferenceResponse:
+      summary: Ruleset artifact reference
+      value:
+        id: 9a8649bc-1d57-4e10-bbe8-609b0f855891
+        name: Plan Allocation
+        links:
+          - href: https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/calcmanager/rulesets/9a8649bc-1d57-4e10-bbe8-609b0f855891
+            action: GET
+            rel: self
+    RuleDeployResponse:
+      summary: Deployed rule reference collection
+      value:
+        items:
+          - id: 3208f997-b5c4-44aa-9dfd-596bf2214a62
+            name: Allocate Plan Targets
+            links:
+              - href: https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/calcmanager/rules/3208f997-b5c4-44aa-9dfd-596bf2214a62?planType=Plan1
+                action: GET
+                rel: self
+        links:
+          - href: https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/calcmanager/rules/Allocate%20Plan%20Targets/deploy?planType=Plan1
+            action: POST
+            rel: self
+    RulesetDeployResponse:
+      summary: Deployed ruleset reference collection
+      value:
+        items:
+          - id: 9a8649bc-1d57-4e10-bbe8-609b0f855891
+            name: Plan Allocation
+            links:
+              - href: https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/calcmanager/rulesets/9a8649bc-1d57-4e10-bbe8-609b0f855891
+                action: GET
+                rel: self
+          - id: 3208f997-b5c4-44aa-9dfd-596bf2214a62
+            name: Calc Step
+            links:
+              - href: https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/calcmanager/rules/3208f997-b5c4-44aa-9dfd-596bf2214a62?planType=Plan1
+                action: GET
+                rel: self
+        links:
+          - href: https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/calcmanager/rulesets/Plan%20Allocation/deploy
+            action: POST
+            rel: self
+    ValidationRequest:
+      summary: Runtime prompt values
+      value:
+        rtps:
+          TargetVersion: ExistingVersionMember
+    RuleValidationResponse:
+      summary: Rule validation result
+      value:
+        mode: VALIDATE_ONLY
+        status: success
+        deployed: false
+        rules:
+          - name: Allocate Plan Targets
+            application: HP1
+            planType: Plan1
+            status: success
+    RulesetValidationResponse:
+      summary: Ruleset validation result
+      value:
+        mode: VALIDATE_ONLY
+        status: success
+        deployed: false
+        rules:
+          - name: Calc Step
+            application: HP1
+            planType: Plan1
+            status: success
+    RuleValidateAndDeployResponse:
+      summary: Rule validate and deploy result
+      value:
+        mode: VALIDATE_AND_DEPLOY
+        status: success
+        deployed: true
+        deployedArtifacts:
+          - id: 3208f997-b5c4-44aa-9dfd-596bf2214a62
+            name: Allocate Plan Targets
+        rules:
+          - name: Allocate Plan Targets
+            application: HP1
+            planType: Plan1
+            status: success
+    RulesetValidateAndDeployResponse:
+      summary: Ruleset validate and deploy result
+      value:
+        mode: VALIDATE_AND_DEPLOY
+        status: success
+        deployed: true
+        deployedArtifacts:
+          - id: 9a8649bc-1d57-4e10-bbe8-609b0f855891
+            name: Plan Allocation
+          - id: 3208f997-b5c4-44aa-9dfd-596bf2214a62
+            name: Calc Step
+        rules:
+          - name: Calc Step
+            application: HP1
+            planType: Plan1
+            status: success
+  parameters:
+    ApplicationName:
+      in: path
+      name: application
+      required: true
+      schema:
+        type: string
+      description: Planning application name.
+    ArtifactIdOrName:
+      in: path
+      name: idorname
+      required: true
+      schema:
+        type: string
+      description: Artifact id or artifact name.
+    RuleNameQuery:
+      in: query
+      name: name
+      required: false
+      schema:
+        type: string
+      description: Optional rule name filter.
+    RulesetNameQuery:
+      in: query
+      name: name
+      required: false
+      schema:
+        type: string
+      description: Optional ruleset name filter.
+    RequiredPlanTypeQuery:
+      in: query
+      name: planType
+      required: true
+      schema:
+        type: string
+      description: Planning cube or Calc Manager location name.
+    OptionalPlanTypeQuery:
+      in: query
+      name: planType
+      required: false
+      schema:
+        type: string
+      description: Optional Planning cube or Calc Manager location name.
+    ValidationModeQuery:
+      in: query
+      name: mode
+      required: false
+      schema:
+        type: string
+        enum:
+          - VALIDATE_ONLY
+          - VALIDATE_AND_DEPLOY
+        default: VALIDATE_ONLY
+      description: Validation mode. `VALIDATE_AND_DEPLOY` deploys only when validation succeeds.
+    DeleteFromQuery:
+      in: query
+      name: deleteFrom
+      required: false
+      schema:
+        type: string
+        enum:
+          - CALC_MANAGER
+          - PLANNING
+          - BOTH
+          - ALL
+          - PLANNING_AND_CALC_MANAGER
+          - PLANNING_ONLY
+          - CALC_MANAGER_ONLY
+          - CALCMGR
+        default: CALC_MANAGER
+      description: |
+        Scope of delete operation. Accepted aliases are `ALL`,
+        `PLANNING_AND_CALC_MANAGER`, `PLANNING_ONLY`, `CALC_MANAGER_ONLY`, and
+        `CALCMGR`.
+  requestBodies:
+    CalcMgrPackage:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CalcMgrPackage'
+          examples:
+            calcScriptRule:
+              summary: Calc script rule package with one runtime prompt
+              value:
+                primaryArtifact:
+                  type: RULE
+                  name: Allocate Plan Targets
+                  planType: Plan1
+                variables:
+                  - name: TargetVersion
+                    scope:
+                      level: RULE
+                      planType: Plan1
+                      ruleName: Allocate Plan Targets
+                    dataType: MEMBER
+                    dimension: Version
+                    promptText: Select Version
+                    useLastValue: false
+                    limits:
+                      kind: EXPRESSION
+                      expression: IDescendants(Version)
+                rules:
+                  - name: Allocate Plan Targets
+                    planType: Plan1
+                    displayLabel: Allocate Plan Targets
+                    script:
+                      language: CALCSCRIPT
+                      source: "FIX ({TargetVersion})\n  \"Jan\" = #MISSING;\nENDFIX"
+                    executionOptions:
+                      disabled: false
+                    variableReferences:
+                      - sequence: 1
+                        variableName: TargetVersion
+                        hidden: false
+                        useAsOverrideValue: false
+                        validationValue: ExistingVersionMember
+                rulesets: []
+            ruleset:
+              summary: Ruleset package with two embedded rules
+              value:
+                primaryArtifact:
+                  type: RULESET
+                  name: Plan Allocation
+                variables: []
+                rules:
+                  - name: Groovy Step
+                    planType: Plan1
+                    script:
+                      language: GROOVY
+                      source: "println 'Groovy Step'"
+                    executionOptions:
+                      disabled: false
+                    variableReferences: []
+                  - name: Calc Step
+                    planType: Plan1
+                    script:
+                      language: CALCSCRIPT
+                      source: "SET UPDATECALC OFF;"
+                    executionOptions:
+                      disabled: false
+                    variableReferences: []
+                rulesets:
+                  - name: Plan Allocation
+                    mergeVariables: true
+                    steps:
+                      - sequence: 1
+                        type: RULE
+                        targetName: Groovy Step
+                        targetPlanType: Plan1
+                      - sequence: 2
+                        type: RULE
+                        targetName: Calc Step
+                        targetPlanType: Plan1
+                    variableReferences: []
+  responses:
+    BadRequest:
+      description: Invalid request or invalid package payload.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Unauthorized:
+      description: Authentication failed.
+    Forbidden:
+      description: User is not authorized to perform this operation.
+    NotFound:
+      description: Requested artifact was not found.
+  schemas:
+    CalcMgrPackage:
+      type: object
+      additionalProperties: false
+      required:
+        - primaryArtifact
+        - variables
+        - rules
+        - rulesets
+      properties:
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+          readOnly: true
+        primaryArtifact:
+          $ref: '#/components/schemas/PrimaryArtifact'
+        variables:
+          type: array
+          items:
+            $ref: '#/components/schemas/VariableDefinition'
+        rules:
+          type: array
+          items:
+            $ref: '#/components/schemas/RuleDefinition'
+        rulesets:
+          type: array
+          items:
+            $ref: '#/components/schemas/RulesetDefinition'
+    PrimaryArtifact:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - name
+      properties:
+        type:
+          type: string
+          enum:
+            - RULE
+            - RULESET
+        name:
+          type: string
+        planType:
+          type: string
+          nullable: true
+          description: Required for primary rule packages; omitted for primary ruleset packages.
+    VariableDefinition:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - scope
+        - dataType
+      properties:
+        name:
+          type: string
+        scope:
+          $ref: '#/components/schemas/VariableScope'
+        dataType:
+          type: string
+          enum:
+            - STRING
+            - STRING_AS_NUMBER
+            - INTEGER
+            - NUMERIC
+            - REAL
+            - PERCENT
+            - DATE_AS_NUMBER
+            - DIMENSION
+            - MEMBER
+            - MEMBERS
+            - CELL_REFERENCE
+            - MEMBER_RANGE
+            - SMARTLIST
+        promptText:
+          type: string
+          nullable: true
+        defaultValue:
+          type: string
+          nullable: true
+        useLastValue:
+          type: boolean
+          nullable: true
+        allowMissing:
+          type: boolean
+          nullable: true
+        dimension:
+          type: string
+          nullable: true
+        dimensionType:
+          type: string
+          nullable: true
+        dimensionInputMode:
+          type: string
+          nullable: true
+          enum:
+            - NAME
+            - TYPE
+        dynamicMemberParent:
+          type: string
+          nullable: true
+        limits:
+          nullable: true
+          oneOf:
+            - $ref: '#/components/schemas/ListLimits'
+            - $ref: '#/components/schemas/ExpressionLimits'
+            - $ref: '#/components/schemas/SmartListLimits'
+            - $ref: '#/components/schemas/MinMaxLimits'
+        coordinates:
+          type: array
+          nullable: true
+          items:
+            $ref: '#/components/schemas/CoordinatePrompt'
+    VariableScope:
+      type: object
+      additionalProperties: false
+      required:
+        - level
+      properties:
+        level:
+          type: string
+          enum:
+            - APPLICATION
+            - PLAN_TYPE
+            - RULE
+            - RULESET
+        planType:
+          type: string
+          nullable: true
+        ruleName:
+          type: string
+          nullable: true
+        rulesetName:
+          type: string
+          nullable: true
+    ListLimits:
+      type: object
+      additionalProperties: false
+      required:
+        - kind
+        - values
+      properties:
+        kind:
+          type: string
+          enum:
+            - LIST
+        values:
+          type: array
+          items:
+            type: string
+    ExpressionLimits:
+      type: object
+      additionalProperties: false
+      required:
+        - kind
+        - expression
+      properties:
+        kind:
+          type: string
+          enum:
+            - EXPRESSION
+        expression:
+          type: string
+    SmartListLimits:
+      type: object
+      additionalProperties: false
+      required:
+        - kind
+        - smartListName
+      properties:
+        kind:
+          type: string
+          enum:
+            - SMARTLIST
+        smartListName:
+          type: string
+    MinMaxLimits:
+      type: object
+      additionalProperties: false
+      required:
+        - kind
+      properties:
+        kind:
+          type: string
+          enum:
+            - MINMAX
+        min:
+          type: string
+          nullable: true
+        max:
+          type: string
+          nullable: true
+    CoordinatePrompt:
+      type: object
+      additionalProperties: false
+      required:
+        - dimension
+      properties:
+        dimension:
+          type: string
+        promptText:
+          type: string
+          nullable: true
+        defaultExpression:
+          type: string
+          nullable: true
+    RuleDefinition:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - planType
+        - script
+        - variableReferences
+      properties:
+        name:
+          type: string
+        planType:
+          type: string
+        displayLabel:
+          type: string
+          nullable: true
+        script:
+          $ref: '#/components/schemas/ScriptDefinition'
+        executionOptions:
+          $ref: '#/components/schemas/RuleExecutionOptions'
+        variableReferences:
+          type: array
+          items:
+            $ref: '#/components/schemas/RuleVariableReference'
+    ScriptDefinition:
+      type: object
+      additionalProperties: false
+      required:
+        - language
+        - source
+      properties:
+        language:
+          type: string
+          enum:
+            - GROOVY
+            - CALCSCRIPT
+        source:
+          type: string
+    RuleExecutionOptions:
+      type: object
+      additionalProperties: false
+      properties:
+        enablePreProcessing:
+          type: boolean
+          nullable: true
+        enablePostProcessing:
+          type: boolean
+          nullable: true
+        enableNotifications:
+          type: boolean
+          nullable: true
+        disabled:
+          type: boolean
+          nullable: true
+    RuleVariableReference:
+      type: object
+      additionalProperties: false
+      required:
+        - sequence
+        - variableName
+      properties:
+        sequence:
+          type: integer
+          minimum: 1
+        variableName:
+          type: string
+        hidden:
+          type: boolean
+          nullable: true
+        useAsOverrideValue:
+          type: boolean
+          nullable: true
+        overrideValue:
+          type: string
+          nullable: true
+        validationValue:
+          type: string
+          nullable: true
+        allowMissing:
+          type: boolean
+          nullable: true
+    RulesetDefinition:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - mergeVariables
+        - steps
+        - variableReferences
+      properties:
+        name:
+          type: string
+        mergeVariables:
+          type: boolean
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/RulesetStep'
+        variableReferences:
+          type: array
+          items:
+            $ref: '#/components/schemas/RulesetVariableReference'
+    RulesetStep:
+      type: object
+      additionalProperties: false
+      required:
+        - sequence
+        - type
+        - targetName
+      properties:
+        sequence:
+          type: integer
+          minimum: 1
+        type:
+          type: string
+          enum:
+            - RULE
+            - RULESET
+        targetName:
+          type: string
+          description: Embedded artifact name or existing Calc Manager artifact name.
+        targetPlanType:
+          type: string
+          nullable: true
+          description: Required for RULE steps and omitted for RULESET steps.
+    RulesetVariableReference:
+      type: object
+      additionalProperties: false
+      required:
+        - stepPath
+        - ruleName
+        - sequence
+        - variableName
+      properties:
+        stepPath:
+          type: array
+          minItems: 1
+          description: Sequence path to the referenced rule step. Nested rulesets use multiple sequence values.
+          items:
+            type: integer
+            minimum: 1
+        ruleName:
+          type: string
+          description: Rule name resolved by `stepPath`; matching is case-insensitive.
+        sequence:
+          type: integer
+          minimum: 1
+        variableName:
+          type: string
+        hidden:
+          type: boolean
+          nullable: true
+        useAsOverrideValue:
+          type: boolean
+          nullable: true
+        overrideValue:
+          type: string
+          nullable: true
+        validationValue:
+          type: string
+          nullable: true
+        allowMissing:
+          type: boolean
+          nullable: true
+    CalcMgrValidationRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        rtps:
+          type: object
+          additionalProperties:
+            type: string
+          description: Runtime prompt values keyed by variable name.
+        variables:
+          type: object
+          additionalProperties:
+            type: string
+          description: Legacy alias for `rtps`.
+    CalcMgrValidationResult:
+      type: object
+      additionalProperties: false
+      properties:
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+        mode:
+          type: string
+          enum:
+            - VALIDATE_ONLY
+            - VALIDATE_AND_DEPLOY
+        status:
+          type: string
+          description: Overall validation status, commonly `success`, `warning`, or `error`.
+        deployed:
+          type: boolean
+        deployedArtifacts:
+          type: array
+          nullable: true
+          items:
+            $ref: '#/components/schemas/CalcMgrArtifactReference'
+        rules:
+          type: array
+          items:
+            $ref: '#/components/schemas/RuleValidationStatus'
+    RuleValidationStatus:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+        application:
+          type: string
+          nullable: true
+        planType:
+          type: string
+          nullable: true
+        status:
+          type: string
+          nullable: true
+        unresolvedRtpNames:
+          type: string
+          nullable: true
+        errors:
+          type: array
+          nullable: true
+          items:
+            $ref: '#/components/schemas/ValidationMessage'
+    ValidationMessage:
+      type: object
+      additionalProperties: false
+      properties:
+        message:
+          type: string
+        lineNumber:
+          type: integer
+          nullable: true
+    CalcMgrArtifactReference:
+      type: object
+      additionalProperties: false
+      properties:
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+        id:
+          type: string
+        name:
+          type: string
+    CalcMgrArtifactReferenceCollection:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CalcMgrArtifactReference'
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+    Link:
+      type: object
+      additionalProperties: false
+      properties:
+        href:
+          type: string
+        action:
+          type: string
+        rel:
+          type: string
+        data:
+          type: object
+          nullable: true
+          additionalProperties: true
+    ErrorResponse:
+      type: object
+      additionalProperties: true

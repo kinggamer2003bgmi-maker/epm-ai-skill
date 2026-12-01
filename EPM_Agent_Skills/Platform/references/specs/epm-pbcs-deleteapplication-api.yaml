@@ -1,0 +1,78 @@
+openapi: 3.0.1
+info:
+  title: Oracle EPM PBCS - Delete Application
+  version: "1.0"
+  description: |
+    Deletes the specified Planning application.
+    Only administrators can delete an application.
+    The request does not accept a request body.
+
+servers:
+  - url: https://<server>:<port>/HyperionPlanning/rest/v3
+
+security:
+  - basicAuth: []
+  - ssoTokenHeader: []
+
+paths:
+  /applications/{application}:
+    delete:
+      summary: Delete the specified Planning application
+      operationId: deleteApplication
+      tags:
+        - Applications
+      description: |
+        Deletes the specified Planning application.
+      parameters:
+        - name: application
+          in: path
+          required: true
+          description: Application name to delete.
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Application deleted successfully. No response body is returned.
+        '400':
+          description: Invalid request parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Only administrators are allowed to delete the application
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error during application deletion
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+    ssoTokenHeader:
+      type: apiKey
+      in: header
+      name: sso_token
+
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        detail:
+          type: string
+          description: Error detail.
+          example: Delete application is not supported when there is no application provisioned.

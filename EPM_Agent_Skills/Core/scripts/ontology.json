@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "phrase_replacements": {
+    "account reconciliation cloud service": "account reconciliation",
+    "arcs": "account reconciliation",
+    "enterprise planning and budgeting cloud service": "planning modules",
+    "epbcs": "planning modules",
+    "planning and budgeting cloud service": "planning",
+    "pbcs": "planning",
+    "financial consolidation and close cloud service": "financial consolidation close",
+    "financial consolidation and close": "financial consolidation close",
+    "fccs": "financial consolidation close",
+    "tax reporting cloud service": "tax reporting",
+    "trcs": "tax reporting",
+    "enterprise data management cloud": "enterprise data management",
+    "edmcs": "enterprise data management",
+    "enterprise performance reporting cloud service": "narrative reporting",
+    "eprcs": "narrative reporting",
+    "enterprise profitability and cost management": "epcm",
+    "profitability and cost management cloud service": "pcm",
+    "pcmcs": "pcm",
+    "lifecycle management": "migration",
+    "lcm": "migration",
+    "artifact snapshot": "snapshot",
+    "application snapshot": "snapshot"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "packageVersion": "1.0.0-rc.5",
+  "publisherSignature": "NOT_PROVIDED",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "f9b5cbe5be8bdac48a307b906e37db957b8be4d22546bfa002a3954e06a502a9"
+    },
+    {
+      "path": "StrategicModeling-SKILL.md",
+      "sha256": "c9ca4176fe15766a586c73022ee29cafcc0ee24b0603cf25fc41f0aeb09cd163"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "sha256": "ab4cce70ee8be94bac16ebe766667047812d646c3f75a46d61be69e4f38b4d59"
+    },
+    {
+      "path": "package.json",
+      "sha256": "dc9e6a3f1d0ba3330a917c26dada2c99bd3bf3f510da83b1435c88fa82f49f13"
+    },
+    {
+      "path": "references/coverage.json",
+      "sha256": "3ea33b23fb070cf56e2645efd494009db07070e5d5a63396f90e1ca422bb138e"
+    },
+    {
+      "path": "references/host-integration.md",
+      "sha256": "9eb0552ee048019a82446711c79321b0f7ecc2c651e3352329b4f756f2269d18"
+    },
+    {
+      "path": "references/manifest.json",
+      "sha256": "b577f5d9d1ccfc08d27756798aa426692c27bd3065f38e90ea18c4bf8f29fa5d"
+    },
+    {
+      "path": "references/objective-account-mapping.json",
+      "sha256": "1fc58b591f9a5bd1554bea31aea2f2ce41fbdf48eebb0ab5e7d35ea910d7b651"
+    },
+    {
+      "path": "references/strategic-modeling-openapi.yaml",
+      "sha256": "a6915f3bf798a5bb78d713c8fc5c93313ff89e175b4566e2beed0186f985eab2"
+    },
+    {
+      "path": "references/testing.md",
+      "sha256": "4e396a55d94fc0d816ba053553058c7366db8f964143f75e5c7ccee45e8a08bf"
+    },
+    {
+      "path": "scripts/doctor.js",
+      "sha256": "eeb25b5b4c94b5240e89c230123e71ddbc6e3bd103b3be0421df4abdd739352e"
+    },
+    {
+      "path": "scripts/epm_sm.mjs",
+      "sha256": "1b950d1581af16ae44e372686d11964135c4262ac4af26000cb139140b892bdd"
+    },
+    {
+      "path": "scripts/epm_sm_core/analysis.js",
+      "sha256": "bf9e694490f6238c71ff23661a4e67bcd8ac038e2f282c997a886a9fd0ff41e1"
+    },
+    {
+      "path": "scripts/epm_sm_core/auth_bridge.js",
+      "sha256": "25c4c49fe94b900f0ba7a30d9a0fc1343be13846ebb88bc7897a1e0f11719a09"
+    },
+    {
+      "path": "scripts/epm_sm_core/context.js",
+      "sha256": "f77f07d0e68762f19dde84774aa7d454ae2c2738350f15e12962d4fc7d13e47a"
+    },
+    {
+      "path": "scripts/epm_sm_core/contracts.js",
+      "sha256": "a24927d5ec0275862f3126e9eb3047b89c0cd6ca63811484851851d573abc76a"
+    },
+    {
+      "path": "scripts/epm_sm_core/index.js",
+      "sha256": "3045a4188dd5e259d7fbd37f264b8ce92a3381472d6e35c2d3d14558b468fca6"
+    },
+    {
+      "path": "scripts/epm_sm_core/scenarios.js",
+      "sha256": "9a5f75407bb4d7b90133a5b216bfebda2ef34f4d4835cbfb4a0b52fe6c24374a"
+    },
+    {
+      "path": "scripts/epm_sm_core/transport.js",
+      "sha256": "2ed55851fc5cff7222a108bc313f0a8495c58ed0f16bd4f66bd107f75498bd6c"
+    },
+    {
+      "path": "scripts/package-files.js",
+      "sha256": "f9a4d500150305e929780834108aeb42af72a615c849cc1fff332ed2bd27f243"
+    },
+    {
+      "path": "scripts/verify-package.js",
+      "sha256": "b368fa732334a6cc0e03cbb208aa98a20b2614315a13149344754d182d811a3d"
+    },
+    {
+      "path": "skills/data-exploration/WORKFLOW.md",
+      "sha256": "5379a2f2ed3601e9c7e9185e0fbe68b0877c44ed7d4d35621bcc99a7c7786e50"
+    },
+    {
+      "path": "skills/data-exploration/agents/openai.yaml",
+      "sha256": "4d2961e7c3c54bf91341742eb8504658f56ca1ae3d5bef27aad18efacae2c792"
+    },
+    {
+      "path": "skills/data-exploration/references/operations.md",
+      "sha256": "58161117ce0316e77d367d175d43cdafc0d3afab20c3074c4c94b32ea2b748b2"
+    },
+    {
+      "path": "skills/eps-scenario-automation/WORKFLOW.md",
+      "sha256": "a9bb0bd791bbcffea0dd7b1ce6893359a070f1acaff4ccda942e42e89816894a"
+    },
+    {
+      "path": "skills/eps-scenario-automation/agents/openai.yaml",
+      "sha256": "f96d2f6da6fb56fe726b033c1ca55d1b21a6893d497bc023092757e1c9f403a0"
+    },
+    {
+      "path": "skills/model-building/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "skills/scenario-automation/WORKFLOW.md",
+      "sha256": "d4c1edac9c96cff007053951491327ecf61e7ea5a787b50bdefa6bad91fc7e2a"
+    },
+    {
+      "path": "skills/scenario-automation/agents/openai.yaml",
+      "sha256": "43ee154625475e3a93b42c02d39af71054ea1abd85ad2675e75817a9a75d443a"
+    }
+  ]
+}

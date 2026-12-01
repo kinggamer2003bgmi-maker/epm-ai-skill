@@ -1,0 +1,102 @@
+{
+  "package": "epm-planning-data-exploration-guide",
+  "version": "0.1.15-shared-auth.3-rc.1",
+  "acceptance": "OFFLINE_INTEGRATION_TESTS_ONLY",
+  "files": [
+    {
+      "path": "WORKFLOW.md",
+      "bytes": 30255,
+      "sha256": "a88936b912b249828139e0104e90943088cd9762f53a599c300ef7c170e9915e"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "bytes": 226,
+      "sha256": "e1f3663292488b2c080cb63415c619de1d509e8560e3aceed9cec9ed97be9a21"
+    },
+    {
+      "path": "references/answer-shape-selection.md",
+      "bytes": 4183,
+      "sha256": "11dbdeb0ea1127ccf85759447fdd024873b611f63c9d877f9a57e32186fc1968"
+    },
+    {
+      "path": "references/business-concepts-operations.md",
+      "bytes": 8040,
+      "sha256": "73c32328c9e4ec0450ead78e3f14e712b51c67772fc70124847f6ddf6ffea27c"
+    },
+    {
+      "path": "references/business-context.md",
+      "bytes": 8768,
+      "sha256": "7dc571694e45c588980d6db2da5f4f07ad2013b851d5260f5c38d33eb67df487"
+    },
+    {
+      "path": "references/checksums.sha256",
+      "bytes": 1805,
+      "sha256": "96df03f746d73ca91d27fe0ca965c3f44928acbdec1384a1955a73d46abd1d05"
+    },
+    {
+      "path": "references/client-access-boundary.md",
+      "bytes": 1175,
+      "sha256": "93d3ee6927c9f3c5010b889c558f88c522cc49bef38ebd13dfca22f7d27dba18"
+    },
+    {
+      "path": "references/client-library-contract.md",
+      "bytes": 23880,
+      "sha256": "57d19857c6a695fef16916d7980e932eea13a6ef4e73e688b3d4b99374302ef2"
+    },
+    {
+      "path": "references/functional-contract.md",
+      "bytes": 4622,
+      "sha256": "fcd2c0903249d5f185a7c346bcbda8b571039fecd8a99c3a29edaea1be8c1f4f"
+    },
+    {
+      "path": "references/host-packaging.md",
+      "bytes": 1128,
+      "sha256": "d38fdc1a3500bbfe023207fddc79fa9403017a35604858dacb53169982ecfa05"
+    },
+    {
+      "path": "references/local-library-launch.md",
+      "bytes": 1829,
+      "sha256": "893437b7763ffcd98a0bacb37ee183735ec9e9d5b5ae185600c3ad6c1ba113ba"
+    },
+    {
+      "path": "references/manifest.json",
+      "bytes": 682,
+      "sha256": "e0a0a48856dbac09e5f08792ad521591089fb352a80681210112354ca81e737d"
+    },
+    {
+      "path": "references/member-search-and-hierarchy-contract.md",
+      "bytes": 7557,
+      "sha256": "811ec674610f39976eac03d532ecb10d29669347aa96d84e593b49b1c6ff78ae"
+    },
+    {
+      "path": "references/performance-and-benchmarking.md",
+      "bytes": 15022,
+      "sha256": "f74e02a7c491aaae36844f150d0e9094194ccaa1a92784f336c96b9141ae37d3"
+    },
+    {
+      "path": "references/release-metadata.md",
+      "bytes": 947,
+      "sha256": "910b1c42be45e4c401596d8ccdcb03225b8f7ccbd8cc47dd9b216d3a6f120e0f"
+    },
+    {
+      "path": "references/result-contract.md",
+      "bytes": 16052,
+      "sha256": "2904d6faffb7c545bcd8c0546b5ce6b2d78b8ae43bc2527e08aebdb73d6eb6e2"
+    },
+    {
+      "path": "references/semantic-and-data-workflow.md",
+      "bytes": 21587,
+      "sha256": "b57c8ea82fe45bb030e102257a42a0f7e6e56cfc3f0ff3831d4a91b266cda1e7"
+    },
+    {
+      "path": "references/semantic-reasoning-and-calculations.md",
+      "bytes": 4856,
+      "sha256": "86742ffa773fa7e2fcba2ce4232915a3f7090855841e68388280aa0c25579248"
+    },
+    {
+      "path": "references/slice-resolution.md",
+      "bytes": 5276,
+      "sha256": "01ad6ac26c5ab51986a33861e7fdb8faf649fde268db5141ed8a7276798780fd"
+    }
+  ]
+}

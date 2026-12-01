@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/epm/Core/references/environment-registry.schema.json",
+  "title": "Oracle EPM environment registry with shared Auth metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "environments"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "environments": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "base_url"
+        ],
+        "allOf": [
+          {
+            "$ref": "../../Auth/references/authentication.schema.json#/$defs/authentication"
+          }
+        ],
+        "properties": {
+          "base_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "business": {
+            "enum": [
+              "Planning",
+              "FreeForm",
+              "FCCS",
+              "TRCS",
+              "PCMCS",
+              "EPCMCS",
+              "ARCS",
+              "NR",
+              "EDMCS"
+            ]
+          },
+          "environment_name": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "unevaluatedProperties": false
+      }
+    }
+  }
+}

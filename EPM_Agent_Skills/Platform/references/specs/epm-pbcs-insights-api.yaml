@@ -1,0 +1,2262 @@
+openapi: 3.0.1
+info:
+  title: Oracle EPM PBCS Insights API
+  version: "1.0"
+  description: >
+    Retrieves Planning insights and generates summaries for Planning cube data
+    slices.
+
+    The APIs use the Planning REST v3 path and return Oracle-standard collection
+
+    metadata for insight collections.
+servers:
+  - url: https://<server>:<port>/HyperionPlanning/rest/v3
+
+security:
+  - basicAuth: []
+paths:
+  "/applications/{application}/insights":
+    post:
+      tags:
+        - Insights
+      summary: Get insights for a Planning cube data slice
+      description: >
+        Retrieves existing insights or generates fresh insights for the
+        requested slice. When
+
+        the request body is omitted, retrieves existing Insight objects through the Objects API
+
+        query {"objectType":"Insights"} and returns an InsightCollectionResponse.
+
+        The self, prev, and next links in that no-body response use POST and do not require a
+
+        request payload. Slice-body responses use hasMore instead of prev and next links because
+
+        following a page requires the original slice payload. To retrieve another slice-body page,
+
+        resend the same request payload with the desired offset and limit. FORCE_RECOMPUTE requires
+
+        Administrator or IPM Manage access. Optional payload fields type and top filter the
+
+        slice result set before standard limit and offset paging is applied.
+
+        Persistence controls are opt-in on this public API. Omitting them preserves the existing persistence behavior.
+      operationId: getInsights
+      requestBody:
+        required: false
+        description: Optional insight retrieval criteria. Omit the body to list persisted insights for the application.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InsightRequest'
+      parameters:
+        - name: application
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Planning application name.
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 0
+            minimum: 0
+          description: Zero-based collection offset.
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 25
+            minimum: 1
+            maximum: 5000
+          description: Maximum number of insight items to return.
+      responses:
+        '200':
+          description: Insight collection returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightCollectionResponse'
+        '400':
+          description: Bad request. The request body or paging parameters are invalid, the selected comparison has more than two members, or reconciliation would exceed the application's OPEN Insight limit.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized. Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden. FORCE_RECOMPUTE requires Administrator or IPM Manage access.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Application or referenced resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error while retrieving or generating insights.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /applications/{application}/insights/{insightId}:
+    get:
+      tags:
+      - Insights
+      summary: Get Insight details
+      description: 'Returns the detailed representation of one Insight. The insightId must be
+
+        the external UUID returned for Insight objects by the objects API.
+
+        '
+      operationId: getInsightById
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+      - name: insightId
+        in: path
+        required: true
+        description: External UUID of the Insight.
+        schema:
+          type: string
+          format: uuid
+      - name: loadActuals
+        in: query
+        required: false
+        description: When true, includes historical actual values in the Insight data slice when supported.
+        schema:
+          type: boolean
+          default: false
+      responses:
+        '200':
+          description: Insight details returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightDetailResponse'
+        '400':
+          description: Bad request. The Insight UUID is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized. Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Application or Insight was not found, or the caller does not have access to it.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error while retrieving Insight details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /applications/{application}/insights/{insightId}/action/analyze:
+    post:
+      tags:
+      - Insights
+      summary: Execute Insight Analysis
+      description: Runs Key Contributor, Variance Decomposition Analysis selected by insightAnalysisMethod.
+      operationId: executeInsightAnalysis
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+      - name: insightId
+        in: path
+        required: true
+        description: Insight identifier returned by the Insights API.
+        schema:
+          type: string
+          format: uuid
+      - name: includeGenAiSummary
+        in: query
+        required: false
+        description: Include the optional generated narrative when available.
+        schema:
+          type: boolean
+          default: false
+      - name: fields
+        in: query
+        required: false
+        description: |
+          Optional comma-separated projection paths within the selected required analysis summary. Whitespace around each value is ignored. The summary wrapper is always returned. Supported KCA paths are keyContributorAnalysisSummary.<field>, where <field> is analysisType, insightType, metricType, accountMbr, parentInsightPov, parentMbrNames, anomalyDate, analysisHorizon, observed, expected, parentInsightAbsVariance, parentInsightRelVariance, parentInsightDirection, parentInsightMape, biasDirection, biasIndicator, topContributorsList, rootCauseCell, pattern, periodVarianceComparisonList, contributionGraph, or narrative. Supported VDA paths are vdaAnalysisSummary.decompositionForm and vdaAnalysisSummary.decompositions.<field>, where <field> is metric, currency, unitsLabel, cell, level, children, comparisonType, analysisPeriod, totals, effects, perChild, reconciliation, pattern, chartData, narrative, or dataCompleteness. VDA always retains decompositionForm and the decompositions array. Unsupported, malformed, and cross-method paths are ignored. If no requested path applies to the selected analysis method, the complete selected summary is returned without projection.
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InsightAnalysisRequest'
+            examples:
+              keyContributor:
+                summary: Key Contributor Analysis
+                value:
+                  insightAnalysisMethod: KEY_CONTRIBUTOR_ANALYSIS
+              priceVolumeMix:
+                summary: Variance Decomposition Analysis using Price Volume Mix
+                value:
+                  insightAnalysisMethod: VARIANCE_DECOMPOSITION_ANALYSIS
+                  relationshipType: Price Volume Mix
+                  volume: Units Sold
+                  price: Selling Price USD
+                  decomposition: USA
+              fxWithPrice:
+                summary: Variance Decomposition Analysis using FX
+                value:
+                  insightAnalysisMethod: VARIANCE_DECOMPOSITION_ANALYSIS
+                  relationshipType: "FX/Constant currency"
+                  fx: FX Rates Average
+                  volume: Units Sold
+                  price: Selling Price USD
+              marginWithVolumeAndPrice:
+                summary: Variance Decomposition Analysis using Margin
+                value:
+                  insightAnalysisMethod: VARIANCE_DECOMPOSITION_ANALYSIS
+                  relationshipType: Margin
+                  totalCost: Total COGS USD
+                  volume: Units Sold
+                  price: Selling Price USD
+      responses:
+        '200':
+          description: Insight Analysis returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightAnalysisResponse'
+        '400':
+          description: Bad request. The Insight identifier, analysis method, or method-specific payload is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized. Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Application or accessible Insight was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error while executing Insight Analysis.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+                
+  /applications/{application}/insights/summary:
+    post:
+      tags:
+        - Insights
+      summary: Get an insight summary
+      description: >
+        Generates a summary for explicitly supplied insight IDs or for insights
+        found
+
+        from a Planning cube data slice. If ids and slice are both provided, ids take
+
+        precedence. Payload fields type and top filter only slice-based summaries
+
+        and are not supported when ids are supplied.
+      operationId: getInsightSummary
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InsightSummaryRequest'
+      parameters:
+        - name: application
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Planning application name.
+      responses:
+        "200":
+          description: Insight summary returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightSummaryResponse'
+        '400':
+          description: Bad request. The request body is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized. Authentication is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden. FORCE_RECOMPUTE requires Administrator or IPM Manage access, or an insight ID is inaccessible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Application or requested insight ID was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error while generating insights or summary text.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+  schemas:
+    InsightRequest:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/InsightFilters'
+      required:
+        - retrievalMode
+        - slice
+        - location
+      properties:
+        retrievalMode:
+          type: string
+          enum:
+            - USE_EXISTING
+            - FORCE_RECOMPUTE
+          description: USE_EXISTING retrieves existing insights. FORCE_RECOMPUTE generates fresh insights and requires Administrator or IPM Manage access.
+        dataSourceType:
+          type: string
+          enum:
+            - CUBE
+          default: CUBE
+          description: Data source type. Only CUBE is currently supported.
+        slice:
+          $ref: '#/components/schemas/AiDataGridDefinition'
+        location:
+          type: string
+          description: Cube or plan type name, such as Plan1.
+        calendar:
+          type: string
+          description: Name of an existing IPM Calendar; required when retrievalMode is FORCE_RECOMPUTE. Use its name, not its UUID.
+        job:
+          type: string
+          description: Optional name for the temporary IPM execution and its job-status record; no job definition is saved.
+        type:
+          type: string
+          enum:
+            - 'Forecast Variance & Bias'
+            - 'Prediction'
+            - 'Anomaly'
+            - 'Period Movement Variance'
+          description: Optional insight type filter. Used only when insightType is absent or empty. With explicit config, selects generation types as well as filtering returned results; config sections must match the selected types.
+        top:
+          type: integer
+          format: int32
+          minimum: 0
+          description: Optional maximum number of highest absolute-impact insights to retain before paging.
+        config:
+          $ref: '#/components/schemas/InsightGenerationConfig'
+        persistence:
+          $ref: '#/components/schemas/InsightPersistence'
+    InsightGenerationConfig:
+      type: object
+      description: |
+        Optional numeric overrides for generation. When config is supplied and neither
+        insightType nor type selects a generation type, the anomaly, prediction, and
+        forecastVarianceAndBias sections determine which types are generated.
+        Conflicting type filters and config sections are rejected. Without config,
+        generation starts with Anomaly and attempts available forecast and prediction
+        comparisons. Omitted metric values use the server defaults.
+      properties:
+        anomaly:
+          $ref: '#/components/schemas/InsightMetricThreshold'
+        forecastVarianceAndBias:
+          $ref: '#/components/schemas/ForecastVarianceAndBiasConfig'
+        prediction:
+          $ref: '#/components/schemas/PredictionConfig'
+        magnitudeOfImpact:
+          $ref: '#/components/schemas/MagnitudeOfImpactConfig'
+    InsightMetricThreshold:
+      type: object
+      description: Metric and optional numeric threshold values for one insight measure.
+      properties:
+        metric:
+          type: string
+          enum: [Z_SCORE, MODIFIED_Z_SCORE, IQR, MAPE, MPE, RISK, RMSE]
+          description: Anomaly accepts Z_SCORE, MODIFIED_Z_SCORE or IQR. Forecast deviation accepts MAPE and bias accepts MPE. Prediction risk accepts RISK and deviation accepts RMSE. Other metric/measure combinations are rejected.
+          example: Z_SCORE
+        threshold:
+          type: number
+          format: double
+          minimum: 0
+          description: Finite non-negative threshold. Defaults are 1.0 for anomaly, 0.15 for forecast deviation, 0.05 for bias, 0.65 for prediction risk and 200.0 for prediction deviation.
+          example: 1.5
+        tolerance:
+          type: number
+          format: double
+          minimum: 0
+          description: Finite non-negative tolerance. Defaults to 0 for anomaly and prediction risk, and 0.05 for forecast deviation, bias and prediction deviation.
+          example: 0.0
+    ForecastVarianceAndBiasConfig:
+      type: object
+      description: Threshold overrides for Forecast Variance and Bias insights.
+      properties:
+        deviation:
+          $ref: '#/components/schemas/InsightMetricThreshold'
+        bias:
+          $ref: '#/components/schemas/InsightMetricThreshold'
+    PredictionConfig:
+      type: object
+      description: Threshold overrides for Prediction insights.
+      properties:
+        risk:
+          $ref: '#/components/schemas/InsightMetricThreshold'
+        deviation:
+          $ref: '#/components/schemas/InsightMetricThreshold'
+    MagnitudeOfImpactConfig:
+      type: object
+      description: Materiality band applied while generating insights.
+      properties:
+        low:
+          type: number
+          format: double
+          minimum: 0
+          description: Lower materiality threshold.
+          example: 0.1
+        high:
+          type: number
+          format: double
+          minimum: 0
+          description: Upper materiality threshold; must be greater than or equal to low. Defaults to 0.4.
+          example: 0.4
+        type:
+          type: string
+          enum: [PERCENTAGE]
+          description: Materiality threshold unit.
+          example: PERCENTAGE
+    InsightPersistence:
+      type: object
+      description: >
+        Opt-in persistence controls for a regenerated request grid. reconcileExisting true requires
+        maxPersistedInsights; specifying maxPersistedInsights requires reconcileExisting true.
+        Reconciliation only closes matching OPEN Insights from the selected Calendar, cube, grid,
+        and requested Insight types. Without config, explicit Insight types remain the generation
+        scope; if no type is supplied, Anomaly is the default. Forecast Variance and Prediction
+        reconciliation require exactly two members in the selected Scenario or Version comparison.
+        Before saving, the request is rejected when its projected OPEN Insight count exceeds the
+        application's configured limit. Simultaneous requests on different cubes may each pass
+        that check because reconciliation is serialized per cube. Omitting persistence preserves
+        normal job persistence behavior.
+      properties:
+        maxPersistedInsights:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 100
+          description: Maximum number of highest-relevance generated insights retained for this request. It does not replace the application's OPEN Insight limit.
+          example: 5
+        reconcileExisting:
+          type: boolean
+          description: When true, dismisses open insights no longer present in the retained result for the request grid and requested insight types.
+          example: true
+    InsightSummaryRequest:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/InsightFilters'
+      properties:
+        ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          description: External Insight UUIDs to summarize. If both ids and slice are provided, ids take precedence.
+        retrievalMode:
+          type: string
+          enum:
+            - USE_EXISTING
+            - FORCE_RECOMPUTE
+          description: Required for slice-based summary requests.
+        dataSourceType:
+          type: string
+          enum:
+            - CUBE
+          default: CUBE
+          description: Data source type for slice-based requests. Only CUBE is currently supported.
+        slice:
+          $ref: '#/components/schemas/AiDataGridDefinition'
+        location:
+          type: string
+          description: Required for slice-based CUBE requests. Cube or plan type name, such as Plan1.
+        calendar:
+          type: string
+          description: Name of an existing IPM Calendar; required when retrievalMode is FORCE_RECOMPUTE. Use its name, not its UUID.
+        type:
+          type: string
+          enum:
+            - 'Forecast Variance & Bias'
+            - 'Prediction'
+            - 'Anomaly'
+            - 'Period Movement Variance'
+          description: Optional insight type filter for slice-based summaries. Not supported when ids are supplied. Internal enum names and numeric IDs are not supported in the payload.
+        top:
+          type: integer
+          format: int32
+          minimum: 0
+          description: Optional maximum number of highest absolute-impact insights to summarize for slice-based summaries. Not supported when ids are supplied.
+        config:
+          $ref: '#/components/schemas/InsightGenerationConfig'
+        persistence:
+          $ref: '#/components/schemas/InsightPersistence'
+        size:
+          type: integer
+          format: int32
+          minimum: 1
+          default: 100
+          description: Maximum summary length in words.
+        format:
+          type: string
+          enum:
+            - text
+            - html
+            - json
+          default: text
+          description: Summary response format.
+        summaryHint:
+          type: string
+          description: Optional template or guidance for summary generation. Only supported placeholders are allowed.
+    InsightFilters:
+      type: object
+      description: Optional filters, sorting, and ranking controls for existing or generated insights. Numeric and date range bounds are inclusive.
+      properties:
+        sortBy:
+          type: string
+          enum: [absoluteImpactValue, absoluteImpact, percentImpact, createdDate, priority, age, ageDays, insightType]
+          description: Field used to sort matching insights.
+          example: absoluteImpact
+        sortOrder:
+          type: string
+          enum: [ASC, DESC]
+          description: Sort direction. Defaults to descending impact order when omitted.
+          example: DESC
+        criteriaType:
+          type: string
+          enum: [ABSOLUTE_IMPACT, PERCENTAGE_IMPACT]
+          description: Ranking metric used when count is supplied without sortBy.
+          example: ABSOLUTE_IMPACT
+        count:
+          type: integer
+          format: int32
+          minimum: 1
+          description: Maximum number of ranked insights returned before collection paging.
+          example: 10
+        priority:
+          type: array
+          items:
+            type: string
+            enum: [LOW, MEDIUM, HIGH]
+          description: Priority values to retain.
+          example: [HIGH]
+        status:
+          type: array
+          items:
+            type: string
+            enum: [OPEN, CLOSED, SYS_CLOSED]
+          description: Insight status values to retain.
+          example: [OPEN]
+        insightType:
+          type: array
+          items:
+            type: string
+            enum: ['Forecast Variance & Bias', 'Prediction', 'Anomaly', 'Period Movement Variance', HISTORICAL_INSIGHTS, FUTURE_INSIGHTS, ANOMALY, MOVEMENT_VARIANCE_INSIGHTS]
+          description: Insight types to retain, using displayed type labels or the existing canonical enum names. A non-empty list takes precedence over type. With explicit config this also selects generation types; supplied config sections must agree with the selection.
+          example: ['Anomaly']
+        minAbsoluteImpact:
+          type: number
+          format: double
+          minimum: 0
+          description: Inclusive minimum absolute impact.
+          example: 1000
+        maxAbsoluteImpact:
+          type: number
+          format: double
+          minimum: 0
+          description: Inclusive maximum absolute impact.
+          example: 5000
+        minPercentageImpact:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 100
+          description: Inclusive minimum percentage impact, expressed as a percentage from 0 through 100.
+          example: 10
+        maxPercentageImpact:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 100
+          description: Inclusive maximum percentage impact, expressed as a percentage from 0 through 100.
+          example: 50
+        tags:
+          type: array
+          items:
+            type: string
+          description: Tags to retain. A tag may be supplied with or without its # or @ prefix.
+          example: [reviewed]
+        minCreatedDate:
+          type: string
+          format: date
+          description: Inclusive earliest insight creation date in yyyy-MM-dd format.
+          example: '2026-01-01'
+        maxCreatedDate:
+          type: string
+          format: date
+          description: Inclusive latest insight creation date in yyyy-MM-dd format.
+          example: '2026-06-30'
+        minAgeDays:
+          type: integer
+          format: int32
+          minimum: 0
+          description: Inclusive minimum insight age in days.
+          example: 1
+        maxAgeDays:
+          type: integer
+          format: int32
+          minimum: 0
+          description: Inclusive maximum insight age in days.
+          example: 30
+    AiDataGridDefinition:
+      type: object
+      required:
+        - pov
+        - rowAxisDefinition
+        - columnAxisDefinition
+      properties:
+        pov:
+          $ref: '#/components/schemas/PovAxisDefinition'
+        rowAxisDefinition:
+          $ref: '#/components/schemas/GridAxisDefinition'
+        columnAxisDefinition:
+          $ref: '#/components/schemas/GridAxisDefinition'
+        suppressMissingBlocks:
+          type: boolean
+        suppressMissingRows:
+          type: boolean
+        suppressMissingColumns:
+          type: boolean
+        suppressMissingRowsNative:
+          type: boolean
+        suppressMissingSuppressesZero:
+          type: boolean
+        suppressInvalidScenarioTps:
+          type: boolean
+        suppressInvalidColumns:
+          type: boolean
+        suppressInvalidRows:
+          type: boolean
+        predictionSupportForDynCalcMbrs:
+          type: boolean
+        autoCorrectSegments:
+          type: boolean
+    PovAxisDefinition:
+      type: object
+      required:
+        - dimensions
+        - members
+      properties:
+        dimensions:
+          type: array
+          minItems: 1
+          items:
+            type: string
+            minLength: 1
+        members:
+          type: array
+          minItems: 1
+          items:
+            type: string
+            minLength: 1
+        exclude:
+          type: array
+          items:
+            type: string
+        excludeAll:
+          type: array
+          items:
+            type: string
+    GridAxisDefinition:
+      type: object
+      required:
+        - dimensions
+        - segments
+      properties:
+        dimensions:
+          type: array
+          minItems: 1
+          items:
+            type: string
+            minLength: 1
+        segments:
+          type: array
+          minItems: 1
+          items:
+            type: array
+            minItems: 1
+            items:
+              type: array
+              minItems: 1
+              items:
+                type: string
+                minLength: 1
+          description: Axis segments. Each segment contains one member-selection array per axis dimension.
+    KeyContributorAnalysisResponse:
+      type: object
+      description: Successful Key Contributor Analysis response. Failures use ErrorResponse and a non-2xx HTTP status.
+      required:
+        - keyContributorAnalysisSummary
+      properties:
+        keyContributorAnalysisSummary:
+          $ref: '#/components/schemas/KeyContributorAnalysisSummary'
+    KeyContributorAnalysisSummary:
+      type: object
+      description: Deterministic KCA facts, chart hierarchy, and server-authored plain-text narrative content.
+      properties:
+        analysisType:
+          type: string
+          enum: [keyContributor]
+          description: Identifies this analysis representation.
+          example: keyContributor
+        insightType:
+          type: string
+          description: Insight category used for the analysis.
+          example: Anomaly
+        accountMbr:
+          type: string
+          description: Metric member analyzed by KCA.
+          example: Units Sold
+        metricType:
+          type: string
+          description: Metric type emitted by the existing KCA analysis.
+        parentInsightPov:
+          type: array
+          description: Parent insight point of view, in KCA dimension order.
+          items:
+            type: string
+        parentMbrNames:
+          type: array
+          description: Parent members used by the KCA analysis.
+          items:
+            type: string
+        anomalyDate:
+          type: string
+          description: Anomaly period label when the insight is an anomaly.
+          example: Nov-2024
+        analysisHorizon:
+          type: string
+          description: Analysis horizon label when the insight uses a historical or forecast range.
+        observed:
+          type: string
+          description: Formatted observed parent value retained for existing callers.
+          example: '2.83K'
+        expected:
+          type: string
+          description: Formatted expected parent value retained for existing callers.
+          example: '2.13K'
+        parentInsightAbsVariance:
+          type: string
+          description: Formatted parent absolute variance retained for existing callers.
+          example: '700.58'
+        parentInsightRelVariance:
+          type: string
+          description: Formatted parent relative variance retained for existing callers.
+          example: '32.9%'
+        parentInsightDirection:
+          type: string
+          description: Display direction for the parent insight variance.
+        parentInsightMape:
+          type: string
+          description: Display MAPE for the parent insight when available.
+        biasDirection:
+          type: string
+          description: Display bias direction when available.
+        biasIndicator:
+          type: string
+          description: Display bias indicator when available.
+        pattern:
+          type: string
+          description: KCA distribution classification.
+          example: Concentrated
+        topContributorsList:
+          type: array
+          description: Ordered contributor stages. Details include raw observed, expected, and relative variance values.
+          items:
+            $ref: '#/components/schemas/KeyContributorStage'
+        kcaDrillPaths:
+          type: array
+          description: Completed progressive KCA paths available for VDA decomposition selection.
+          items:
+            $ref: '#/components/schemas/KcaDrillPath'
+        rootCauseCell:
+          $ref: '#/components/schemas/KeyContributorRootCause'
+        contributionGraph:
+          $ref: '#/components/schemas/KeyContributorContributionGraph'
+        periodVarianceComparisonList:
+          type: array
+          description: KCA comparison analyses for the configured periodic baseline.
+          items:
+            $ref: '#/components/schemas/KeyContributorPeriodVarianceComparison'
+        narrative:
+          $ref: '#/components/schemas/KeyContributorNarrative'
+    KeyContributorStage:
+      type: object
+      properties:
+        dimName:
+          type: string
+          description: Contributor dimension name.
+          example: Product
+        detailsList:
+          type: array
+          description: Contributors in this dimension ordered by KCA significance.
+          items:
+            type: object
+            properties:
+              mbrNames:
+                type: array
+                description: Contributor member path as returned by KCA.
+                items:
+                  type: string
+                example: [F-Series]
+              poolBefore:
+                type: string
+                description: Legacy formatted parent variance. Use poolBeforeValue for calculations.
+              poolAfter:
+                type: string
+                description: Legacy formatted contributor variance. Use poolAfterValue for calculations.
+              concentrationPct:
+                type: string
+                description: Legacy formatted concentration percentage. Use concentrationPctValue for calculations.
+              restChangePct:
+                type: string
+                description: Legacy formatted remaining-contributor percentage.
+              restStatus:
+                type: string
+                description: Legacy remaining-contributor classification.
+              poolBeforeValue:
+                type: number
+                format: double
+                description: Raw parent variance before this contribution stage.
+                example: 700.58
+              poolAfterValue:
+                type: number
+                format: double
+                description: Raw contributor variance after this contribution stage.
+                example: 397.00
+              concentrationPctValue:
+                type: number
+                format: double
+                description: Raw contributor share of its parent variance as a ratio.
+                example: 0.567
+              restChangePctValue:
+                type: number
+                format: double
+                description: Raw remaining-contributor percentage as a ratio.
+              observedValue:
+                type: number
+                format: double
+                description: Raw observed value for the contributor.
+                example: 600.00
+              expectedValue:
+                type: number
+                format: double
+                description: Raw expected or comparison value for the contributor.
+                example: 226.67
+              relativeVarianceValue:
+                type: number
+                format: double
+                description: Raw contributor relative variance as a ratio.
+                example: 1.65
+    KeyContributorRootCause:
+      type: object
+      properties:
+        contributors:
+          type: array
+          description: Members identifying the deepest KCA root cause.
+          items:
+            type: string
+          example: [F-Series, United States]
+        observed:
+          type: string
+          description: Legacy formatted observed root-cause value. Use observedValue for calculations.
+        expected:
+          type: string
+          description: Legacy formatted expected root-cause value. Use expectedValue for calculations.
+        changeRatio:
+          type: string
+          description: Legacy formatted observed-to-expected ratio. Use changeRatioValue for calculations.
+        absVariance:
+          type: string
+          description: Legacy formatted absolute variance. Use absVarianceValue for calculations.
+        shareOfTotal:
+          type: string
+          description: Legacy formatted share of total variance. Use shareOfTotalValue for calculations.
+        mape:
+          type: string
+          description: Display MAPE when available.
+        concentration:
+          type: string
+          description: Display concentration classification when available.
+        comparisonResult:
+          type: string
+          description: Display comparison result when available.
+        observedValue:
+          type: number
+          format: double
+          description: Raw observed root-cause value.
+          example: 600.00
+        expectedValue:
+          type: number
+          format: double
+          description: Raw expected root-cause value.
+          example: 226.67
+        absVarianceValue:
+          type: number
+          format: double
+          description: Raw root-cause absolute variance.
+          example: 373.33
+        shareOfTotalValue:
+          type: number
+          format: double
+          description: Raw root-cause share of total variance as a ratio.
+          example: 0.533
+        changeRatioValue:
+          type: number
+          format: double
+          description: Observed divided by expected for the root cause.
+          example: 2.65
+    KeyContributorContributionGraph:
+      type: object
+      description: Canonical chart data. Clients must use these numeric values rather than parsing display strings.
+      properties:
+        totalLabel:
+          type: string
+          description: Server-generated label for the graph total.
+          example: Total variance
+        totalValue:
+          type: number
+          format: double
+          description: Numeric total represented by the contribution graph.
+        stages:
+          type: array
+          description: Ordered contribution stages.
+          items:
+            $ref: '#/components/schemas/KeyContributorContributionStage'
+        nodes:
+          type: array
+          description: Contribution nodes across all stages.
+          items:
+            $ref: '#/components/schemas/KeyContributorContributionNode'
+        links:
+          type: array
+          description: Directed contribution relationships between graph nodes.
+          items:
+            $ref: '#/components/schemas/KeyContributorContributionLink'
+    KeyContributorContributionStage:
+      type: object
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+          description: Machine-readable stage label.
+        displayLabel:
+          type: string
+          description: Server-formatted stage label for display.
+        order:
+          type: integer
+          format: int32
+          description: Zero-based stage display order.
+    KeyContributorContributionNode:
+      type: object
+      properties:
+        id:
+          type: string
+        stageId:
+          type: string
+        parentId:
+          type: string
+        label:
+          type: string
+          description: Machine-readable node label.
+        displayLabel:
+          type: string
+          description: Server-formatted node label for display.
+        memberPath:
+          type: array
+          description: Ordered members represented by this node.
+          items:
+            type: string
+        role:
+          type: string
+          description: Node role in the contribution graph.
+        value:
+          type: number
+          format: double
+          description: Numeric value represented by this node.
+        concentrationPct:
+          type: number
+          format: double
+          description: Node concentration relative to its parent contribution.
+        parentContributionPct:
+          type: number
+          format: double
+          description: Node contribution as a ratio of its immediate parent contribution.
+        totalContributionPct:
+          type: number
+          format: double
+          description: Node contribution as a ratio of the total contribution.
+        observedValue:
+          type: number
+          format: double
+          description: Raw observed value for the node.
+        expectedValue:
+          type: number
+          format: double
+          description: Raw expected or comparison value for the node.
+        relativeVarianceValue:
+          type: number
+          format: double
+          description: Raw node relative variance as a ratio.
+    KeyContributorContributionLink:
+      type: object
+      properties:
+        sourceId:
+          type: string
+        targetId:
+          type: string
+        value:
+          type: number
+          format: double
+    KeyContributorPeriodVarianceComparison:
+      type: object
+      properties:
+        comparisonMetric:
+          type: string
+          description: Configured Period Variance comparison metric.
+          example: Previous Period
+        currentPeriod:
+          type: string
+          description: Current period evaluated by this comparison.
+          example: Aug FY24
+        comparisonPeriod:
+          type: string
+          description: Baseline period or range used by this comparison.
+          example: Jul FY24
+        observed:
+          type: string
+          description: Formatted current-period parent value.
+          example: '1200'
+        expected:
+          type: string
+          description: Formatted comparison-period parent value.
+          example: '1000'
+        variance:
+          type: string
+          description: Formatted current-period value minus comparison-period value.
+          example: '200'
+        relativeVariance:
+          type: string
+          description: Formatted variance relative to the comparison-period value.
+          example: '20%'
+        pattern:
+          type: string
+          description: KCA distribution classification for this comparison.
+          example: Concentrated
+        topContributorsList:
+          type: array
+          description: Ordered contributor stages for this comparison.
+          items:
+            $ref: '#/components/schemas/KeyContributorStage'
+        kcaDrillPaths:
+          type: array
+          description: Completed progressive KCA paths available for VDA decomposition selection.
+          items:
+            $ref: '#/components/schemas/KcaDrillPath'
+        rootCauseCell:
+          $ref: '#/components/schemas/KeyContributorRootCause'
+        contributionGraph:
+          $ref: '#/components/schemas/KeyContributorContributionGraph'
+    KcaDrillPath:
+      type: object
+      description: One persisted progressive KCA path.
+      properties:
+        level:
+          type: integer
+          format: int32
+          description: Zero-based KCA drill level.
+          example: 1
+        members:
+          type: array
+          description: Ordered member path at this drill level.
+          items:
+            type: string
+          example: [USA, F-Series]
+        displayPath:
+          type: string
+          description: Server-generated display representation of the member path.
+          example: USA > F-Series
+        stopConditionReached:
+          type: boolean
+          description: Whether KCA stopped drilling after this path.
+          example: true
+    KeyContributorNarrative:
+      type: object
+      description: Reusable title, context, evidence, contributor, and conclusion segments. The explanatory body has a deterministic fallback and may be replaced by validated GenAI plain-text segments. Clients may style and stitch fields but must not alter text or recalculate values.
+      properties:
+        source:
+          type: string
+          enum: [notRequested, generated, unavailable]
+          description: Identifies whether GenAI was not requested, generated replacement body segments, or was unavailable. Deterministic fallback segments remain present for all three values.
+          example: generated
+        title:
+          type: string
+          description: Analysis title.
+          example: Key Contributor Analysis
+        subtitle:
+          type: string
+          description: Pattern and root-cause subtitle.
+          example: 'Concentrated pattern · Root cause: F-Series × United States'
+        headline:
+          type: string
+          description: Primary deterministic KCA finding.
+          example: 'The Nov-2024 spike traces to F-Series in United States — +373.33 of +700.58 units (53.3%)'
+        metadata:
+          type: array
+          description: Ordered metadata labels and values for a client header.
+          items:
+            type: object
+            properties:
+              label:
+                type: string
+                description: Metadata label.
+                example: Metric
+              value:
+                type: string
+                description: Metadata value with server-approved wording.
+                example: Units Sold
+        chartSubtitle:
+          type: string
+          description: Deterministic description of the contribution-flow hierarchy.
+          example: 'Breakdown: Product, then Entity within F-Series (Nov-2024 vs 2-year periodic average)'
+        heading:
+          type: string
+          description: Narrative section heading.
+          example: WHERE IT'S COMING FROM
+        paragraphs:
+          type: array
+          description: Ordered plain-text evidence paragraphs. Deterministic fallback text is always supplied and may be replaced by validated GenAI text when includeGenAiSummary is true.
+          items:
+            type: string
+        bullets:
+          type: array
+          description: Ordered plain-text contributor statements grouped in KCA dimension order. Deterministic fallback text is always supplied and may be replaced by validated GenAI text.
+          items:
+            type: string
+        conclusion:
+          type: string
+          description: Plain-text interpretation of the supplied KCA pattern. A deterministic fallback is always supplied and may be replaced by validated GenAI text.
+          example: 'This is a concentrated variance, not a broad-based movement.'
+    InsightAnalysisRequest:
+      description: Method-specific Insight Analysis request. Properties outside the selected request schema are rejected with HTTP 400.
+      oneOf:
+        - $ref: '#/components/schemas/KeyContributorInsightAnalysisRequest'
+        - $ref: '#/components/schemas/VarianceDecompositionInsightAnalysisRequest'
+      discriminator:
+        propertyName: insightAnalysisMethod
+        mapping:
+          KEY_CONTRIBUTOR_ANALYSIS: '#/components/schemas/KeyContributorInsightAnalysisRequest'
+          Key Contributor Analysis: '#/components/schemas/KeyContributorInsightAnalysisRequest'
+          VARIANCE_DECOMPOSITION_ANALYSIS: '#/components/schemas/VarianceDecompositionInsightAnalysisRequest'
+          Variance Decomposition Analysis: '#/components/schemas/VarianceDecompositionInsightAnalysisRequest'
+    KeyContributorInsightAnalysisRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - insightAnalysisMethod
+      properties:
+        insightAnalysisMethod:
+          type: string
+          enum: [KEY_CONTRIBUTOR_ANALYSIS, Key Contributor Analysis]
+          description: Selects Key Contributor Analysis. The human-readable value is accepted for backward compatibility.
+    VarianceDecompositionInsightAnalysisRequest:
+      description: |
+        Variance Decomposition Analysis request. The target account is derived from the persisted Insight and
+        cannot be supplied in this request. The relationship-specific schema determines required measures.
+      oneOf:
+        - $ref: '#/components/schemas/PvmVdaRequest'
+        - $ref: '#/components/schemas/MarginVdaRequest'
+        - $ref: '#/components/schemas/FxConstantCurrencyVdaRequest'
+      discriminator:
+        propertyName: relationshipType
+        mapping:
+          Price Volume Mix: '#/components/schemas/PvmVdaRequest'
+          PVM: '#/components/schemas/PvmVdaRequest'
+          Margin: '#/components/schemas/MarginVdaRequest'
+          MARGIN: '#/components/schemas/MarginVdaRequest'
+          "FX/Constant currency": '#/components/schemas/FxConstantCurrencyVdaRequest'
+          FX_CONSTANT_CURRENCY: '#/components/schemas/FxConstantCurrencyVdaRequest'
+          FOREIGN_EXCHANGE: '#/components/schemas/FxConstantCurrencyVdaRequest'
+          foreignExchange: '#/components/schemas/FxConstantCurrencyVdaRequest'
+          "FX Constant currency": '#/components/schemas/FxConstantCurrencyVdaRequest'
+    InsightAnalysisResponse:
+      description: Successful Insight Analysis response. A method-specific summary or a localized message when KCA finds no key contributors is returned. When fields is supplied, it projects only documented properties inside the summary.
+      oneOf:
+        - $ref: '#/components/schemas/KeyContributorAnalysisResponse'
+        - $ref: '#/components/schemas/VdaResponse'
+        - $ref: '#/components/schemas/NoKeyContributorsResponse'
+    NoKeyContributorsResponse:
+      type: object
+      description: Informational HTTP 200 response when KCA stops because no key contributors were found.
+      required: [details]
+      properties:
+        details:
+          type: string
+          description: Message resolved using the requesting session's locale.
+          example: No Key Contributors are found for this Insight
+    PvmVdaRequest:
+      type: object
+      additionalProperties: false
+      description: |
+        Price-Volume-Mix request. relationshipType is mandatory. At least one of volume or price is mandatory;
+        supplying both produces the most complete decomposition.
+      required:
+        - insightAnalysisMethod
+        - relationshipType
+      anyOf:
+        - required: [volume]
+        - required: [price]
+      properties:
+        insightAnalysisMethod:
+          type: string
+          enum: [VARIANCE_DECOMPOSITION_ANALYSIS, Variance Decomposition Analysis]
+          description: Selects Variance Decomposition Analysis. The human-readable value is accepted for backward compatibility.
+        relationshipType:
+          type: string
+          enum: [Price Volume Mix, PVM]
+          description: Selects Price-Volume-Mix analysis. PVM is accepted for backward compatibility.
+        volume:
+          $ref: '#/components/schemas/VdaVolumeMember'
+        price:
+          $ref: '#/components/schemas/VdaPriceMember'
+        decomposition:
+          $ref: '#/components/schemas/VdaDecompositionPath'
+    FxConstantCurrencyVdaRequest:
+      type: object
+      additionalProperties: false
+      description: |
+        FX constant-currency request. relationshipType and fx are mandatory. At least one of volume or price
+        is mandatory; both may be supplied.
+      required:
+        - insightAnalysisMethod
+        - relationshipType
+        - fx
+      anyOf:
+        - required: [volume]
+        - required: [price]
+      properties:
+        insightAnalysisMethod:
+          type: string
+          enum: [VARIANCE_DECOMPOSITION_ANALYSIS, Variance Decomposition Analysis]
+          description: Selects Variance Decomposition Analysis. The human-readable value is accepted for backward compatibility.
+        relationshipType:
+          type: string
+          enum: ["FX/Constant currency", FX_CONSTANT_CURRENCY, FOREIGN_EXCHANGE, foreignExchange, "FX Constant currency"]
+          description: Selects FX constant-currency analysis. Enum and legacy FX aliases are accepted for backward compatibility.
+        fx:
+          $ref: '#/components/schemas/VdaFxMember'
+        volume:
+          $ref: '#/components/schemas/VdaVolumeMember'
+        price:
+          $ref: '#/components/schemas/VdaPriceMember'
+        decomposition:
+          $ref: '#/components/schemas/VdaDecompositionPath'
+    MarginVdaRequest:
+      type: object
+      additionalProperties: false
+      description: |
+        Margin request. relationshipType and totalCost are mandatory. At least two of volume, price, and
+        grossRevenue are mandatory.
+      required:
+        - insightAnalysisMethod
+        - relationshipType
+        - totalCost
+      anyOf:
+        - required: [volume, price]
+        - required: [volume, grossRevenue]
+        - required: [price, grossRevenue]
+      properties:
+        insightAnalysisMethod:
+          type: string
+          enum: [VARIANCE_DECOMPOSITION_ANALYSIS, Variance Decomposition Analysis]
+          description: Selects Variance Decomposition Analysis. The human-readable value is accepted for backward compatibility.
+        relationshipType:
+          type: string
+          enum: [Margin, MARGIN]
+          description: Selects gross-margin decomposition. MARGIN is accepted for backward compatibility.
+        volume:
+          $ref: '#/components/schemas/VdaVolumeMember'
+        totalCost:
+          $ref: '#/components/schemas/VdaTotalCostMember'
+        price:
+          $ref: '#/components/schemas/VdaPriceMember'
+        grossRevenue:
+          $ref: '#/components/schemas/VdaGrossRevenueMember'
+        decomposition:
+          $ref: '#/components/schemas/VdaDecompositionPath'
+    VdaDecompositionPath:
+      type: string
+      minLength: 1
+      description: A displayPath returned by the persisted Key Contributor Analysis that selects one decomposition scope.
+      example: F-Series -> USA
+    VdaVolumeMember:
+      type: string
+      minLength: 1
+      description: Canonical Account member name or alias representing units or volume.
+      example: Units Sold
+    VdaPriceMember:
+      type: string
+      minLength: 1
+      description: Canonical Account member name or alias representing price or rate.
+      example: Selling Price USD
+    VdaFxMember:
+      type: string
+      minLength: 1
+      description: Canonical Account member name or alias representing an FX rate.
+      example: FX Rates Average
+    VdaTotalCostMember:
+      type: string
+      minLength: 1
+      description: Canonical Account member name or alias representing total cost.
+      example: Total COGS USD
+    VdaGrossRevenueMember:
+      type: string
+      minLength: 1
+      description: Canonical Account member name or alias representing gross revenue.
+      example: Gross Revenue USD
+    VdaResponse:
+      type: object
+      description: Successful Variance Decomposition Analysis response for the selected relationship type.
+      required:
+        - vdaAnalysisSummary
+      properties:
+        vdaAnalysisSummary:
+          $ref: '#/components/schemas/VdaAnalysisSummary'
+    VdaAnalysisSummary:
+      type: object
+      required:
+        - decompositionForm
+        - decompositions
+      properties:
+        decompositionForm:
+          type: string
+          enum: [Price Volume Mix, Margin, FX/Constant currency]
+          description: "Decomposition model applied to each persisted KCA scope: Price Volume Mix for PVM, Margin for Margin, or  FX/Constant currency for FX/Constant currency."
+          example: Price Volume Mix
+        decompositions:
+          type: array
+          minItems: 1
+          description: One decomposition for each persisted KCA path or selected Insight scope.
+          items:
+            $ref: '#/components/schemas/VdaDecomposition'
+    VdaDecomposition:
+      type: object
+      description: Calculated result for one persisted KCA scope under the selected VDA relationship.
+      properties:
+        metric:
+          type: string
+          description: Account derived from the Insight for the selected decomposition.
+          example: Gross Revenue
+        currency:
+          type: string
+          description: Currency member in the analyzed cell when available.
+          example: USD
+        unitsLabel:
+          type: string
+          description: Canonicalized volume Account member.
+          example: Units Sold
+        cell:
+          type: object
+          additionalProperties:
+            type: string
+          description: Dimension-to-member mapping for the analyzed scope.
+          example: { Product: All Product, Entity: USA }
+        level:
+          type: string
+          enum: [leaf, parent]
+          description: Whether the result applies to a leaf member or an aggregated parent scope.
+          example: leaf
+        children:
+          type: array
+          description: Child members included in a parent-scope decomposition. Omitted for leaf results.
+          items:
+            type: string
+        comparisonType:
+          type: string
+          description: Observed-versus-comparison relationship used for the calculation.
+          example: forecast
+        analysisPeriod:
+          $ref: '#/components/schemas/VdaAnalysisPeriod'
+        totals:
+          $ref: '#/components/schemas/VdaTotals'
+        effects:
+          type: array
+          description: Ordered relationship-specific effects that reconcile to the reported variance.
+          items:
+            $ref: '#/components/schemas/VdaEffect'
+        perChild:
+          type: array
+          description: Child-level contributions for a parent-scope decomposition. Omitted for leaf results.
+          items:
+            $ref: '#/components/schemas/VdaChildContribution'
+        reconciliation:
+          $ref: '#/components/schemas/VdaReconciliation'
+        pattern:
+          type: string
+          description: Deterministic classification of the effect pattern.
+          example: volume-dominated
+        chartData:
+          $ref: '#/components/schemas/VdaChartData'
+        narrative:
+          $ref: '#/components/schemas/VdaNarrative'
+        dataCompleteness:
+          $ref: '#/components/schemas/VdaDataCompleteness'
+    VdaNarrative:
+      type: object
+      description: Render-ready, server-authored presentation of a calculated VDA decomposition.
+      required: [decomposition, pattern, title, sub-title, heading, context, effects, businessConclusion, fpaImplication]
+      properties:
+        decomposition:
+          type: string
+          description: Business slice represented by the decomposition.
+        pattern:
+          type: string
+          description: Deterministic decomposition pattern.
+        title:
+          type: string
+          description: One-sentence variance headline.
+        sub-title:
+          type: string
+          description: Decomposition formula, comparison period, and total variance.
+        heading:
+          type: string
+          enum: [WHAT DROVE THE VARIANCE]
+        context:
+          type: string
+          description: Observed-versus-comparison context.
+        effects:
+          type: array
+          description: Ordered explanatory sections for the calculated effects.
+          items:
+            $ref: '#/components/schemas/VdaNarrativeEffectSummary'
+        businessConclusion:
+          type: string
+        fpaImplication:
+          type: string
+    VdaNarrativeEffectSummary:
+      type: object
+      required: [effect, contribution, description]
+      properties:
+        effect:
+          type: string
+        contribution:
+          type: string
+          enum: [Primary, Material, Immaterial]
+        description:
+          type: string
+    VdaTotals:
+      type: object
+      properties:
+        observed:
+          type: number
+          format: double
+          description: Observed value for the selected decomposition.
+          example: 1200000
+        comparison:
+          type: number
+          format: double
+          description: Comparison value for the selected decomposition.
+          example: 1000000
+        variance:
+          type: number
+          format: double
+          description: Observed value minus comparison value.
+          example: 200000
+        variancePct:
+          type: number
+          format: double
+          description: Variance divided by the comparison value.
+          example: 0.2
+    VdaEffect:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Effect name in the selected decomposition model.
+          example: Volume
+        value:
+          type: number
+          format: double
+          description: Contribution of this effect to the reported variance.
+          example: 150000
+        share:
+          type: number
+          format: double
+          description: Effect contribution divided by total variance.
+          example: 0.75
+        grossShare:
+          type: number
+          format: double
+          description: Absolute effect contribution divided by the sum of absolute effect contributions.
+          example: 0.6
+        signRelativeToVariance:
+          type: string
+          enum: [same, opposite]
+          description: Whether the effect has the same sign as the total variance.
+          example: same
+    VdaAnalysisPeriod:
+      type: object
+      description: Planning periods included in the decomposition.
+      properties:
+        start:
+          type: string
+          description: First period included in the analysis range.
+          example: Jan-24
+        end:
+          type: string
+          description: Last period included in the analysis range.
+          example: Dec-24
+        granularity:
+          type: string
+          description: Planning time granularity used for the analysis.
+          example: Month
+        anomalyPeriod:
+          type: string
+          description: Observed anomaly period when the Insight is anomaly based.
+          example: Dec-24
+    VdaChildContribution:
+      type: object
+      description: Contribution and share metrics for one child in a parent-scope decomposition.
+      properties:
+        member:
+          type: string
+          description: Child member name.
+          example: Product A
+        rateContribution:
+          type: number
+          format: double
+          description: Revenue rate contribution for the child.
+        priceContribution:
+          type: number
+          format: double
+          description: Margin price contribution for the child.
+        costContribution:
+          type: number
+          format: double
+          description: Margin cost contribution for the child.
+        shareActual:
+          type: number
+          format: double
+          description: Child share of observed units.
+        shareComparison:
+          type: number
+          format: double
+          description: Child share of comparison units.
+        shareDeltaPp:
+          type: number
+          format: double
+          description: Difference between observed and comparison shares in percentage points.
+        mixContribution:
+          type: number
+          format: double
+          description: Mix contribution for the child.
+        fxContribution:
+          type: number
+          format: double
+          description: Foreign exchange contribution for the child.
+    VdaReconciliation:
+      type: object
+      description: Reconciliation of the reported variance to the sum of effects.
+      properties:
+        sumOfEffects:
+          type: number
+          format: double
+          description: Sum of the reported effect values.
+        variance:
+          type: number
+          format: double
+          description: Reported total variance.
+        residual:
+          type: number
+          format: double
+          description: Sum of effects minus reported variance.
+        withinTolerance:
+          type: boolean
+          description: Whether the reconciliation residual is within the applied tolerance.
+        toleranceUsed:
+          type: number
+          format: double
+          description: Absolute tolerance used to evaluate the residual.
+    VdaChartData:
+      type: object
+      description: Chart-neutral contribution data supporting category and waterfall presentations.
+      properties:
+        schema:
+          type: string
+          description: Versioned chart data format identifier.
+          example: vda-contribution-v1
+        valueUnit:
+          type: string
+          description: Currency or other unit for chart point values.
+          example: USD
+        points:
+          type: array
+          description: Ordered totals and contribution points.
+          items:
+            $ref: '#/components/schemas/VdaChartPoint'
+        relationships:
+          type: array
+          description: Directed relationships between chart points.
+          items:
+            $ref: '#/components/schemas/VdaChartRelationship'
+    VdaChartPoint:
+      type: object
+      description: One total or effect point in chart-neutral contribution data.
+      properties:
+        id:
+          type: string
+          description: Point identifier referenced by chart relationships.
+          example: effect-0
+        label:
+          type: string
+          description: Display label for the point.
+          example: Volume
+        role:
+          type: string
+          enum: [comparison, effect, observed]
+          description: Point role in the contribution sequence.
+        value:
+          type: number
+          format: double
+          description: Point value in the chart value unit.
+        share:
+          type: number
+          format: double
+          description: Effect contribution divided by total variance when the point is an effect.
+        grossShare:
+          type: number
+          format: double
+          description: Absolute effect contribution divided by the sum of absolute effects when the point is an effect.
+        direction:
+          type: string
+          enum: [increase, decrease, neutral]
+          description: Direction of the effect value.
+        signRelativeToVariance:
+          type: string
+          enum: [same, opposite]
+          description: Whether the effect has the same sign as total variance.
+        cumulativeStart:
+          type: number
+          format: double
+          description: Value before applying the point in a waterfall presentation.
+        cumulativeEnd:
+          type: number
+          format: double
+          description: Value after applying the point in a waterfall presentation.
+    VdaChartRelationship:
+      type: object
+      description: Directed relationship between two chart point identifiers.
+      properties:
+        from:
+          type: string
+          description: Source chart point identifier.
+        to:
+          type: string
+          description: Target chart point identifier.
+        type:
+          type: string
+          description: Relationship type used to order or connect chart points.
+          example: contribution
+    VdaDataCompleteness:
+      type: object
+      description: Completeness information for data included in the decomposition.
+      properties:
+        periodsTotal:
+          type: integer
+          format: int32
+          description: Number of candidate periods evaluated.
+        periodsExcluded:
+          type: integer
+          format: int32
+          description: Number of candidate periods excluded from the calculation.
+        exclusionReasons:
+          type: array
+          description: Reasons that periods were excluded.
+          items:
+            type: string
+        childDataGaps:
+          type: array
+          description: Child members lacking complete data for the decomposition.
+          items:
+            type: string
+    InsightCollectionResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Insight'
+          description: Insight items in the current page.
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+        totalResults:
+          type: integer
+          format: int32
+          description: Total number of matching insights before paging.
+        hasMore:
+          type: boolean
+          description: Indicates whether more matching insights are available after the current page.
+    InsightSummaryResponse:
+      type: object
+      properties:
+        summary:
+          type: string
+          description: Generated insight summary text. The field may be omitted or null when no matching insights are available.
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+    Insight:
+      type: object
+      description: Insight returned by the Planning IPM insights service.
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: External UUID of the Insight.
+        type:
+          type: string
+          enum:
+            - Forecast Variance & Bias
+            - Prediction
+            - Anomaly
+            - Period Movement Variance
+          description: Insight type returned in the response payload.
+        name:
+          type: string
+        description:
+          type: string
+          description: Full persisted AI summary for SUMMARY insight records; otherwise the insight narrative.
+        aiSummary:
+          type: string
+          description: Full persisted AI-generated summary for the insight.
+          example: "Revenue reached <b>$99M</b> in Dec FY25."
+        shortSummary:
+          type: string
+          description: Persisted concise form of the insight's AI summary.
+          example: "Revenue reached $99M in Dec FY25."
+        severity:
+          type: string
+        impact:
+          type: string
+        status:
+          type: string
+          enum: [Open, Closed, System Closed]
+          description: Current insight status.
+          example: Open
+        ageDays:
+          type: integer
+          format: int32
+          minimum: 0
+          description: Age of the insight in whole days.
+          example: 7
+        accountName:
+          type: string
+          description: Display name of the forecast account.
+        sourceAccountName:
+          type: string
+          description: Display name of the source account.
+        planType:
+          type: string
+          description: Cube name.
+        priority:
+          type: string
+          enum: [High, Medium, Low]
+          description: Insight priority.
+        actualImpact:
+          type: string
+          description: Formatted absolute impact.
+        actualImpactValue:
+          type: number
+          format: double
+          description: Numeric absolute impact.
+        percentImpact:
+          type: string
+          description: Formatted percentage impact.
+        standardVariance:
+          type: string
+          description: Formatted standard variance.
+        outlierValue:
+          type: number
+          format: double
+          description: Detected outlier value for anomaly insights.
+        createdDate:
+          type: string
+          description: Display creation date and time formatted using the user's preferences. Legacy responses use yyyy-MM-dd. Do not parse this field for chronological comparisons.
+          example: '23/09/2025 9:31 AM'
+        createdTimestamp:
+          type: integer
+          format: int64
+          readOnly: true
+          description: Creation instant in milliseconds since the Unix epoch, independent of the user's date format and timezone. Omitted when the creation instant is unavailable.
+          example: 1758619860000
+        pov:
+          type: string
+          description: Display POV member names.
+        anomalyPeriod:
+          type: string
+          description: Period associated with an anomaly, when applicable.
+        percentageDiff:
+          type: string
+          description: Formatted difference between compared series.
+        percentageDiffFromAnomaly:
+          type: string
+          description: Formatted difference from the anomaly mean, when applicable.
+        currentPeriodLabel:
+          type: string
+          description: Current period label for movement variance.
+        comparisonPeriodLabel:
+          type: string
+          description: Comparison period label for movement variance.
+        varianceValue:
+          type: string
+          description: Display variance for movement variance.
+    Link:
+      type: object
+      properties:
+        rel:
+          type: string
+        href:
+          type: string
+        action:
+          type: string
+        data:
+          type: object
+          description: Request payload to submit when following POST links such as self, prev, or next.
+    ErrorResponse:
+      type: object
+      description: Shared Planning error representation; problem-detail fields are optional when not populated by the existing mapper.
+      properties:
+        details:
+          type: string
+          description: Legacy job-operation details where returned.
+        detail:
+          type: string
+          description: Safe localized explanation supplied by the Planning exception mapper.
+        status:
+          type: integer
+          format: int32
+          description: HTTP error status.
+        message:
+          type: string
+          description: Planning compatibility error message.
+        localizedMessage:
+          type: string
+          description: Localized compatibility error message when supplied.
+        type:
+          type: string
+          description: Problem type URI when supplied.
+        title:
+          type: string
+          description: Problem title when supplied.
+        instance:
+          type: string
+          description: Problem instance URI when supplied.
+        o:errorCode:
+          type: string
+          description: Oracle error code when supplied.
+        o:errorPath:
+          type: string
+          description: Invalid field path when supplied.
+    InsightDetailResponse:
+      type: object
+      allOf:
+      - $ref: '#/components/schemas/InsightDetail'
+      description: Detailed Insight representation returned by the Insight analyzer service.
+      required:
+      - id
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: External UUID of the Insight.
+        objectType:
+          type: string
+          description: Object type. The value is Insights.
+        name:
+          type: string
+          description: Insight name.
+        created:
+          type: string
+          description: Display-formatted time at which the Insight was created.
+        operations:
+          type: array
+          items:
+            type: string
+          description: Operations available to the current user for this Insight.
+
+    InsightDetail:
+      type: object
+      description: Detailed Planning Insight, including the grid definition used by its analyzer data slice.
+      properties:
+        signal:
+          type: boolean
+          readOnly: true
+          description: True for a Forecast Signal or Signal Summary; false for Insights and summaries that are not signal records.
+          example: false
+        description:
+          type: string
+          description: Display description of the Insight.
+        insightDesc:
+          type: string
+          description: Human-readable Insight description.
+        insightType:
+          type: string
+          description: Insight type.
+        insightStatus:
+          type: string
+          description: Current Insight status.
+        percImpact:
+          type: number
+          format: double
+          description: Percentage impact of the Insight.
+        dollarImpact:
+          type: number
+          format: double
+          description: Currency impact of the Insight.
+        pov:
+          type: string
+          description: Point of view displayed for the Insight.
+        cubeName:
+          type: string
+          description: Cube associated with the Insight.
+        dataSlice:
+          $ref: '#/components/schemas/InsightDataSlice'
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+          description: Links for this singular Insight resource, including self and canonical links.
+        sliceTypes:
+          type: array
+          items:
+            type: string
+          description: Types of Planning data slices used by the Insight.
+        acctName:
+          type: string
+          description: Account analyzed by the Insight.
+        srcAcctName:
+          type: string
+          description: Source account used by forecast-variance or prediction Insights.
+        insightAction:
+          type: integer
+          format: int32
+          description: Current action state of the Insight.
+        displayPercImpact:
+          type: string
+          description: Display-formatted percentage impact.
+        displayDollarImpact:
+          type: string
+          description: Display-formatted currency impact.
+        comments:
+          type: array
+          items:
+            $ref: '#/components/schemas/InsightComment'
+          description: Comments associated with the Insight.
+        priority:
+          type: string
+          description: Priority assigned to the Insight.
+        commentCount:
+          type: integer
+          format: int32
+          description: Number of user comments associated with the Insight.
+        outlierVal:
+          type: number
+          format: double
+          description: Observed outlier value for anomaly Insights.
+        anomalyPoint:
+          type: string
+          description: Period at which an anomaly was detected.
+        comparision:
+          type: string
+          description: Direction of the Insight comparison.
+        userPrefVals:
+          type: object
+          additionalProperties: true
+          description: User display preferences used to format Insight values.
+        currentUser:
+          type: string
+          description: User viewing the Insight.
+        userImage:
+          type: string
+          nullable: true
+          description: Image associated with the current user when available.
+        displaySeries1Mean:
+          type: string
+          description: Display-formatted mean of the first data series.
+        series1Mean:
+          type: number
+          format: double
+          description: Mean of the first data series.
+        pipCubeName:
+          type: string
+          description: Prediction cube used for historical actual data when applicable.
+        standardVariance:
+          type: number
+          format: double
+          description: Standard variance calculated for the Insight.
+        displayStandardVariance:
+          type: string
+          description: Display-formatted standard variance.
+        deviationMetricName:
+          type: string
+          description: Name of the deviation metric used for the Insight.
+        deviationMetricValue:
+          type: string
+          description: Display-formatted deviation metric value.
+        deviationThresholdValue:
+          type: string
+          description: Display-formatted deviation threshold.
+        historicalVariance:
+          type: boolean
+          description: Whether the Insight compares historical variance.
+        biasMetricName:
+          type: string
+          description: Name of the bias metric used for the Insight.
+        biasThresholdValue:
+          type: string
+          description: Display-formatted bias threshold.
+        biasMetricValue:
+          type: string
+          description: Display-formatted bias metric value.
+        bias:
+          type: integer
+          format: int32
+          description: Bias classification of the Insight.
+        anomalyMethodName:
+          type: string
+          description: Anomaly detection method used for the Insight.
+        anomalyScore:
+          type: string
+          description: Display-formatted anomaly score.
+        anomalyThresholdValue:
+          type: string
+          description: Display-formatted anomaly threshold.
+        absoluteMeanDeviation:
+          type: string
+          description: Display-formatted absolute mean deviation.
+        isParentPeriodPresent:
+          type: boolean
+          description: Whether the analyzed period has a parent period.
+        currencySymbol:
+          type: string
+          description: Currency symbol used for display values.
+        meanDiffFromAnomaly:
+          type: string
+          description: Difference between the mean and anomaly value.
+        riskThreshold:
+          type: string
+          description: Display-formatted prediction risk threshold.
+        riskMetricValue:
+          type: string
+          description: Display-formatted prediction risk metric value.
+        dataType:
+          type: integer
+          format: int32
+          description: Planning data type used for Insight values.
+        lastAddedCommentSequence:
+          type: integer
+          format: int32
+          description: Sequence number of the last added comment.
+        tags:
+          type: array
+          items:
+            type: string
+          description: Tags associated with the Insight comments.
+        genAIFeedback:
+          type: boolean
+          nullable: true
+          description: Whether generated-AI feedback is enabled.
+        insightSummaryType:
+          type: integer
+          format: int32
+          description: Summary type for generated multi-Insight summaries.
+        displayCurrentPeriodValue:
+          type: string
+          description: Display-formatted value for the current movement-variance period.
+        currentPeriodLabel:
+          type: string
+          description: Label for the current movement-variance period.
+        movementVarDetails:
+          type: string
+          description: Movement-variance details for the Insight.
+        comparisonTypes:
+          type: array
+          items:
+            type: string
+          description: Names of movement-variance comparison types.
+        comparisonVariances:
+          type: array
+          items:
+            type: string
+          description: Movement-variance values for each comparison type.
+        comparisonThresholds:
+          type: array
+          items:
+            type: string
+          description: Thresholds for each movement-variance comparison type.
+        comparisonImpacts:
+          type: array
+          items:
+            type: string
+          description: Impacts for each movement-variance comparison type.
+        customPeriods:
+          type: integer
+          format: int32
+          description: Number of custom periods used by the Insight.
+        periodsPerYear:
+          type: integer
+          format: int32
+          description: Number of periods in the Planning year.
+
+    InsightDataSlice:
+      type: object
+      description: Analyzer data-slice settings for the Insight.
+      properties:
+        exportPlanningData:
+          type: boolean
+          description: Whether Planning data is exported for the slice.
+        formatPercentageAsPercent:
+          type: boolean
+          description: Whether percentage values are formatted as percentages.
+        gridDefinition:
+          $ref: '#/components/schemas/InsightGridDefinition'
+
+    InsightGridDefinition:
+      type: object
+      description: Point of view, row, and column selections for the Insight data slice.
+      properties:
+        pov:
+          $ref: '#/components/schemas/InsightGridSegment'
+        rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/InsightGridSegment'
+          description: Row-axis segments.
+        columns:
+          type: array
+          items:
+            $ref: '#/components/schemas/InsightGridSegment'
+          description: Column-axis segments.
+
+    InsightGridSegment:
+      type: object
+      description: Dimension selections and aliases for one grid segment.
+      properties:
+        dimensions:
+          type: array
+          items:
+            type: string
+          description: Dimension names in this segment.
+        members:
+          type: array
+          items:
+            type: array
+            items:
+              type: string
+          description: Canonical member names aligned to dimensions.
+        aliases:
+          type: array
+          items:
+            type: array
+            items:
+              type: string
+          description: Default-table member aliases aligned to dimensions and members. Entries are null when an alias is unavailable.
+
+    InsightComment:
+      type: object
+      description: User or system comment associated with an Insight.
+      properties:
+        details:
+          type: string
+          description: Comment text.
+        createdBy:
+          type: string
+          description: User who created the comment.
+        created:
+          type: string
+          description: Display-formatted comment creation time.
+        userImage:
+          type: string
+          nullable: true
+          description: Image associated with the comment author when available.
+        sequence:
+          type: integer
+          format: int32
+          description: Comment sequence number.
+        tags:
+          type: array
+          items:
+            type: string
+          description: Tags extracted from the comment.
+        createdUserName:
+          type: string
+          description: Display name of the comment author.

@@ -1,0 +1,1129 @@
+openapi: 3.0.1
+info:
+  title: Oracle EPM PBCS Dimensions API
+  version: "1.4.0"
+  description: |
+    Returns and manages dimension metadata for Oracle EPM PBCS.
+    - Current v3 resource exposes create and list operations on the plan-type collection resource
+    - Current v3 resource exposes create operations on the application-level collection resource
+    - Read and update operations on a single dimension are documented in the companion dimension API file
+    - A delete-dimension endpoint is not currently exposed by `ApplicationsResourceV3`
+    - Supports paging through `offset` and `limit`
+    - Supports MongoDB-style filtering through `q`
+    - Supports field filtering through `fields`
+    - Supports alias-table aware lookup through `aliasTableName`
+servers:
+  - url: https://<server>:<port>/HyperionPlanning/rest/v3
+paths:
+  /applications/{appname}/plantypes/{plantype}/dimensions:
+    get:
+      summary: List dimensions for an application plan type
+      description: |
+        Returns dimension objects for the specified application and plan type.
+
+        This documents `ApplicationsResourceV3.getDimensions()`, which evaluates
+        the optional `q` filter first and then applies paging through `offset`
+        and `limit`. When `fields` is supplied, only the requested properties are
+        serialized.
+      parameters:
+        - name: appname
+          in: path
+          required: true
+          schema:
+            type: string
+            example: HP1
+          description: The short name of the PBCS application (e.g., HP1).
+        - name: plantype
+          in: path
+          required: true
+          schema:
+            type: string
+            example: Plan1
+          description: The plan type/cube name (e.g., Plan1).
+        - name: q
+          in: query
+          description: >
+            MongoDB-style JSON filter used by the server-side query engine.
+            Example: `{"dimType":{"$in":["Account","Entity"]}}`
+          schema:
+            type: string
+            example: '{"dimType":{"$in":["Account","Entity"]}}'
+        - name: offset
+          in: query
+          description: Result set offset for paging (zero-based; default 0).
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+            example: 0
+        - name: limit
+          in: query
+          description: Maximum number of results to return (default 25).
+          schema:
+            type: integer
+            minimum: 1
+            default: 25
+            example: 25
+        - name: fields
+          in: query
+          description: Comma-separated list of dimension fields to include, for example `id,name,dimType,usedIn`.
+          schema:
+            type: string
+            example: id,name,dimType,usedIn
+        - name: aliasTableName
+          in: query
+          description: Alias table used for dimension lookup and for alias-based fields in the response.
+          schema:
+            type: string
+            example: Default
+
+      responses:
+        '200':
+          description: The list of dimension objects for the requested plan type.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    description: The array of dimension objects.
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        links:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              rel:
+                                type: string
+                              href:
+                                type: string
+                              action:
+                                type: string
+                          example:
+                            - rel: self
+                              href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions/Account"
+                              action: GET
+                        level:
+                          type: integer
+                          example: 2
+                        usedIn:
+                          type: array
+                          items: { type: string }
+                          example: ["Plan1", "Plan2", "Plan3", "HP1_ASO"]
+                        valid:
+                          type: boolean
+                          example: true
+                        invalidDueToValidIntersection:
+                          type: boolean
+                          example: false
+                        path:
+                          type: string
+                          example: "/Account"
+                        displayPath:
+                          type: string
+                          example: "/Account"
+                        aliasPath:
+                          type: string
+                          example: "/Account"
+                        alias:
+                          type: string
+                          example: "PeriodAlias"
+                        dimName:
+                          type: string
+                          example: "Account"
+                        enforceSecurity:
+                          type: boolean
+                          example: true
+                        dimType:
+                          type: string
+                          example: "Account"
+                        density:
+                          type: string
+                          example: "Dense"
+                        generation:
+                          type: integer
+                          example: 1
+                        evaluationOrder:
+                          type: integer
+                          example: 0
+                        objectTypeId:
+                          type: integer
+                          example: 2
+                        objectType:
+                          type: string
+                          example: "Dimension"
+                        name:
+                          type: string
+                          example: "Account"
+                        id:
+                          type: string
+                          format: uuid
+                          example: "013c647f-8570-4637-9644-bb8cb88e1a81"
+                  links:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        rel:
+                          type: string
+                        href:
+                          type: string
+                        action:
+                          type: string
+                    example:
+                      - rel: self
+                        href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions"
+                        action: GET
+                  totalResults:
+                    type: integer
+                    example: 11
+                  hasMore:
+                    type: boolean
+                    example: false
+              examples:
+                example-full:
+                  summary: Full dimension response
+                  value:
+                    items:
+                      - links:
+                          - rel: self
+                            href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions/Account"
+                            action: GET
+                        level: 2
+                        usedIn: [Plan1, Plan2, Plan3, HP1_ASO]
+                        valid: true
+                        invalidDueToValidIntersection: false
+                        path: "/Account"
+                        displayPath: "/Account"
+                        aliasPath: "/Account"
+                        dimName: "Account"
+                        enforceSecurity: true
+                        dimType: "Account"
+                        density: "Dense"
+                        generation: 1
+                        evaluationOrder: 0
+                        objectTypeId: 2
+                        objectType: "Dimension"
+                        name: "Account"
+                        id: "013c647f-8570-4637-9644-bb8cb88e1a81"
+                      - links:
+                          - rel: self
+                            href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions/Period"
+                            action: GET
+                        level: 3
+                        usedIn: [Plan1, Plan2, Plan3, HP1_ASO]
+                        valid: true
+                        invalidDueToValidIntersection: false
+                        path: "/Period"
+                        displayPath: "/Period"
+                        aliasPath: "/PeriodAlias"
+                        alias: "PeriodAlias"
+                        dimName: "Period"
+                        enforceSecurity: false
+                        dimType: "Period"
+                        density: "Dense"
+                        generation: 1
+                        evaluationOrder: 0
+                        objectTypeId: 2
+                        objectType: "Dimension"
+                        name: "Period"
+                        id: "7319a1b8-b0de-4e46-aef7-4dc00c297a8e"
+                      - links:
+                          - rel: self
+                            href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions/Years"
+                            action: GET
+                        level: 1
+                        usedIn: [Plan1, Plan2, Plan3, HP1_ASO]
+                        valid: true
+                        invalidDueToValidIntersection: false
+                        path: "/Years"
+                        displayPath: "/Years"
+                        aliasPath: "/Years"
+                        dimName: "Years"
+                        enforceSecurity: false
+                        dimType: "Year"
+                        density: "Sparse"
+                        generation: 1
+                        evaluationOrder: 0
+                        objectTypeId: 2
+                        objectType: "Dimension"
+                        name: "Years"
+                        id: "4668b11c-b1ce-4072-a99d-f12a0275638b"
+                      - links:
+                          - rel: self
+                            href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions/Scenario"
+                            action: GET
+                        level: 1
+                        usedIn: [Plan1, Plan2, Plan3, HP1_ASO]
+                        valid: true
+                        invalidDueToValidIntersection: false
+                        path: "/Scenario"
+                        displayPath: "/Scenario"
+                        aliasPath: "/Scenario"
+                        dimName: "Scenario"
+                        enforceSecurity: true
+                        dimType: "Scenario"
+                        density: "Sparse"
+                        generation: 1
+                        evaluationOrder: 0
+                        objectTypeId: 2
+                        objectType: "Dimension"
+                        name: "Scenario"
+                        id: "f226d226-a387-4289-b23e-a3824fd813c9"
+                      - links:
+                          - rel: self
+                            href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions/Version"
+                            action: GET
+                        level: 1
+                        usedIn: [Plan1, Plan2, Plan3, HP1_ASO]
+                        valid: true
+                        invalidDueToValidIntersection: false
+                        path: "/Version"
+                        displayPath: "/Version"
+                        aliasPath: "/Version"
+                        dimName: "Version"
+                        enforceSecurity: true
+                        dimType: "Version"
+                        density: "Sparse"
+                        generation: 1
+                        evaluationOrder: 0
+                        objectTypeId: 2
+                        objectType: "Dimension"
+                        name: "Version"
+                        id: "4d3f46aa-370d-44a9-a651-e8d54a3b2766"
+                      - links:
+                          - rel: self
+                            href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions/Currency"
+                            action: GET
+                        level: 2
+                        usedIn: [Plan1, Plan2, Plan3, HP1_ASO]
+                        valid: true
+                        invalidDueToValidIntersection: false
+                        path: "/Currency"
+                        displayPath: "/Currency"
+                        aliasPath: "/Currency"
+                        dimName: "Currency"
+                        enforceSecurity: false
+                        dimType: "Currency"
+                        density: "Sparse"
+                        generation: 1
+                        evaluationOrder: 0
+                        objectTypeId: 2
+                        objectType: "Dimension"
+                        name: "Currency"
+                        id: "d83fc98b-e223-4b5d-8fa9-500c3b02d901"
+                      - links:
+                          - rel: self
+                            href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions/Entity"
+                            action: GET
+                        level: 4
+                        usedIn: [Plan1, Plan2, Plan3, HP1_ASO]
+                        valid: true
+                        invalidDueToValidIntersection: false
+                        path: "/Entity"
+                        displayPath: "/Entity"
+                        aliasPath: "/Entity"
+                        dimName: "Entity"
+                        enforceSecurity: true
+                        dimType: "Entity"
+                        density: "Sparse"
+                        generation: 1
+                        evaluationOrder: 0
+                        objectTypeId: 2
+                        objectType: "Dimension"
+                        name: "Entity"
+                        id: "d5524cf3-12b1-4b9b-9624-0bc5663eb89f"
+                      - links:
+                          - rel: self
+                            href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions/Grades"
+                            action: GET
+                        level: 1
+                        usedIn: [Plan1, Plan3]
+                        valid: true
+                        invalidDueToValidIntersection: false
+                        path: "/Grades"
+                        displayPath: "/Grades"
+                        aliasPath: "/Grades"
+                        dimName: "Grades"
+                        enforceSecurity: false
+                        dimType: "Custom"
+                        density: "Sparse"
+                        generation: 1
+                        evaluationOrder: 0
+                        objectTypeId: 2
+                        objectType: "Dimension"
+                        name: "Grades"
+                        id: "2c48c64d-d887-4145-8d6e-707016b2a0c1"
+                      - links:
+                          - rel: self
+                            href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions/Size"
+                            action: GET
+                        level: 1
+                        usedIn: [Plan1, Plan2, Plan3, HP1_ASO]
+                        valid: true
+                        invalidDueToValidIntersection: false
+                        path: "/Size"
+                        displayPath: "/Size"
+                        aliasPath: "/Size"
+                        dimName: "Size"
+                        enforceSecurity: false
+                        dimType: "Attribute Dimension"
+                        density: "Sparse"
+                        generation: 1
+                        evaluationOrder: 0
+                        objectTypeId: 2
+                        objectType: "Dimension"
+                        name: "Size"
+                        id: "d9e25992-0d9b-4423-a9ca-24f3103f7dce"
+                      - links:
+                          - rel: self
+                            href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions/Color/s"
+                            action: GET
+                        level: 3
+                        usedIn: [Plan1, Plan2, Plan3, HP1_ASO]
+                        valid: true
+                        invalidDueToValidIntersection: false
+                        path: "/Color/s"
+                        displayPath: "/Color/s"
+                        aliasPath: "/Color/s"
+                        dimName: "Color/s"
+                        enforceSecurity: false
+                        dimType: "Attribute Dimension"
+                        density: "Sparse"
+                        generation: 1
+                        evaluationOrder: 0
+                        objectTypeId: 2
+                        objectType: "Dimension"
+                        name: "Color/s"
+                        id: "3d8310ac-d3a5-41d3-a2c7-73c9bf85b5fd"
+                      - links:
+                          - rel: self
+                            href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions/Mood"
+                            action: GET
+                        level: 1
+                        usedIn: [Plan1, Plan2, Plan3, HP1_ASO]
+                        valid: true
+                        invalidDueToValidIntersection: false
+                        path: "/Mood"
+                        displayPath: "/Mood"
+                        aliasPath: "/Mood"
+                        dimName: "Mood"
+                        enforceSecurity: false
+                        dimType: "Attribute Dimension"
+                        density: "Sparse"
+                        generation: 1
+                        evaluationOrder: 0
+                        objectTypeId: 2
+                        objectType: "Dimension"
+                        name: "Mood"
+                        id: "6caf4f83-7284-401e-9628-a02f8b28329b"
+                    links:
+                      - rel: self
+                        href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions"
+                        action: GET
+                    totalResults: 11
+                    hasMore: false
+                example filtered:
+                  summary: Filtered & paged dimension response
+                  value:
+                    items:
+                    - links:
+                        - rel: self
+                          href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/FINAPP/plantypes/Plan1/dimensions/Period"
+                          action: GET
+                      level: 3
+                      dimType: "Period"
+                      objectType: "Dimension"
+                      name: "Period"
+                      id: "bb31a315-d264-4e9a-a9da-9c58969ade16"
+                    - links:
+                        - rel: self
+                          href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/FINAPP/plantypes/Plan1/dimensions/Currency"
+                          action: GET
+                      level: 2
+                      dimType: "Currency"
+                      objectType: "Dimension"
+                      name: "Currency"
+                      id: "27e264ad-a18b-4864-af48-631feef6fe2f"
+                    links:
+                      - rel: self
+                        href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/FINAPP/plantypes/Plan1/dimensions?q=%7B%22objectType%22%3A%22DIMENSION%22%2C%22level%22%3A%7B%24gt%3A1%7D%2C%22dimType%22%3A%7B%24ne%3A%22Attribute%20Dimension%22%7D%7D&offset=1&limit=2&fields=id,name,level,dimType,objectType,links"
+                        action: GET
+                      - rel: prev
+                        href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/FINAPP/plantypes/Plan1/dimensions?q=%7B%22objectType%22%3A%22DIMENSION%22%2C%22level%22%3A%7B%24gt%3A1%7D%2C%22dimType%22%3A%7B%24ne%3A%22Attribute%20Dimension%22%7D%7D&fields=id,name,level,dimType,objectType,links&offset=0&limit=1"
+                        action: GET
+                      - rel: next
+                        href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/FINAPP/plantypes/Plan1/dimensions?q=%7B%22objectType%22%3A%22DIMENSION%22%2C%22level%22%3A%7B%24gt%3A1%7D%2C%22dimType%22%3A%7B%24ne%3A%22Attribute%20Dimension%22%7D%7D&fields=id,name,level,dimType,objectType,links&offset=3&limit=2"
+                        action: GET
+                    totalResults: 4
+                    hasMore: true    
+        '400':
+          description: Bad Request. Required parameters are missing or the request is malformed.
+        '401':
+          description: Unauthorized (missing or invalid credentials)
+        '404':
+          description: Not Found (application or plantype does not exist)
+        '500':
+          description: Internal Server Error. An unexpected server-side error occurred.
+      security:
+        - basicAuth: []
+    post:
+      summary: Create a dimension for an application plan type
+      description: |
+        Creates a dimension in the specified plan type.
+
+        This documents `ApplicationsResourceV3.createDimension()`. The request
+        body must include `name`. If `dimType` is omitted, the service creates a
+        custom dimension. For attribute dimensions, both `baseDimensionName` and
+        `attributeType` are required. Base dimension types are accepted when the
+        type does not already exist in the application.
+      parameters:
+        - name: appname
+          in: path
+          required: true
+          schema:
+            type: string
+            example: HP1
+          description: The short name of the PBCS application.
+        - name: plantype
+          in: path
+          required: true
+          schema:
+            type: string
+            example: Plan1
+          description: The target plan type/cube.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DimensionCreateOrUpdateRequest'
+            examples:
+              createCustomDimension:
+                summary: Create a custom sparse dimension
+                value:
+                  name: Grades
+                  dimType: CUSTOM
+                  description: Employee grade dimension
+                  density: Sparse
+                  evaluationOrder: 7
+                  enforceSecurity: false
+                  usedIn: [Plan1]
+              createBaseDimension:
+                summary: Create a base Entity dimension
+                value:
+                  name: Entity
+                  dimType: Entity
+                  description: Entity dimension
+                  density: Sparse
+                  evaluationOrder: 1
+                  enforceSecurity: true
+                  hierarchyType: None
+                  usedIn: [Plan1]
+              createAttributeDimension:
+                summary: Create an attribute dimension
+                value:
+                  name: Size
+                  dimType: ATTRIBUTE_DIMENSION
+                  description: Product size attribute dimension
+                  attributeType: Text
+                  baseDimensionName: Product
+      responses:
+        '201':
+          description: Dimension created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DimensionResource'
+              examples:
+                createdCustomDimension:
+                  summary: Created custom dimension
+                  value:
+                    links:
+                      - rel: self
+                        href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions/013c647f-8570-4637-9644-bb8cb88e1a81"
+                        action: GET
+                    level: 1
+                    usedIn: [Plan1]
+                    valid: true
+                    invalidDueToValidIntersection: false
+                    path: /Grades
+                    displayPath: /Grades
+                    aliasPath: /Grades
+                    dimName: Grades
+                    enforceSecurity: false
+                    dimType: Custom
+                    density: Sparse
+                    generation: 1
+                    evaluationOrder: 7
+                    objectTypeId: 2
+                    objectType: Dimension
+                    name: Grades
+                    id: 013c647f-8570-4637-9644-bb8cb88e1a81
+                createdAttributeDimension:
+                  summary: Created attribute dimension
+                  value:
+                    links:
+                      - rel: self
+                        href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions/d9e25992-0d9b-4423-a9ca-24f3103f7dce"
+                        action: GET
+                    level: 1
+                    usedIn: [Plan1]
+                    valid: true
+                    invalidDueToValidIntersection: false
+                    path: /Size
+                    displayPath: /Size
+                    aliasPath: /Size
+                    dimName: Size
+                    enforceSecurity: false
+                    dimType: Attribute Dimension
+                    attributeType: Text
+                    baseDimensionName: Product
+                    density: Sparse
+                    generation: 1
+                    evaluationOrder: 0
+                    objectTypeId: 2
+                    objectType: Dimension
+                    name: Size
+                    id: d9e25992-0d9b-4423-a9ca-24f3103f7dce
+        '400':
+          description: Invalid request payload.
+        '401':
+          description: Unauthorized. Authentication is required or failed.
+        '403':
+          description: Forbidden. The user must have the Planning administrator role.
+        '404':
+          description: Not found. The application or plan type does not exist.
+        '500':
+          description: Internal server error.
+  /applications/{appname}/dimensions:
+    post:
+      summary: Create a dimension at the application level
+      description: |
+        Creates a dimension without scoping the request path to a single plan type.
+
+        This documents `ApplicationsResourceV3.createDimension()`. The request
+        body must include `name`. If `dimType` is omitted, the service creates a
+        custom dimension. The optional `usedIn` array controls the plan types in
+        which the dimension participates. For attribute dimensions, the created
+        dimension follows the base dimension's plan-type participation.
+      parameters:
+        - name: appname
+          in: path
+          required: true
+          schema:
+            type: string
+            example: HP1
+          description: The short name of the PBCS application.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DimensionCreateOrUpdateRequest'
+            examples:
+              createCustomDimension:
+                summary: Create a custom dimension in multiple plan types
+                value:
+                  name: Grades
+                  dimType: CUSTOM
+                  description: Employee grade dimension
+                  density: Sparse
+                  evaluationOrder: 7
+                  enforceSecurity: false
+                  usedIn: [Plan1, Plan2]
+              createBaseDimension:
+                summary: Create a base Entity dimension
+                value:
+                  name: Entity
+                  dimType: Entity
+                  description: Entity dimension
+                  density: Sparse
+                  evaluationOrder: 1
+                  enforceSecurity: true
+                  hierarchyType: None
+                  usedIn: [Plan1, Plan2]
+              createAttributeDimension:
+                summary: Create an attribute dimension
+                value:
+                  name: Size
+                  dimType: ATTRIBUTE_DIMENSION
+                  description: Product size attribute dimension
+                  attributeType: Text
+                  baseDimensionName: Product
+      responses:
+        '201':
+          description: Dimension created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DimensionResource'
+              examples:
+                createdCustomDimension:
+                  summary: Created custom dimension
+                  value:
+                    links:
+                      - rel: self
+                        href: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/dimensions/013c647f-8570-4637-9644-bb8cb88e1a81"
+                        action: GET
+                    level: 1
+                    usedIn: [Plan1, Plan2]
+                    valid: true
+                    invalidDueToValidIntersection: false
+                    path: /Grades
+                    displayPath: /Grades
+                    aliasPath: /Grades
+                    dimName: Grades
+                    enforceSecurity: false
+                    dimType: Custom
+                    density: Sparse
+                    generation: 1
+                    evaluationOrder: 7
+                    objectTypeId: 2
+                    objectType: Dimension
+                    name: Grades
+                    id: 013c647f-8570-4637-9644-bb8cb88e1a81
+        '400':
+          description: Invalid request payload.
+        '401':
+          description: Unauthorized. Authentication is required or failed.
+        '403':
+          description: Forbidden. The user must have the Planning administrator role.
+        '404':
+          description: Not found. The application does not exist.
+        '500':
+          description: Internal server error.
+  /applications/{appname}/members/action/search:
+    post:
+      summary: Search secured members across dimensions
+      description: |
+        Searches literal canonical member names and aliases across the requested
+        dimensions and plan types. The first release supports `EXACT` and
+        `CONTAINS` match modes only. It never selects an ambiguous candidate.
+      parameters:
+        - name: appname
+          in: path
+          required: true
+          description: The short name of the PBCS application.
+          schema:
+            type: string
+            example: HP1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MemberActionSearchRequest'
+            example:
+              text: January
+              dimensions: [Period, Account]
+              planTypes: [Plan1]
+              matchModes: [EXACT]
+              searchFields: [ALIAS]
+              aliasTableNames: [Default]
+              fields: [id, name, dimName, usedIn]
+              offset: 0
+              limit: 25
+      responses:
+        '200':
+          description: Paged canonical members visible to the current user.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MemberActionSearchResponse'
+        '400':
+          description: Invalid request, including an unknown requested dimension or an unsupported search mode.
+        '401':
+          description: Authentication is required or failed.
+        '404':
+          description: The application resource was not found.
+        '500':
+          description: Internal server error.
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+  schemas:
+    MemberActionSearchRequest:
+      type: object
+      required: [text, dimensions]
+      properties:
+        text:
+          type: string
+          description: Non-empty literal text to match, up to 80 characters.
+          maxLength: 80
+          example: January
+        dimensions:
+          type: array
+          description: One to ten dimensions in which to search.
+          maxItems: 10
+          items:
+            type: string
+            maxLength: 80
+            example: Period
+        planTypes:
+          type: array
+          description: Optional one to ten plan types whose valid secured members are searched. When omitted, searches visible application-level members.
+          maxItems: 10
+          items:
+            type: string
+            maxLength: 80
+            example: Plan1
+        matchModes:
+          type: array
+          description: Literal matching modes. Unsupported values return a 400 response that lists supported modes.
+          default: [EXACT, CONTAINS]
+          maxItems: 2
+          items:
+            type: string
+            maxLength: 80
+            enum: [EXACT, CONTAINS]
+            example: EXACT
+        searchFields:
+          type: array
+          description: Member fields considered for matching.
+          default: [NAME, ALIAS]
+          maxItems: 2
+          items:
+            type: string
+            maxLength: 80
+            enum: [NAME, ALIAS]
+            example: ALIAS
+        aliasTableNames:
+          type: array
+          description: Alias tables searched when `ALIAS` is requested. When omitted, searches the current user's preferred alias table.
+          maxItems: 10
+          items:
+            type: string
+            maxLength: 80
+            example: Default
+        fields:
+          type: array
+          description: Optional standard `HspRestMember` fields to return for each item. Explicitly requesting an expensive filtered-* field calculates and returns it. Search results are flat; `children` is not populated. `matchEvidence` is always returned for search results.
+          maxItems: 100
+          items:
+            type: string
+            maxLength: 80
+            example: name
+        excludeExpensivePropertiesByDefault:
+          type: boolean
+          default: true
+          description: When `fields` is omitted, omit expensive filtered-member statistics by default. Set to `false` to calculate and return them. This setting does not suppress expensive fields explicitly listed in `fields`.
+        offset:
+          type: integer
+          description: Zero-based result offset.
+          minimum: 0
+          default: 0
+          example: 0
+        limit:
+          type: integer
+          description: Maximum result count from 1 through 1,000.
+          minimum: 1
+          maximum: 1000
+          default: 25
+          example: 25
+    MemberActionSearchResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          description: Canonical Planning members matching the request, using the standard member representation and response-only match evidence.
+          items:
+            $ref: '#/components/schemas/MemberActionSearchMember'
+        totalResults:
+          type: integer
+          description: Number of matching candidates before paging.
+          example: 1
+        hasMore:
+          type: boolean
+          description: Whether additional candidates remain after this page.
+          example: false
+    MemberActionSearchMember:
+      type: object
+      description: A standard, flat `HspRestMember` search result. Properties not applicable to the member type or search scope are omitted. Application-level searches can omit cube-dependent values, and `children` is never populated by this endpoint.
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Member UUID.
+          example: 013c647f-8570-4637-9644-bb8cb88e1a81
+        name:
+          type: string
+          description: Canonical Planning member name.
+          example: Jan
+        uniqueName:
+          type: string
+          description: Dimension-qualified member name when applicable.
+        oldName:
+          type: string
+          description: Prior member name when the member was renamed.
+        description:
+          type: string
+          description: Member description.
+        dimName:
+          type: string
+          description: Dimension that owns the member.
+          example: Period
+        usedIn:
+          type: array
+          description: Plan types in which the member is used.
+          items:
+            type: string
+            example: Plan1
+        alias:
+          type: string
+          description: Alias from the first requested alias table or the user's preferred alias table.
+        formula:
+          type: string
+          description: Stored member formula when present.
+        effectiveFormula:
+          type: string
+          description: Effective Planning formula when applicable to the selected cube.
+        hasMbrFormula:
+          type: boolean
+          description: Whether the member has a stored formula.
+        path:
+          type: string
+          description: Canonical member hierarchy path.
+        displayPath:
+          type: string
+          description: Display-name hierarchy path.
+        aliasPath:
+          type: string
+          description: Alias hierarchy path.
+        parentName:
+          type: string
+          description: Canonical parent member name.
+        parentId:
+          type: string
+          format: uuid
+          description: Parent member UUID.
+        level:
+          type: integer
+          description: Member level in the applicable hierarchy.
+        generation:
+          type: integer
+          description: Member generation in the applicable hierarchy.
+        valid:
+          type: boolean
+          description: Whether the member is valid for the current result context.
+        invalidDueToValidIntersection:
+          type: boolean
+          description: Whether valid-intersection rules mark the member invalid.
+        dataStorage:
+          type: string
+          description: Planning data-storage setting.
+        dataType:
+          type: string
+          description: Planning data type.
+        consolidationOperator:
+          type: string
+          description: Consolidation operator when applicable.
+        twoPass:
+          type: boolean
+          description: Whether two-pass calculation is enabled.
+        currencySettings:
+          type: object
+          description: Currency-member settings when applicable.
+        udas:
+          type: array
+          description: User-defined attributes assigned to the member.
+          items:
+            type: string
+        objectTypeId:
+          type: integer
+          description: Planning object-type identifier.
+        objectType:
+          type: string
+          description: Planning object type, such as Account or Member.
+        accountType:
+          type: string
+          description: Account type for Account members.
+        timeBalance:
+          type: string
+          description: Time-balance setting for Account members.
+        skipValue:
+          type: string
+          description: Skip-value setting for Account members.
+        filteredDescendantsCount:
+          type: integer
+          description: Secured descendant count. Expensive to calculate; returned only when explicitly requested or when `excludeExpensivePropertiesByDefault` is `false`.
+        filteredLevel:
+          type: integer
+          description: Secured level. Expensive to calculate; returned only when explicitly requested or when `excludeExpensivePropertiesByDefault` is `false`.
+        filteredGeneration:
+          type: integer
+          description: Secured generation. Expensive to calculate; returned only when explicitly requested or when `excludeExpensivePropertiesByDefault` is `false`.
+        filteredParentName:
+          type: string
+          description: Secured parent name. Expensive to calculate; returned only when explicitly requested or when `excludeExpensivePropertiesByDefault` is `false`.
+        filteredParentId:
+          type: string
+          format: uuid
+          description: Secured parent UUID. Expensive to calculate; returned only when explicitly requested or when `excludeExpensivePropertiesByDefault` is `false`.
+        matchEvidence:
+          type: array
+          readOnly: true
+          description: Literal evidence explaining why the member matched. This property is always returned by member search even when `fields` is specified.
+          items:
+            $ref: '#/components/schemas/SearchMatchEvidence'
+    SearchMatchEvidence:
+      type: object
+      properties:
+        mode:
+          type: string
+          description: Matching mode that matched the value.
+          enum: [EXACT, CONTAINS]
+          example: EXACT
+        field:
+          type: string
+          description: Member field that supplied the match.
+          enum: [NAME, ALIAS]
+          example: ALIAS
+        aliasTableName:
+          type: string
+          nullable: true
+          description: Alias table containing the match, or null for a canonical-name match.
+          example: Default
+        value:
+          type: string
+          description: Canonical name or alias value that matched.
+          example: January
+    Link:
+      type: object
+      properties:
+        rel:
+          type: string
+          example: self
+        href:
+          type: string
+          format: uri
+          example: "https://<server>:<port>/HyperionPlanning/rest/v3/applications/HP1/plantypes/Plan1/dimensions/Grades"
+        action:
+          type: string
+          example: GET
+    DimensionCreateOrUpdateRequest:
+      type: object
+      description: |
+        Request payload used by the create-dimension endpoint and the companion
+        update-dimension endpoint. Create requests require `name`; patch
+        requests can include only the mutable fields being changed.
+      properties:
+        id:
+          type: string
+          description: |
+            Dimension UUID or name. Must not be provided when creating a
+            dimension. When supplied for PATCH, it must identify the same
+            dimension as the path value.
+        name:
+          type: string
+          description: Dimension name.
+        dimType:
+          type: string
+          description: Dimension type. If omitted on create, the service creates a custom dimension. Cannot be changed by PATCH.
+          example: Custom
+        baseDimensionName:
+          type: string
+          description: Base dimension name for attribute dimensions.
+        attributeType:
+          type: string
+          description: Attribute type for attribute dimensions.
+          enum:
+            - Boolean
+            - Date
+            - Number
+            - Text
+        description:
+          type: string
+        aliasTable:
+          type: string
+          description: Alias table used with `alias`.
+          example: Default
+        alias:
+          type: string
+          description: Alias value to save for the dimension root member in `aliasTable`.
+        density:
+          type: string
+          description: Cube density for the dimension.
+          enum:
+            - Dense
+            - Sparse
+        evaluationOrder:
+          type: integer
+        enforceSecurity:
+          type: boolean
+        hierarchyType:
+          type: string
+          description: Hierarchy type for dimensions that support hierarchy-type updates.
+          enum:
+            - None
+            - Dynamic
+            - Stored
+        dataStorage:
+          type: string
+          description: Data storage value for the dimension root member.
+          example: Never Share
+        twoPass:
+          type: boolean
+          description: Two-pass calculation setting for the dimension root member.
+        usedIn:
+          type: array
+          items:
+            type: string
+          description: List of plan types where the dimension is used.
+      required:
+        - name
+    DimensionResource:
+      type: object
+      properties:
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+        level:
+          type: integer
+        usedIn:
+          type: array
+          items:
+            type: string
+        valid:
+          type: boolean
+        invalidDueToValidIntersection:
+          type: boolean
+        path:
+          type: string
+        displayPath:
+          type: string
+        aliasPath:
+          type: string
+        alias:
+          type: string
+        dimName:
+          type: string
+        enforceSecurity:
+          type: boolean
+        dimType:
+          type: string
+        attributeType:
+          type: string
+        baseDimensionName:
+          type: string
+        density:
+          type: string
+        generation:
+          type: integer
+        evaluationOrder:
+          type: integer
+        objectTypeId:
+          type: integer
+        objectType:
+          type: string
+        name:
+          type: string
+        id:
+          type: string
+          format: uuid

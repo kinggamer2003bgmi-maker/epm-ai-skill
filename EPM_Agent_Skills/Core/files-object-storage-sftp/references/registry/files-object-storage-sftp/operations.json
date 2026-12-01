@@ -1,0 +1,434 @@
+{
+  "operations": [
+    {
+      "aliases": [
+        "copy epm file from another instance",
+        "transfer repository file between epm environments"
+      ],
+      "category": "files",
+      "dry_run": "local-preview",
+      "effect": "transfer",
+      "id": "infra.files.copy-from-instance",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_copy_file_v2.html"
+      ],
+      "subcategory": "cross-instance-copy",
+      "summary": "Copy a file from another Cloud EPM instance",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/files/copyfrominstance",
+          "priority": 200,
+          "required": [
+            "body.sourceFileName",
+            "body.userName",
+            "body.pwd",
+            "body.sourceURL",
+            "body.targetFileName"
+          ],
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ],
+      "warnings": [
+        "The Oracle field named pwd is a credential and must be supplied through an environment-variable reference."
+      ]
+    },
+    {
+      "aliases": [
+        "delete epm file",
+        "remove inbox outbox file",
+        "delete repository file"
+      ],
+      "category": "files",
+      "dry_run": "local-preview",
+      "effect": "delete",
+      "id": "infra.files.delete",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/delete_files_v3.html"
+      ],
+      "subcategory": "delete",
+      "summary": "Delete one file from the EPM repository",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v3",
+          "method": "POST",
+          "path": "/interop/rest/v3/files/delete",
+          "priority": 300,
+          "required": [
+            "body.fileName"
+          ],
+          "response_profile": "migration",
+          "version": "v3"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "download",
+        "download api",
+        "download epm repository file directly",
+        "download repository file"
+      ],
+      "category": "files",
+      "description": "Downloads one exact repository file in a single request. Pass its raw, fully qualified repository name; the planner percent-encodes the complete path value once.",
+      "effect": "read",
+      "id": "infra.files.download",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/download.html"
+      ],
+      "subcategory": "download",
+      "summary": "Download a repository file with the direct endpoint",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-original-binary",
+          "max_response_bytes": 1073741824,
+          "method": "GET",
+          "path": "/interop/rest/11.1.2.3.600/applicationsnapshots/{applicationSnapshotName}/contents",
+          "priority": 60,
+          "response_media_types": [
+            "application/octet-stream",
+            "application/zip",
+            "application/x-zip-compressed"
+          ],
+          "response_mode": "binary-file",
+          "response_profile": "http-only",
+          "types": {
+            "path.applicationSnapshotName": "string"
+          },
+          "version": "11.1.2.3.600"
+        }
+      ],
+      "warnings": [
+        "Oracle limits this direct download endpoint to files no larger than 1 GiB.",
+        "Pass the raw fully qualified repository name; do not pre-encode or reconstruct it."
+      ]
+    },
+    {
+      "aliases": [
+        "list epm files",
+        "list inbox outbox files",
+        "show repository files"
+      ],
+      "category": "files",
+      "description": "Lists repository files and application snapshots with their exact names, types, sizes, and last-modified times.",
+      "effect": "read",
+      "id": "infra.files.list",
+      "negative_phrases": [
+        "delete file",
+        "download file"
+      ],
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/list_files_v2.html"
+      ],
+      "subcategory": "inventory",
+      "summary": "List files in the EPM repository",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "GET",
+          "path": "/interop/rest/v2/files/list",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "upload epm repository file",
+        "upload application snapshot file",
+        "send local file to epm"
+      ],
+      "category": "files",
+      "dry_run": "local-preview",
+      "effect": "create",
+      "id": "infra.files.upload",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/upload.html"
+      ],
+      "subcategory": "upload",
+      "summary": "Upload one file or application snapshot with the direct single-request API",
+      "variants": [
+        {
+          "body_encoding": "raw",
+          "content_type": "application/octet-stream",
+          "default": true,
+          "file_bindings": [
+            {
+              "allow_empty": false,
+              "content_type": "application/octet-stream",
+              "name": "content",
+              "required": true
+            }
+          ],
+          "id": "interop-original-raw",
+          "method": "POST",
+          "path": "/interop/rest/11.1.2.3.600/applicationsnapshots/{applicationSnapshotName}/contents",
+          "priority": 100,
+          "response_profile": "migration",
+          "types": {
+            "query.extDirPath": "string"
+          },
+          "version": "11.1.2.3.600"
+        }
+      ],
+      "warnings": [
+        "Use the v2 staged upload operations for large files; this operation sends one complete file in one request."
+      ]
+    },
+    {
+      "aliases": [
+        "delete custom epm folder",
+        "remove inbox subfolder"
+      ],
+      "category": "files",
+      "dry_run": "local-preview",
+      "effect": "delete",
+      "id": "infra.folders.delete",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/delete_folders_v3.html"
+      ],
+      "subcategory": "folders",
+      "summary": "Delete a custom folder below the EPM inbox",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v3",
+          "method": "POST",
+          "path": "/interop/rest/v3/folders/delete",
+          "priority": 300,
+          "required": [
+            "body.folderName"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.folderName": "string"
+          },
+          "version": "v3"
+        }
+      ],
+      "warnings": [
+        "Only custom subfolders are eligible; never target inbox, outbox, profitinbox, or profitoutbox roots."
+      ]
+    },
+    {
+      "aliases": [
+        "check interop v3 job status",
+        "poll object storage v3 job"
+      ],
+      "category": "jobs",
+      "effect": "read",
+      "id": "infra.jobs.status.v3",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_copy_from_object_store_v3.html"
+      ],
+      "subcategory": "general-status",
+      "summary": "Get status from the Interop v3 Object Storage job namespace",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v3",
+          "method": "GET",
+          "path": "/interop/rest/v3/status/jobs/{jobId}",
+          "priority": 300,
+          "response_profile": "migration",
+          "version": "v3"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "copy from object storage",
+        "download object storage file to epm"
+      ],
+      "category": "external-storage",
+      "dry_run": "local-preview",
+      "effect": "transfer",
+      "id": "infra.object-storage.copy-from",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_copy_from_object_store_v3.html"
+      ],
+      "subcategory": "object-storage-import",
+      "summary": "Copy a file from Oracle Object Storage into Cloud EPM",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v3-oci-signing",
+          "method": "POST",
+          "path": "/interop/rest/v3/objectstorage/copyfrom",
+          "priority": 300,
+          "required": [
+            "body.url",
+            "body.tenancyOcid",
+            "body.userOcid",
+            "body.fingerprint",
+            "body.privateKey",
+            "body.targetFile"
+          ],
+          "response_profile": "migration",
+          "version": "v3",
+          "when": {
+            "object_store_auth": [
+              "oci-api-signing"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "copy to object storage",
+        "upload epm file to object storage"
+      ],
+      "category": "external-storage",
+      "dry_run": "local-preview",
+      "effect": "transfer",
+      "id": "infra.object-storage.copy-to",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_copy_to_object_store_v3.html"
+      ],
+      "subcategory": "object-storage-export",
+      "summary": "Copy a Cloud EPM file to Oracle Object Storage",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v3-oci-signing",
+          "method": "POST",
+          "path": "/interop/rest/v3/objectstorage/copyto",
+          "priority": 300,
+          "required": [
+            "body.url",
+            "body.tenancyOcid",
+            "body.userOcid",
+            "body.fingerprint",
+            "body.privateKey",
+            "body.filePath"
+          ],
+          "response_profile": "migration",
+          "version": "v3",
+          "when": {
+            "object_store_auth": [
+              "oci-api-signing"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "copy file from sftp to epm",
+        "download sftp file into repository"
+      ],
+      "category": "external-storage",
+      "dry_run": "local-preview",
+      "effect": "transfer",
+      "id": "infra.sftp.copy-from",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/copy_from_sftp.html"
+      ],
+      "subcategory": "sftp-import",
+      "summary": "Copy a file from an SFTP server into Cloud EPM",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "mutually_exclusive": [
+            [
+              "body.password",
+              "body.privateKey"
+            ]
+          ],
+          "open_objects": [
+            "body.parameters"
+          ],
+          "path": "/interop/rest/v2/config/services/copyfromsftp",
+          "priority": 200,
+          "require_any": [
+            [
+              "body.password",
+              "body.privateKey"
+            ]
+          ],
+          "required": [
+            "body.userName",
+            "body.url",
+            "body.filePath"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.filePath": "string",
+            "body.parameters": "object",
+            "body.url": "string",
+            "body.userName": "string"
+          },
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "copy epm file to sftp",
+        "upload repository file to sftp"
+      ],
+      "category": "external-storage",
+      "dry_run": "local-preview",
+      "effect": "transfer",
+      "id": "infra.sftp.copy-to",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/copy_to_sftp.html"
+      ],
+      "subcategory": "sftp-export",
+      "summary": "Copy a Cloud EPM file to an SFTP server",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "mutually_exclusive": [
+            [
+              "body.password",
+              "body.privateKey"
+            ]
+          ],
+          "open_objects": [
+            "body.parameters"
+          ],
+          "path": "/interop/rest/v2/config/services/copytosftp",
+          "priority": 200,
+          "require_any": [
+            [
+              "body.password",
+              "body.privateKey"
+            ]
+          ],
+          "required": [
+            "body.userName",
+            "body.url",
+            "body.filePath"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.filePath": "string",
+            "body.parameters": "object",
+            "body.url": "string",
+            "body.userName": "string"
+          },
+          "version": "v2"
+        }
+      ]
+    }
+  ],
+  "schema_version": "1.0",
+  "team": {
+    "description": "Workbook-defined Oracle EPM REST group for Planning, FreeForm, FCCS, TRCS, PCMCS, EPCMCS, ARCS, NR, EDMCS",
+    "display_name": "Files, Object Storage & SFTP",
+    "id": "files-object-storage-sftp"
+  }
+}

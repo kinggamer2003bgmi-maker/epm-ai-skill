@@ -1,0 +1,210 @@
+{
+  "operations": [
+    {
+      "aliases": [
+        "set epm encryption key",
+        "change environment encryption key"
+      ],
+      "category": "security",
+      "dry_run": "local-preview",
+      "effect": "administrative",
+      "id": "infra.security.encryption-key.set",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_set_encryption_key_v2.html"
+      ],
+      "subcategory": "encryption",
+      "summary": "Set the environment encryption key",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "PUT",
+          "path": "/interop/rest/v2/services/setencryptionkey",
+          "priority": 200,
+          "required": [
+            "body.parameters.key"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.parameters": "object"
+          },
+          "version": "v2"
+        }
+      ],
+      "warnings": [
+        "Keep key material in an environment-variable reference. Oracle resets encryption when the key is omitted or empty; this registered operation therefore requires a non-empty key and does not expose reset as a one-request action."
+      ]
+    },
+    {
+      "aliases": [
+        "manage manual database access",
+        "allow oracle database access",
+        "revoke oracle database access"
+      ],
+      "category": "security",
+      "dry_run": "local-preview",
+      "effect": "administrative",
+      "id": "infra.security.manual-db-access.set",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_manage_permission_for_manual_access_to_database_v2.html"
+      ],
+      "subcategory": "manual-database-access",
+      "summary": "Allow or revoke Oracle manual access to the environment database",
+      "variants": [
+        {
+          "default": true,
+          "enums": {
+            "body.accessType": [
+              "allow",
+              "revoke"
+            ]
+          },
+          "id": "interop-v2",
+          "method": "PUT",
+          "open_objects": [
+            "body.parameters"
+          ],
+          "path": "/interop/rest/v2/services/setmanualdataaccess",
+          "priority": 200,
+          "required": [
+            "body.accessType"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.parameters": "object"
+          },
+          "version": "v2"
+        }
+      ],
+      "warnings": [
+        "This changes emergency/manual access to environment data. Verify accessType and disableEmergencyAccess before approval."
+      ]
+    },
+    {
+      "aliases": [
+        "get restricted data access",
+        "show feedback snapshot restriction"
+      ],
+      "category": "security",
+      "effect": "read",
+      "id": "infra.security.restricted-data-access.get",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_get_restricted_data_access.html"
+      ],
+      "subcategory": "feedback-data-policy",
+      "summary": "Get the restricted-data-access setting for Provide Feedback",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "GET",
+          "path": "/interop/rest/v2/config/services/restricteddataaccess",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "set restricted data access",
+        "change feedback snapshot restriction"
+      ],
+      "category": "security",
+      "dry_run": "local-preview",
+      "effect": "update",
+      "id": "infra.security.restricted-data-access.set",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_set_restricted_data_access.html"
+      ],
+      "subcategory": "feedback-data-policy",
+      "summary": "Enable or disable restricted data access for Provide Feedback",
+      "variants": [
+        {
+          "default": true,
+          "enums": {
+            "body.dataAccessRestriction": [
+              "true",
+              "false"
+            ]
+          },
+          "id": "interop-v2",
+          "method": "PUT",
+          "path": "/interop/rest/v2/config/services/restricteddataaccess",
+          "priority": 200,
+          "required": [
+            "body.dataAccessRestriction"
+          ],
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "get epm upload virus scan",
+        "show file upload scan policy"
+      ],
+      "category": "security",
+      "effect": "read",
+      "id": "infra.security.virus-scan.get",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_get_virus_scan_on_file_upload.html"
+      ],
+      "subcategory": "upload-policy",
+      "summary": "Get the virus-scan-on-upload setting",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "GET",
+          "path": "/interop/rest/v2/config/services/virusscanonfileupload",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "set epm upload virus scan",
+        "change file upload scan policy"
+      ],
+      "category": "security",
+      "dry_run": "local-preview",
+      "effect": "update",
+      "id": "infra.security.virus-scan.set",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_set_virus_scan_on_file_upload.html"
+      ],
+      "subcategory": "upload-policy",
+      "summary": "Enable or disable virus scanning on file upload",
+      "variants": [
+        {
+          "default": true,
+          "enums": {
+            "body.scanfiles": [
+              "true",
+              "false"
+            ]
+          },
+          "id": "interop-v2",
+          "method": "PUT",
+          "path": "/interop/rest/v2/config/services/virusscanonfileupload",
+          "priority": 200,
+          "required": [
+            "body.scanfiles"
+          ],
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    }
+  ],
+  "schema_version": "1.0",
+  "team": {
+    "description": "Workbook-defined Oracle EPM REST group for Planning, FreeForm, FCCS, TRCS, PCMCS, EPCMCS, ARCS, NR, EDMCS",
+    "display_name": "Security Administration",
+    "id": "security-administration"
+  }
+}

@@ -1,0 +1,779 @@
+{
+  "operations": [
+    {
+      "aliases": [
+        "clone epm environment",
+        "copy current environment to target"
+      ],
+      "category": "environment",
+      "dry_run": "local-preview",
+      "effect": "restore",
+      "id": "infra.environment.clone",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_clone_environment.html"
+      ],
+      "subcategory": "clone",
+      "summary": "Clone the current Cloud EPM environment to a target environment",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v1",
+          "method": "POST",
+          "open_objects": [
+            "body.parameters"
+          ],
+          "path": "/interop/rest/v1/services/clone",
+          "priority": 100,
+          "required": [
+            "body.targetURL",
+            "body.targetUserName",
+            "body.targetEncryptPassword"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.parameters": "object",
+            "body.targetURL": "string",
+            "body.targetUserName": "string"
+          },
+          "version": "v1"
+        }
+      ],
+      "warnings": [
+        "This is a high-impact cross-environment operation. Verify source and target URLs, backup source, user migration, and all optional data sets before approval.",
+        "Use targetUserName exactly as shown in Oracle's payload examples; the parameter table inconsistently spells targetUsername."
+      ]
+    },
+    {
+      "aliases": [
+        "check epm clone status",
+        "poll environment clone"
+      ],
+      "category": "jobs",
+      "effect": "read",
+      "id": "infra.environment.clone.status",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_clone_environment.html"
+      ],
+      "subcategory": "environment-status",
+      "summary": "Get status and step details for the current environment clone",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v1",
+          "method": "GET",
+          "path": "/interop/rest/v1/services/clone/status",
+          "priority": 100,
+          "response_profile": "migration",
+          "version": "v1"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "restore epm environment",
+        "recover environment from backup",
+        "restore running environment backup"
+      ],
+      "category": "environment",
+      "dry_run": "local-preview",
+      "effect": "restore",
+      "id": "infra.environment.restore",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/restore_env.html"
+      ],
+      "subcategory": "restore",
+      "summary": "Restore the running environment from a daily-maintenance environment backup",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v1",
+          "method": "POST",
+          "open_objects": [
+            "body.parameters"
+          ],
+          "path": "/interop/rest/v1/services/restoreenvironment",
+          "priority": 100,
+          "required": [
+            "body.backupName"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.backupName": "string",
+            "body.parameters": "object"
+          },
+          "version": "v1"
+        }
+      ],
+      "warnings": [
+        "This is a high-impact environment restore. It can replace application state and optionally restore users, roles, files, snapshots, and maintenance settings."
+      ]
+    },
+    {
+      "aliases": [
+        "check epm environment restore status",
+        "poll environment restore"
+      ],
+      "category": "jobs",
+      "effect": "read",
+      "id": "infra.environment.restore.status",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/restore_env.html"
+      ],
+      "subcategory": "environment-status",
+      "summary": "Get status and step details for an environment restore",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v1",
+          "method": "GET",
+          "path": "/interop/rest/v1/services/restoreenvironment/status/{jobId}",
+          "priority": 100,
+          "response_profile": "migration",
+          "version": "v1"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "submit epm feedback",
+        "submit feedback with comment",
+        "submit feedback with a diagnostics zip",
+        "create feedback with comment",
+        "create a feedback with comment",
+        "create cloud epm feedback issue",
+        "send feedback with diagnostics",
+        "send feedback with comment",
+        "provide epm feedback",
+        "provide feedback with comment"
+      ],
+      "category": "environment",
+      "dry_run": "local-preview",
+      "effect": "create",
+      "id": "infra.feedback.submit",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/provide_feedback_v2.html"
+      ],
+      "subcategory": "feedback",
+      "summary": "Submit Cloud EPM feedback and diagnostic configuration",
+      "variants": [
+        {
+          "body_encoding": "multipart",
+          "default": true,
+          "file_bindings": [
+            {
+              "allow_empty": false,
+              "content_type": "application/octet-stream",
+              "name": "attachment",
+              "part_name": "file",
+              "required": true
+            }
+          ],
+          "id": "interop-v2-multipart",
+          "method": "POST",
+          "open_objects": [
+            "body.configuration.configuration"
+          ],
+          "path": "/interop/rest/v2/services/feedback",
+          "priority": 200,
+          "required": [
+            "body.fileName",
+            "body.configuration",
+            "body.configuration.description",
+            "body.configuration.configuration"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.configuration": "object",
+            "body.configuration.configuration": "object",
+            "body.configuration.description": "string",
+            "body.fileName": "string"
+          },
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "check v2 recreate status",
+        "poll epm environment recreate"
+      ],
+      "category": "jobs",
+      "effect": "read",
+      "id": "infra.jobs.status.service-recreate-v2",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/run_recreate_on_a_service_v2.html"
+      ],
+      "subcategory": "service-status",
+      "summary": "Get status for a v2 environment recreate operation",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "GET",
+          "path": "/interop/rest/v2/config/status/service/recreate/{jobId}",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "check v2 service restart status",
+        "poll epm hard reset"
+      ],
+      "category": "jobs",
+      "effect": "read",
+      "id": "infra.jobs.status.service-reset-v2",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/restart_the_service_instance_v2.html"
+      ],
+      "subcategory": "service-status",
+      "summary": "Get status for a v2 service restart",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "GET",
+          "path": "/interop/rest/v2/config/status/service/hardreset/{jobId}",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "check interop v1 service job",
+        "poll general v1 epm job"
+      ],
+      "category": "jobs",
+      "effect": "read",
+      "id": "infra.jobs.status.service-v1",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_send_email.html"
+      ],
+      "subcategory": "general-status",
+      "summary": "Get status from the general Interop v1 service job namespace",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v1",
+          "method": "GET",
+          "path": "/interop/rest/v1/services/jobs/{jobId}",
+          "priority": 100,
+          "response_profile": "migration",
+          "version": "v1"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "get epm email allowlist",
+        "show allowed email domains"
+      ],
+      "category": "communications",
+      "effect": "read",
+      "id": "infra.mail.allowlist.get",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/get_allow_email_dom.html"
+      ],
+      "subcategory": "email-policy",
+      "summary": "Get the Cloud EPM email-domain allowlist",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "GET",
+          "path": "/interop/rest/v2/mails/allowlist",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "set epm email allowlist",
+        "change allowed email domains",
+        "clear email domain restriction"
+      ],
+      "category": "communications",
+      "dry_run": "local-preview",
+      "effect": "update",
+      "id": "infra.mail.allowlist.set",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/set_allow_email_dom.html"
+      ],
+      "subcategory": "email-policy",
+      "summary": "Set or clear the Cloud EPM email-domain allowlist",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/mails/allowlist",
+          "priority": 200,
+          "required": [
+            "body.alloweddomains"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.alloweddomains": "string"
+          },
+          "version": "v2"
+        }
+      ],
+      "warnings": [
+        "An empty alloweddomains value clears the restriction and permits email to any domain."
+      ]
+    },
+    {
+      "aliases": [
+        "send email",
+        "send a email",
+        "send an email",
+        "send mail",
+        "send a mail",
+        "send epm email",
+        "send epm mail",
+        "email from cloud epm"
+      ],
+      "category": "communications",
+      "dry_run": "local-preview",
+      "effect": "execute",
+      "id": "infra.mail.send",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_send_email.html",
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_send_email_v2.html"
+      ],
+      "subcategory": "email",
+      "summary": "Send email from a Cloud EPM environment",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "open_objects": [
+            "body.parameters"
+          ],
+          "path": "/interop/rest/v2/mails/send",
+          "priority": 200,
+          "required": [
+            "body.to",
+            "body.subject",
+            "body.body"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.body": "string",
+            "body.parameters": "object",
+            "body.subject": "string",
+            "body.to": "string"
+          },
+          "version": "v2"
+        },
+        {
+          "body_encoding": "form",
+          "content_type": "application/x-www-form-urlencoded",
+          "default": false,
+          "id": "interop-v1",
+          "method": "POST",
+          "path": "/interop/rest/v1/services/sendmail",
+          "priority": 100,
+          "required": [
+            "body.to",
+            "body.subject",
+            "body.body"
+          ],
+          "response_profile": "migration",
+          "version": "v1",
+          "warnings": [
+            "Oracle's v1 table says attachments while one cURL sample uses attachment; use attachments unless a tested compatibility case requires otherwise."
+          ],
+          "when": {
+            "compatibility": [
+              "v1"
+            ]
+          }
+        }
+      ],
+      "warnings": [
+        "Sending email is an external side effect. Preview recipients, subject, body, and server-side attachments before approval."
+      ]
+    },
+    {
+      "aliases": [
+        "get epm build and maintenance time",
+        "show daily maintenance window"
+      ],
+      "category": "maintenance",
+      "effect": "read",
+      "id": "infra.maintenance.get",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_get_build_version_and_maintenance_time_v2.html"
+      ],
+      "subcategory": "daily-window",
+      "summary": "Get the EPM build version and daily maintenance window",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "GET",
+          "path": "/interop/rest/v2/maintenance/getdailymaintenancestarttime",
+          "priority": 200,
+          "response_profile": "migration",
+          "types": {
+            "query.showTimeZone": "boolean"
+          },
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "run daily maintenance now",
+        "start epm maintenance now"
+      ],
+      "category": "maintenance",
+      "dry_run": "local-preview",
+      "effect": "administrative",
+      "id": "infra.maintenance.run-now",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_update_maintenance_time_skip_next1_v2.html"
+      ],
+      "subcategory": "run",
+      "summary": "Run daily maintenance now and skip the scheduled run",
+      "variants": [
+        {
+          "default": true,
+          "enums": {
+            "body.skipNext": [
+              "true",
+              "false"
+            ]
+          },
+          "id": "interop-v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/maintenance/rundailymaintenance",
+          "priority": 200,
+          "required": [
+            "body.skipNext"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.skipNext": "string"
+          },
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "set daily maintenance time",
+        "set daily maintenance window time",
+        "update daily maintenance window",
+        "update daily maintenance window time",
+        "change epm maintenance window"
+      ],
+      "category": "maintenance",
+      "dry_run": "local-preview",
+      "effect": "update",
+      "id": "infra.maintenance.set",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_update_maintenance_time_v2.html"
+      ],
+      "subcategory": "daily-window",
+      "summary": "Set the daily maintenance window start time",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "PUT",
+          "path": "/interop/rest/v2/maintenance/setdailymaintenancestarttime",
+          "priority": 200,
+          "required": [
+            "body.startTime"
+          ],
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "get epm idle session timeout",
+        "show environment session timeout"
+      ],
+      "category": "environment",
+      "effect": "read",
+      "id": "infra.services.idle-timeout.get",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/get_idle_session_timeout.html"
+      ],
+      "subcategory": "session-policy",
+      "summary": "Get the environment idle-session timeout",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "GET",
+          "path": "/interop/rest/v2/config/services/idlesessiontimeout",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "set epm idle session timeout",
+        "change environment session timeout"
+      ],
+      "category": "environment",
+      "dry_run": "local-preview",
+      "effect": "update",
+      "id": "infra.services.idle-timeout.set",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/set_idle_session_timeout.html"
+      ],
+      "subcategory": "session-policy",
+      "summary": "Set the environment idle-session timeout in minutes",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "PUT",
+          "path": "/interop/rest/v2/config/services/idlesessiontimeout",
+          "priority": 200,
+          "required": [
+            "body.timeout"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.timeout": "string"
+          },
+          "version": "v2"
+        }
+      ],
+      "warnings": [
+        "Oracle accepts timeout values from 15 through 480 minutes; the setting becomes active after the next daily maintenance."
+      ]
+    },
+    {
+      "aliases": [
+        "list epm services",
+        "get environment services",
+        "show service information"
+      ],
+      "category": "environment",
+      "effect": "read",
+      "id": "infra.services.list",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/get_information_about_all_services.html"
+      ],
+      "subcategory": "services",
+      "summary": "Get information about all services in an EPM environment",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-original",
+          "method": "GET",
+          "path": "/interop/rest/11.1.2.3.600/services",
+          "priority": 100,
+          "response_profile": "migration",
+          "version": "11.1.2.3.600"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "recreate epm service",
+        "run recreate on service"
+      ],
+      "category": "environment",
+      "dry_run": "local-preview",
+      "effect": "administrative",
+      "id": "infra.services.recreate",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/run_recreate_on_a_service_v2.html"
+      ],
+      "subcategory": "service-control",
+      "summary": "Run Recreate on a Cloud EPM service",
+      "variants": [
+        {
+          "default": true,
+          "enums": {
+            "body.parameters.removeAll": [
+              "true",
+              "false"
+            ],
+            "body.parameters.tempServiceType": [
+              "ARCS",
+              "EDMCS",
+              "EPCMC",
+              "EPRCS",
+              "PCMCS",
+              "PBCS"
+            ]
+          },
+          "id": "interop-v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/config/services/recreate",
+          "priority": 200,
+          "required": [
+            "body.parameters.removeAll"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.parameters": "object"
+          },
+          "version": "v2"
+        }
+      ],
+      "warnings": [
+        "Recreate is high impact; verify the documented payload and environment target before approval."
+      ]
+    },
+    {
+      "aliases": [
+        "restart epm service",
+        "restart service instance"
+      ],
+      "category": "environment",
+      "dry_run": "local-preview",
+      "effect": "administrative",
+      "id": "infra.services.restart",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/restart_the_service_instance_v2.html"
+      ],
+      "subcategory": "service-control",
+      "summary": "Restart a Cloud EPM service instance",
+      "variants": [
+        {
+          "default": true,
+          "id": "interop-v2",
+          "method": "POST",
+          "open_objects": [
+            "body.parameters"
+          ],
+          "path": "/interop/rest/v2/config/services/reset",
+          "priority": 200,
+          "required": [
+            "body.comment"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.comment": "string",
+            "body.parameters": "object"
+          },
+          "version": "v2"
+        }
+      ],
+      "warnings": [
+        "The Oracle v1 page conflicts with its parameter table and quick reference about whether service_type belongs in the path. Prefer v2; use v1 only when compatibility is explicitly requested."
+      ]
+    },
+    {
+      "aliases": [
+        "skip an epm monthly update",
+        "add skipped epm update"
+      ],
+      "category": "environment",
+      "dry_run": "local-preview",
+      "effect": "create",
+      "id": "infra.updates.skip.add",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_skip_updates_v2.html"
+      ],
+      "subcategory": "update-control",
+      "summary": "Add a monthly Cloud EPM update to the skip list",
+      "variants": [
+        {
+          "default": true,
+          "fixed_body": {
+            "type": "Add"
+          },
+          "id": "interop-v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/services/skipupdate",
+          "priority": 200,
+          "required": [
+            "body.parameters.version",
+            "body.parameters.comment"
+          ],
+          "response_profile": "migration",
+          "types": {
+            "body.parameters": "object",
+            "body.parameters.comment": "string",
+            "body.parameters.version": "string"
+          },
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "list skipped epm updates",
+        "show epm update skip list"
+      ],
+      "category": "environment",
+      "effect": "read",
+      "id": "infra.updates.skip.list",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_skip_updates_v2.html"
+      ],
+      "subcategory": "update-control",
+      "summary": "List monthly Cloud EPM updates currently skipped",
+      "variants": [
+        {
+          "default": true,
+          "fixed_body": {
+            "type": "List"
+          },
+          "id": "interop-v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/services/skipupdate",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "remove skipped epm update",
+        "resume monthly epm update"
+      ],
+      "category": "environment",
+      "dry_run": "local-preview",
+      "effect": "delete",
+      "id": "infra.updates.skip.remove",
+      "sources": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/lcm_skip_updates_v2.html"
+      ],
+      "subcategory": "update-control",
+      "summary": "Remove the current monthly Cloud EPM update skip",
+      "variants": [
+        {
+          "default": true,
+          "fixed_body": {
+            "type": "Remove"
+          },
+          "id": "interop-v2",
+          "method": "POST",
+          "path": "/interop/rest/v2/services/skipupdate",
+          "priority": 200,
+          "response_profile": "migration",
+          "version": "v2"
+        }
+      ]
+    }
+  ],
+  "schema_version": "1.0",
+  "team": {
+    "description": "Workbook-defined Oracle EPM REST group for Planning, FreeForm, FCCS, TRCS, PCMCS, EPCMCS, ARCS, NR, EDMCS",
+    "display_name": "Environment, Services & Maintenance",
+    "id": "environment-services-maintenance"
+  }
+}

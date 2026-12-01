@@ -1,0 +1,6 @@
+interface:
+  display_name: "EPM Agent Skills"
+  short_description: "Connect to Oracle EPM through REST APIs, with support for Platform and Strategic Modeling."
+  default_prompt: "Use $epm-agent-skills to route my Oracle EPM request to the appropriate domain and shared Auth skill."
+policy:
+  allow_implicit_invocation: true

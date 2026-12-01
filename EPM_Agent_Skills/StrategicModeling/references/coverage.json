@@ -1,0 +1,446 @@
+{
+  "packageVersion": "1.0.0-rc.5",
+  "sourceRevisions": {
+    "strategicmodeling": {
+      "branch": "release/26.11",
+      "commit": "7378810a0e70904ee9a07837dffef97690211a73",
+      "external-directory-dirty": false
+    },
+    "pbcs": {
+      "ref": "release/26.11",
+      "commit": "a08ad9052fa9e0cdef12000bd15ec48a3ea74384"
+    }
+  },
+  "scope": "Source-derived operation mapping, not live API certification. Request validation implements the subset of schemas used by this snapshot, not a general OpenAPI engine.",
+  "operations": [
+    {
+      "operationId": "StrategicModeling_getModels",
+      "method": "GET",
+      "path": "/v1/applications/{application}/models",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/StrategicModelingRestResourceV1.java",
+        "method": "getModels",
+        "line": 50
+      }
+    },
+    {
+      "operationId": "StrategicModeling_getRollups",
+      "method": "GET",
+      "path": "/v1/applications/{application}/rollups",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/StrategicModelingRestResourceV1.java",
+        "method": "getRollups",
+        "line": 80
+      }
+    },
+    {
+      "operationId": "StrategicModeling_getTemplates",
+      "method": "GET",
+      "path": "/v1/applications/{application}/templates",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/StrategicModelingRestResourceV1.java",
+        "method": "getTemplates",
+        "line": 114
+      }
+    },
+    {
+      "operationId": "Model_getModelProperties",
+      "method": "GET",
+      "path": "/v1/applications/{application}/models/{model}",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ModelRestResourceV1.java",
+        "method": "getModelProperties",
+        "line": 95
+      }
+    },
+    {
+      "operationId": "Model_getAccounts",
+      "method": "GET",
+      "path": "/v1/applications/{application}/models/{model}/accounts",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ModelRestResourceV1.java",
+        "method": "getAccounts",
+        "line": 123
+      }
+    },
+    {
+      "operationId": "Model_getAccountDetail",
+      "method": "GET",
+      "path": "/v1/applications/{application}/models/{model}/accounts/{account}",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ModelRestResourceV1.java",
+        "method": "getAccountDetail",
+        "line": 163
+      }
+    },
+    {
+      "operationId": "Model_getAuditTrail",
+      "method": "GET",
+      "path": "/v1/applications/{application}/models/{model}/accounts/{account}/audittrail",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ModelRestResourceV1.java",
+        "method": "getAuditTrail",
+        "line": 183
+      }
+    },
+    {
+      "operationId": "Model_calculateScenario",
+      "method": "POST",
+      "path": "/v1/applications/{application}/models/{model}/action/calculate",
+      "effect": "write",
+      "access": "APPROVED_SCENARIO_WORKFLOW_ONLY",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ModelRestResourceV1.java",
+        "method": "calculateScenario",
+        "line": 206
+      }
+    },
+    {
+      "operationId": "Model_executeGoalSeek",
+      "method": "POST",
+      "path": "/v1/applications/{application}/models/{model}/action/goalseek",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ModelRestResourceV1.java",
+        "method": "executeGoalSeek",
+        "line": 223
+      }
+    },
+    {
+      "operationId": "Model_getCustomDimensions",
+      "method": "GET",
+      "path": "/v1/applications/{application}/models/{model}/customdimensions",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ModelRestResourceV1.java",
+        "method": "getCustomDimensions",
+        "line": 235
+      }
+    },
+    {
+      "operationId": "Model_getCustomDimensionDetail",
+      "method": "GET",
+      "path": "/v1/applications/{application}/models/{model}/customdimensions/{dimension}",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ModelRestResourceV1.java",
+        "method": "getCustomDimensionDetail",
+        "line": 260
+      }
+    },
+    {
+      "operationId": "Model_getTimePeriods",
+      "method": "GET",
+      "path": "/v1/applications/{application}/models/{model}/periods",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ModelRestResourceV1.java",
+        "method": "getTimePeriods",
+        "line": 277
+      }
+    },
+    {
+      "operationId": "Model_getTimePeriodDetail",
+      "method": "GET",
+      "path": "/v1/applications/{application}/models/{model}/periods/{period}",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ModelRestResourceV1.java",
+        "method": "getTimePeriodDetail",
+        "line": 291
+      }
+    },
+    {
+      "operationId": "Model_getReports",
+      "method": "GET",
+      "path": "/v1/applications/{application}/models/{model}/reports",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ModelRestResourceV1.java",
+        "method": "getReports",
+        "line": 304
+      }
+    },
+    {
+      "operationId": "Model_getReportData",
+      "method": "GET",
+      "path": "/v1/applications/{application}/models/{model}/reports/{report}",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ModelRestResourceV1.java",
+        "method": "getReportData",
+        "line": 316
+      }
+    },
+    {
+      "operationId": "Model_getScenarios",
+      "method": "GET",
+      "path": "/v1/applications/{application}/models/{model}/scenarios",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ModelRestResourceV1.java",
+        "method": "getScenarios",
+        "line": 335
+      }
+    },
+    {
+      "operationId": "Model_createScenario",
+      "method": "POST",
+      "path": "/v1/applications/{application}/models/{model}/scenarios",
+      "effect": "write",
+      "access": "APPROVED_SCENARIO_WORKFLOW_ONLY",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ModelRestResourceV1.java",
+        "method": "createScenario",
+        "line": 347
+      }
+    },
+    {
+      "operationId": "Model_getScenario",
+      "method": "GET",
+      "path": "/v1/applications/{application}/models/{model}/scenarios/{scenario}",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ModelRestResourceV1.java",
+        "method": "getScenario",
+        "line": 362
+      }
+    },
+    {
+      "operationId": "Model_updateScenario",
+      "method": "PATCH",
+      "path": "/v1/applications/{application}/models/{model}/scenarios/{scenario}",
+      "effect": "write",
+      "access": "DOCUMENTED_NOT_ENABLED",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ModelRestResourceV1.java",
+        "method": "updateScenario",
+        "line": 375
+      }
+    },
+    {
+      "operationId": "Model_deleteScenario",
+      "method": "DELETE",
+      "path": "/v1/applications/{application}/models/{model}/scenarios/{scenario}",
+      "effect": "write",
+      "access": "DOCUMENTED_NOT_ENABLED",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ModelRestResourceV1.java",
+        "method": "deleteScenario",
+        "line": 386
+      }
+    },
+    {
+      "operationId": "Model_getAccountValues",
+      "method": "GET",
+      "path": "/v1/applications/{application}/models/{model}/values",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ModelRestResourceV1.java",
+        "method": "getAccountValues",
+        "line": 398
+      }
+    },
+    {
+      "operationId": "Model_exportDataSlice",
+      "method": "POST",
+      "path": "/v1/applications/{application}/models/{model}/exportdataslice",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ModelRestResourceV1.java",
+        "method": "exportDataSlice",
+        "line": 432
+      }
+    },
+    {
+      "operationId": "Model_importDataSlice",
+      "method": "POST",
+      "path": "/v1/applications/{application}/models/{model}/importdataslice",
+      "effect": "write",
+      "access": "APPROVED_SCENARIO_WORKFLOW_ONLY",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ModelRestResourceV1.java",
+        "method": "importDataSlice",
+        "line": 450
+      }
+    },
+    {
+      "operationId": "ScenarioRollup_getRollupInfo",
+      "method": "GET",
+      "path": "/v1/applications/{application}/rollups/{rollup}",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ScenarioRollupRestResourceV1.java",
+        "method": "getRollupInfo",
+        "line": 73
+      }
+    },
+    {
+      "operationId": "ScenarioRollup_getBusinessCases",
+      "method": "GET",
+      "path": "/v1/applications/{application}/rollups/{rollup}/businesscases",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ScenarioRollupRestResourceV1.java",
+        "method": "getBusinessCases",
+        "line": 93
+      }
+    },
+    {
+      "operationId": "ScenarioRollup_addBusinessCase",
+      "method": "POST",
+      "path": "/v1/applications/{application}/rollups/{rollup}/businesscases",
+      "effect": "write",
+      "access": "DOCUMENTED_NOT_ENABLED",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ScenarioRollupRestResourceV1.java",
+        "method": "addBusinessCase",
+        "line": 156
+      }
+    },
+    {
+      "operationId": "ScenarioRollup_getBusinessCase",
+      "method": "GET",
+      "path": "/v1/applications/{application}/rollups/{rollup}/businesscases/{businesscase}",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ScenarioRollupRestResourceV1.java",
+        "method": "getBusinessCase",
+        "line": 114
+      }
+    },
+    {
+      "operationId": "ScenarioRollup_deleteBusinessCase",
+      "method": "DELETE",
+      "path": "/v1/applications/{application}/rollups/{rollup}/businesscases/{businesscase}",
+      "effect": "write",
+      "access": "DOCUMENTED_NOT_ENABLED",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ScenarioRollupRestResourceV1.java",
+        "method": "deleteBusinessCase",
+        "line": 177
+      }
+    },
+    {
+      "operationId": "ScenarioRollup_getStatus",
+      "method": "GET",
+      "path": "/v1/applications/{application}/rollups/{rollup}/status",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ScenarioRollupRestResourceV1.java",
+        "method": "getStatus",
+        "line": 135
+      }
+    },
+    {
+      "operationId": "ScenarioRollup_executeRollup",
+      "method": "POST",
+      "path": "/v1/applications/{application}/rollups/{rollup}/action/run",
+      "effect": "write",
+      "access": "DOCUMENTED_NOT_ENABLED",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/ScenarioRollupRestResourceV1.java",
+        "method": "executeRollup",
+        "line": 194
+      }
+    },
+    {
+      "operationId": "Template_getProperties",
+      "method": "GET",
+      "path": "/v1/applications/{application}/templates/{template}",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/TemplateRestResourceV1.java",
+        "method": "getProperties",
+        "line": 59
+      }
+    },
+    {
+      "operationId": "Template_getAccounts",
+      "method": "GET",
+      "path": "/v1/applications/{application}/templates/{template}/accounts",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/TemplateRestResourceV1.java",
+        "method": "getAccounts",
+        "line": 79
+      }
+    },
+    {
+      "operationId": "Template_getAccountDetail",
+      "method": "GET",
+      "path": "/v1/applications/{application}/templates/{template}/accounts/{account}",
+      "effect": "read",
+      "access": "READ_OPERATION",
+      "liveValidation": "PENDING",
+      "source": {
+        "file": "rest/v1/TemplateRestResourceV1.java",
+        "method": "getAccountDetail",
+        "line": 115
+      }
+    }
+  ]
+}

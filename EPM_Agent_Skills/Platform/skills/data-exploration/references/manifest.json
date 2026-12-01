@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "product": "Planning Data Exploration Guide",
+  "skillName": "epm-planning",
+  "sourceGuideVersion": "1.0.0-rc.35",
+  "sourceClientVersion": "0.1.15",
+  "integrationVersion": "0.1.15-shared-auth.3-rc.1",
+  "entryPoint": "Platform-SKILL.md",
+  "guide": "skills/data-exploration/WORKFLOW.md",
+  "providedLauncher": "scripts/run-library.mjs",
+  "requestInterface": "epm-client-library/invoke@0.1.0",
+  "runtime": "Node.js plus shared Auth Python helper",
+  "requiredSiblingSkills": [
+    "epm-auth"
+  ],
+  "authentication": "Auth-generated private session reference",
+  "acceptanceStatus": "OFFLINE_INTEGRATION_TESTS_ONLY_LIVE_ACCEPTANCE_NOT_CLAIMED"
+}

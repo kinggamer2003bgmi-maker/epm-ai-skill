@@ -1,0 +1,1402 @@
+openapi: 3.0.1
+info:
+  title: Oracle EPM PBCS Plan Types API
+  version: "1.1"
+  description: |
+    Retrieves and manages plan types (cubes) in the specified EPM PBCS application.
+    - Current live v3 resource exposes list, get, and create operations
+    - The cube update helper exists in code, but the `PATCH /plantypes/{plantype}` endpoint is currently commented out in `ApplicationsResourceV3`
+    - A cube delete endpoint is not currently exposed by `ApplicationsResourceV3`
+    - `cubeType`: `0` = BSO, `136` = ASO.
+    - `locationAlias` defaults to `_<cubeName>_` when omitted during create.
+
+servers:
+  - url: https://<server>:<port>/HyperionPlanning/rest/v3
+
+security:
+  - basicAuth: []
+
+paths:
+  /applications/{appname}/plantypes:
+    get:
+      summary: Get plan types for the specified application
+      tags:
+        - Plan Types
+      parameters:
+        - name: appname
+          in: path
+          required: true
+          schema:
+            type: string
+          description: EPM application name (e.g., HP1)
+          example: HP1
+      responses:
+        '200':
+          description: Successful response with plan types list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlanTypeCollectionResponse'
+              examples:
+                exampleResponse:
+                  summary: List of plan types
+                  value:
+                    items:
+                      - id: 3208f997-b5c4-44aa-9dfd-596bf2214a62
+                        planTypeName: Plan1
+                        planType: 1
+                        cubeName: Plan1
+                        displayCubeName: Plan1
+                        numDimensions: 8
+                        cubeType: 0
+                        description: Revenue planning cube
+                        locationAlias: _Plan1_
+                        ptLockOpts: 0
+                        appName: HP1
+                        serverId: 0
+                        outOfSync: false
+                      - planTypeName: Plan2
+                        planType: 2
+                        cubeName: Plan2
+                        displayCubeName: Plan2
+                        numDimensions: 8
+                        cubeType: 0
+                        description: Expense planning cube
+                        locationAlias: _Plan2_
+                        ptLockOpts: 0
+                        appName: HP1
+                        serverId: 0
+                        outOfSync: false
+                      - planTypeName: Plan3
+                        planType: 4
+                        cubeName: Plan3
+                        displayCubeName: Plan3
+                        numDimensions: 8
+                        cubeType: 0
+                        description: Workforce planning cube
+                        locationAlias: _Plan3_
+                        ptLockOpts: 0
+                        appName: HP1
+                        serverId: 0
+                        outOfSync: false
+                      - planTypeName: HP1_ASO
+                        planType: 8
+                        cubeName: HP1_ASO
+                        displayCubeName: HP1_ASO
+                        numDimensions: 9
+                        cubeType: 136
+                        description: Reporting cube
+                        locationAlias: _HP1_ASO_
+                        ptLockOpts: 0
+                        appName: HP1_ASO_APP
+                        serverId: 0
+                        outOfSync: false
+                    links:
+                      - rel: self
+                        href: /applications/HP1/plantypes
+                        action: GET
+        '401':
+          description: Unauthorized. Authentication required.
+        '404':
+          description: Application not found.
+    post:
+      summary: Create a plan type in the specified application
+      tags:
+        - Plan Types
+      parameters:
+        - name: appname
+          in: path
+          required: true
+          schema:
+            type: string
+          description: EPM application name (e.g., HP1)
+          example: HP1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlanType'
+            examples:
+              createBsoPlanType:
+                summary: Create a BSO plan type
+                value:
+                  planTypeName: Plan4
+                  cubeType: 0
+                  description: Workforce planning cube
+                  ptLockOpts: 0
+              createAsoPlanType:
+                summary: Create an ASO plan type
+                value:
+                  planTypeName: Rpt1
+                  cubeType: 136
+                  cubeName: Rpt1
+                  appName: HP1_ASO_APP
+                  locationAlias: _Rpt1_
+                  description: Reporting cube
+      responses:
+        '201':
+          description: Plan type created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlanType'
+              examples:
+                createdBsoPlanType:
+                  summary: Created BSO plan type
+                  value:
+                    id: 3208f997-b5c4-44aa-9dfd-596bf2214a62
+                    planTypeName: Plan4
+                    planType: 8
+                    cubeName: Plan4
+                    displayCubeName: Plan4
+                    numDimensions: 8
+                    cubeType: 0
+                    description: Workforce planning cube
+                    locationAlias: _Plan4_
+                    ptLockOpts: 0
+                    appName: HP1
+                    serverId: 0
+                    outOfSync: false
+        '400':
+          description: Invalid request payload
+        '401':
+          description: Unauthorized. Authentication required.
+        '404':
+          description: Application not found.
+  /applications/{appname}/plantypes/{plantype}:
+    get:
+      summary: Get a single plan type
+      tags:
+        - Plan Types
+      parameters:
+        - name: appname
+          in: path
+          required: true
+          schema:
+            type: string
+          description: EPM application name (e.g., HP1)
+          example: HP1
+        - name: plantype
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Plan type name
+          example: Plan1
+      responses:
+        '200':
+          description: Successful response with plan type details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlanType'
+              examples:
+                exampleResponse:
+                  summary: Single plan type
+                  value:
+                    id: 3208f997-b5c4-44aa-9dfd-596bf2214a62
+                    planTypeName: Plan1
+                    planType: 1
+                    cubeName: Plan1
+                    displayCubeName: Plan1
+                    numDimensions: 8
+                    cubeType: 0
+                    description: Revenue planning cube
+                    locationAlias: _Plan1_
+                    ptLockOpts: 0
+                    appName: HP1
+                    serverId: 0
+                    outOfSync: false
+        '401':
+          description: Unauthorized. Authentication required.
+        '404':
+          description: Application or plan type not found.
+
+  /applications/{appname}/plantypes/{plantype}/exportdata:
+    servers:
+      - url: https://<server>:<port>/HyperionPlanning/rest/v3
+    post:
+      summary: Export ad hoc data slice
+      description: |
+        Exports a data slice for a specified application and plan type by using a
+        JSON grid definition.
+
+        The request body uses the AI/export grid-definition contract implemented by
+        `ApplicationsResourceV3.exportData()`. The payload lets callers define POV,
+        row axis, column axis, and suppression behavior without relying on a saved form.
+      parameters:
+        - name: appname
+          in: path
+          required: true
+          schema:
+            type: string
+            example: Vision
+          description: Application name.
+        - name: plantype
+          in: path
+          required: true
+          schema:
+            type: string
+            example: Plan1
+          description: Plan type (cube) name.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportDataRequest'
+            examples:
+              simpleSlice:
+                summary: Export a simple slice by POV, rows, and columns
+                value:
+                  exportPlanningData: false
+                  formatPercentageAsPercent: false
+                  gridDefinition:
+                    suppressMissingBlocks: true
+                    suppressMissingRows: false
+                    suppressMissingColumns: false
+                    povAxisDefinition:
+                      dimensions: [Account, Entity, Version, Product, HSP_View]
+                      members: [7450, "450", Working, P_000, BaseData]
+                    rowAxisDefinition:
+                      dimensions: [Scenario]
+                      segments:
+                        - - [Actual]
+                    columnAxisDefinition:
+                      dimensions: [Year, Period]
+                      segments:
+                        - - [FY25]
+                          - [Jan, Feb, Mar]
+      responses:
+        '200':
+          description: Data grid returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportedDataGrid'
+              examples:
+                simpleSlice:
+                  value:
+                    pov: [7450, "450", Working, P_000, BaseData]
+                    columns:
+                      - [FY25, FY25, FY25]
+                      - [Jan, Feb, Mar]
+                    rows:
+                      - headers: [Actual]
+                        data: [10618.72, 10926, 10955.44]
+        '400':
+          description: Invalid grid definition or request payload.
+        '401':
+          description: Authentication or authorization failure.
+        '404':
+          description: Application or plan type not found.
+        '500':
+          description: Export failed on the server.
+  /applications/{appname}/plantypes/{plantype}/exportdataslice:
+    servers:
+      - url: https://<server>:<port>/HyperionPlanning/rest/v3
+    post:
+      summary: Export a data slice
+      description: |
+        Exports a JSON data grid for the specified application and plan type using
+        the legacy data-slice grid-definition contract. Unlike `exportdata`, this
+        endpoint uses `pov`, `rows`, and `columns`; it does not accept
+        `povAxisDefinition`, `rowAxisDefinition`, or `columnAxisDefinition`.
+        Set `exportPlanningData` to `true` to also read existing cell notes and
+        supporting details. These are returned as `rows[].cellNotes` and
+        `rows[].supportingDetail`, aligned by index with each row's `data`.
+        A column without notes has an empty note list; a column without supporting
+        detail has a `null` entry. Each optional array is omitted when the row has
+        no entries of that kind. When the option is omitted or `false`, neither
+        notes nor supporting details are returned.
+      parameters:
+        - name: appname
+          in: path
+          required: true
+          schema:
+            type: string
+            example: Vision
+          description: Application name.
+        - name: plantype
+          in: path
+          required: true
+          schema:
+            type: string
+            example: Plan1
+          description: Plan type (cube) name.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportDataSliceRequest'
+            examples:
+              legacyDataSlice:
+                summary: Export a legacy data slice
+                value:
+                  exportPlanningData: false
+                  formatPercentageAsPercent: false
+                  gridDefinition:
+                    suppressMissingBlocks: true
+                    pov:
+                      dimensions: [Scenario, Version, Entity]
+                      members: [[Actual], [Working], [No Entity]]
+                    columns:
+                      - dimensions: [Years, Period]
+                        members: [[FY25], [Jan, Feb, Mar]]
+                    rows:
+                      - dimensions: [Account]
+                        members: [[Sales]]
+              withNotesAndSupportingDetail:
+                summary: Read cell notes and supporting details for three columns
+                value:
+                  exportPlanningData: true
+                  gridDefinition:
+                    suppressMissingBlocks: false
+                    pov:
+                      dimensions: [Scenario, Version, Entity]
+                      members: [[Actual], [Working], [No Entity]]
+                    columns:
+                      - dimensions: [Years, Period]
+                        members: [[FY25], [Jan, Feb, Mar]]
+                    rows:
+                      - dimensions: [Account]
+                        members: [[Sales]]
+      responses:
+        '200':
+          description: Data slice exported successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportedDataGrid'
+              examples:
+                withNotesAndSupportingDetail:
+                  summary: Notes in January and supporting detail in March
+                  value:
+                    pov: [Actual, Working, No Entity]
+                    columns: [[FY25, FY25, FY25], [Jan, Feb, Mar]]
+                    rows:
+                      - headers: [Sales]
+                        data: ['100', '200', '300']
+                        cellNotes:
+                          - - contents: January sales confirmed.
+                          - []
+                          - []
+                        supportingDetail:
+                          - null
+                          - null
+                          - items:
+                              - label: Domestic sales
+                                value: '300'
+                                operator: '+'
+                                position: 0
+                                generation: 0
+        '400':
+          description: Invalid export grid or request payload.
+        '401':
+          description: Authentication or authorization failure.
+        '404':
+          description: Application or plan type not found.
+        '500':
+          description: Export failed on the server.
+  /applications/{appname}/plantypes/{plantype}/importdataslice:
+    servers:
+      - url: https://<server>:<port>/HyperionPlanning/rest/v3
+    post:
+      summary: Import a data slice
+      description: |
+        Imports a JSON data grid into the specified application and plan type.
+        Values overwrite existing data by default; set `aggregateEssbaseData` to
+        add numeric values instead. Use `dryRun` to validate the grid without
+        persisting data.
+
+        Members referenced by the import must already exist in the target cube's
+        refreshed outline. A successful member batch updates Planning metadata
+        but does not refresh the cube. After adding members through
+        `POST /applications/{appname}/plantypes/{plantype}/dimensions/{dimname}/members/batch`,
+        submit a `CUBE_REFRESH` job through `POST /applications/{application}/jobs`.
+        Poll `GET /applications/{application}/jobs/{jobIdentifier}` and wait for
+        successful completion of the refresh for the target cube before importing
+        data to the new members. Job submission alone does not satisfy this prerequisite.
+
+        Importing to a member that has not yet been included in the refreshed cube
+        outline may fail with the generic message "There was an error during the
+        save process." The current error may not identify the affected member or
+        explicitly state that a cube refresh is required.
+      parameters:
+        - name: appname
+          in: path
+          required: true
+          schema:
+            type: string
+            example: Vision
+          description: Application name.
+        - name: plantype
+          in: path
+          required: true
+          schema:
+            type: string
+            example: Plan1
+          description: Plan type (cube) name.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DataSliceImportRequest'
+            examples:
+              importSlice:
+                value:
+                  aggregateEssbaseData: false
+                  cellNotesOption: Skip
+                  dataGrid:
+                    pov: [USD, Current, BU Version_1, No Entity]
+                    columns:
+                      - [FY17]
+                      - [Jan]
+                    rows:
+                      - headers: [Salary, Employee 1]
+                        data: [12000]
+      responses:
+        '201':
+          description: Data slice import completed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DataImportStatus'
+        '400':
+          description: Invalid import grid or request payload.
+        '401':
+          description: Authentication or authorization failure.
+        '404':
+          description: Application or plan type not found.
+        '500':
+          description: Import failed on the server.
+  /applications/{appname}/plantypes/{plantype}/exportmdxdata:
+    servers:
+      - url: https://<server>:<port>/HyperionPlanning/rest/v3
+    post:
+      summary: Export custom MDX query data
+      description: |
+        Exports a data grid for a specified application and plan type by executing
+        a custom MDX query.
+
+        Use this endpoint when the caller already knows the exact MDX needed for
+        the slice. The response shape matches `exportData()` and form-data export:
+        POV, columns, and rows in a JSON grid payload.
+      parameters:
+        - name: appname
+          in: path
+          required: true
+          schema:
+            type: string
+            example: Vision
+          description: Application name.
+        - name: plantype
+          in: path
+          required: true
+          schema:
+            type: string
+            example: Plan1
+          description: Plan type (cube) name.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExecuteMdxRequest'
+            examples:
+              plan1GradeSlice:
+                summary: Export a grade-based slice from Plan1 with a custom MDX query
+                value:
+                  mdxQuery: "SELECT {[Account].[Min Salary],[Account].[Max Salary],[Account].[Min Bonus],[Account].[Max Bonus]} ON COLUMNS, {[Grades].[Grade 1],[Grades].[Grade 2],[Grades].[Grade 3]} DIMENSION PROPERTIES MEMBER_UNIQUE_NAME ON ROWS FROM [Vision].[Plan1] WHERE ([Scenario].[Current],[Version].[BU Version_1],[Currency].[USD],[Years].[FY17],[Period].[Jan],[Entity].[No Entity])"
+                  exportPlanningData: false
+                  formatPercentageAsPercent: false
+      responses:
+        '200':
+          description: Data grid returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportedDataGrid'
+              examples:
+                plan1GradeSlice:
+                  value:
+                    pov: [Current, "BU Version_1", USD, FY17, Jan, "No Entity"]
+                    columns:
+                      - ["Min Salary", "Max Salary", "Min Bonus", "Max Bonus"]
+                    rows:
+                      - headers: ["Grade 1"]
+                        data: [10000, 100000, 2000, 2500]
+                      - headers: ["Grade 2"]
+                        data: [20000, 110000, 3000, 4000]
+                      - headers: ["Grade 3"]
+                        data: [30000, 130000, 4000, 5000]
+        '400':
+          description: Invalid MDX query or request payload.
+        '401':
+          description: Authentication or authorization failure.
+        '404':
+          description: Application or plan type not found.
+        '500':
+          description: MDX export failed on the server.
+  /applications/{application}/plantypes/{plantype}/cleardataslice:
+    post:
+      operationId: clearDataSlice
+      summary: Clear a data slice
+      description: Clears the selected Planning/Essbase region. External callers must be administrators. Read-only
+        cells, including cells protected by supporting detail, may be rejected; inspect the returned counts and intersections.
+      security:
+      - basicAuth: []
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClearDataSliceStatus'
+        '400':
+          description: Invalid parameters or request data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication is required or failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The caller is not authorized for this operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The application or requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The server could not complete the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      parameters:
+      - name: application
+        in: path
+        required: true
+        description: Planning application name.
+        schema:
+          type: string
+          description: Planning application name.
+          example: Vision
+      - name: plantype
+        in: path
+        required: true
+        description: Plan type (cube) name.
+        schema:
+          type: string
+          description: Plan type (cube) name.
+          example: Plan1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClearDataSliceRequest'
+            example:
+              clearEssbaseData: true
+              clearPlanningData: false
+              gridDefinition:
+                pov:
+                  dimensions:
+                  - Scenario
+                  - Version
+                  members:
+                  - - Actual
+                  - - Working
+                columns:
+                - dimensions:
+                  - Period
+                  members:
+                  - - Jan
+                rows:
+                - dimensions:
+                  - Account
+                  - Entity
+                  members:
+                  - - Sales
+                  - - East
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+  schemas:
+    PlanType:
+      type: object
+      description: |
+        REST representation of a Planning plan type (cube).
+        Read-only properties such as `id`, `planType`, `displayCubeName`, `numDimensions`, `serverId`, and `outOfSync`
+        are returned in responses. The live v3 resource currently supports create
+        and read operations only.
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier of the plan type.
+          readOnly: true
+          example: 3208f997-b5c4-44aa-9dfd-596bf2214a62
+        planTypeName:
+          type: string
+          description: Plan type name.
+          example: Plan1
+        planType:
+          type: integer
+          description: Internal numeric plan type bitmask.
+          readOnly: true
+          example: 1
+        cubeName:
+          type: string
+          description: |
+            Essbase cube name. For non-ASO cubes this is derived from `planTypeName` and cannot be changed through update.
+          example: Plan1
+        displayCubeName:
+          type: string
+          description: Localized display name for the cube.
+          readOnly: true
+          example: Plan1
+        numDimensions:
+          type: integer
+          description: Number of dimensions in the cube.
+          readOnly: true
+          example: 8
+        cubeType:
+          type: integer
+          description: Cube type. Supported values are `0` for BSO and `136` for ASO.
+          example: 0
+        description:
+          type: string
+          description: Cube description.
+          example: Revenue planning cube
+        locationAlias:
+          type: string
+          description: Location alias. Defaults to `_<cubeName>_` when omitted during create.
+          example: _Plan1_
+        ptLockOpts:
+          type: integer
+          description: Planning unit lock option flags for the plan type.
+          example: 0
+        appName:
+          type: string
+          description: Essbase application name. Applicable to ASO cubes and read-only for update.
+          example: HP1
+        serverId:
+          type: integer
+          description: Essbase server identifier.
+          readOnly: true
+          example: 0
+        outOfSync:
+          type: boolean
+          description: Whether the cube is marked out of sync.
+          readOnly: true
+          example: false
+        links:
+          type: array
+          readOnly: true
+          items:
+            $ref: '#/components/schemas/Link'
+      required:
+        - planTypeName
+    PlanTypeCollectionResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlanType'
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+    Link:
+      type: object
+      properties:
+        rel:
+          type: string
+          example: self
+        href:
+          type: string
+          example: /applications/HP1/plantypes
+        action:
+          type: string
+          example: GET
+    RestLink:
+      type: object
+      description: Hypermedia link returned by the Planning REST service.
+      properties:
+        rel:
+          type: string
+          description: Relationship to the current resource.
+          example: self
+        href:
+          type: string
+          description: Link target URI.
+          example: https://<server>:<port>/HyperionPlanning/rest/v3/applications/Vision
+        action:
+          type: string
+          description: HTTP method for the link.
+          example: GET
+        data:
+          type: object
+          description: Optional request data associated with the link.
+          additionalProperties: {}
+          example: {}
+    ErrorResponse:
+      type: object
+      description: Planning error representation. Fields are optional and depend on the mapped exception; no stack trace
+        is exposed.
+      properties:
+        type:
+          type: string
+          description: Error category URI or type.
+          example: https://example.com/errors/validation
+        title:
+          type: string
+          description: Short error summary.
+          example: Invalid request
+        status:
+          type: integer
+          format: int32
+          description: HTTP status code.
+          example: 400
+        detail:
+          type: string
+          description: Description of the failure.
+          example: A required member name is invalid.
+        instance:
+          type: string
+          description: URI identifying the failed request.
+          example: /applications/Vision
+        o:errorCode:
+          type: string
+          description: Planning error code when available.
+          example: INVALID_PARAMETER
+        o:errorPath:
+          type: string
+          description: Parameter or resource associated with the failure.
+          example: member
+        o:errorDetails:
+          description: Nested error details when supplied.
+          allOf:
+          - $ref: '#/components/schemas/ErrorResponse'
+          example:
+            status: 400
+            detail: Invalid member.
+        message:
+          type: string
+          description: Exception message when included by the JSON provider.
+          example: Invalid member.
+        localizedMessage:
+          type: string
+          description: Localized exception message when supplied.
+          example: Invalid member.
+        htmlMessage:
+          type: string
+          description: Optional formatted error message.
+          example: Invalid member.
+    ClearGridSegment:
+      type: object
+      description: A segment of dimension names and corresponding member selections.
+      properties:
+        dimensions:
+          type: array
+          description: Dimension names in segment order.
+          items:
+            type: string
+          example:
+          - Account
+          - Entity
+        members:
+          type: array
+          description: For each dimension, its member names or supported member-selection expressions.
+          items:
+            type: array
+            items:
+              type: string
+          example:
+          - - Sales
+          - - East
+      required:
+      - dimensions
+      - members
+    ClearDataGridDefinition:
+      type: object
+      description: Planning grid region to clear.
+      properties:
+        pov:
+          description: Fixed POV dimensions and selections.
+          allOf:
+          - $ref: '#/components/schemas/ClearGridSegment'
+          example:
+            dimensions:
+            - Scenario
+            - Version
+            members:
+            - - Actual
+            - - Working
+        columns:
+          type: array
+          description: Column segments.
+          items:
+            $ref: '#/components/schemas/ClearGridSegment'
+          example:
+          - dimensions:
+            - Period
+            members:
+            - - Jan
+        rows:
+          type: array
+          description: Row segments.
+          items:
+            $ref: '#/components/schemas/ClearGridSegment'
+          example:
+          - dimensions:
+            - Account
+            - Entity
+            members:
+            - - Sales
+            - - East
+        suppressMissingBlocks:
+          type: boolean
+          description: Grid definition option suppress missing blocks.
+          example: false
+        suppressMissingRows:
+          type: boolean
+          description: Grid definition option suppress missing rows.
+          example: false
+        suppressMissingColumns:
+          type: boolean
+          description: Grid definition option suppress missing columns.
+          example: false
+        suppressMissingRowsNative:
+          type: boolean
+          description: Grid definition option suppress missing rows native.
+          example: false
+        postProcessPivotRowsAndCols:
+          type: boolean
+          description: Grid definition option post process pivot rows and cols.
+          example: false
+        suppressMissingSuppressesZero:
+          type: boolean
+          description: Grid definition option suppress missing suppresses zero.
+          example: false
+        suppressInvalidScenarioTps:
+          type: boolean
+          description: Grid definition option suppress invalid scenario tps.
+          example: false
+        suppressInvalidColumns:
+          type: boolean
+          description: Grid definition option suppress invalid columns.
+          example: false
+        suppressInvalidRows:
+          type: boolean
+          description: Grid definition option suppress invalid rows.
+          example: false
+        predictionSupportForDynCalcMbrs:
+          type: boolean
+          description: Grid definition option prediction support for dyn calc mbrs.
+          example: false
+        predictionCalendarName:
+          type: string
+          description: Prediction calendar name when prediction support is enabled.
+          example: Fiscal
+      required:
+      - pov
+      - columns
+      - rows
+    ClearDataSliceRequest:
+      type: object
+      description: Options and region for clearing data.
+      properties:
+        clearEssbaseData:
+          type: boolean
+          description: Clear Essbase numeric values in writable cells.
+          example: true
+          default: true
+        clearPlanningData:
+          type: boolean
+          description: Clear Planning cell notes, attachments, and supporting detail.
+          example: false
+          default: false
+        gridDefinition:
+          description: Region to clear in the cube selected by the path.
+          allOf:
+          - $ref: '#/components/schemas/ClearDataGridDefinition'
+          example:
+            pov:
+              dimensions:
+              - Scenario
+              - Version
+              members:
+              - - Actual
+              - - Working
+            columns:
+            - dimensions:
+              - Period
+              members:
+              - - Jan
+            rows:
+            - dimensions:
+              - Account
+              - Entity
+              members:
+              - - Sales
+              - - East
+      required:
+      - gridDefinition
+    ClearDataSliceStatus:
+      type: object
+      description: Clear operation result. Read-only cells can be rejected without failing the HTTP request.
+      properties:
+        numClearedCells:
+          type: integer
+          format: int32
+          description: Number of cleared cells.
+          example: 1
+        numRejectedCells:
+          type: integer
+          format: int32
+          description: Number of rejected read-only cells.
+          example: 0
+        rejectedCells:
+          type: array
+          description: Up to the first 100 rejected cell intersections.
+          items:
+            type: string
+          example: []
+
+    ExportDataRequest:
+      type: object
+      description: Request payload for `POST /applications/{appname}/plantypes/{plantype}/exportdata`.
+      properties:
+        exportPlanningData:
+          type: boolean
+          description: When `true`, exports planning-formatted data values.
+          default: false
+        formatPercentageAsPercent:
+          type: boolean
+          description: When `true`, formats percentage values as percent strings.
+          default: false
+        formatPercetageAsPercent:
+          type: boolean
+          deprecated: true
+          description: Legacy misspelling of `formatPercentageAsPercent`; accepted for backward compatibility.
+        gridDefinition:
+          $ref: '#/components/schemas/AiDataGridDefinition'
+      required:
+        - gridDefinition
+    ExportDataSliceRequest:
+      type: object
+      description: |
+        Request payload for `POST /applications/{appname}/plantypes/{plantype}/exportdataslice`.
+        This legacy endpoint uses `pov`, `rows`, and `columns` grid segments;
+        use `ExportDataRequest` for the axis-definition format accepted by `exportdata`.
+      properties:
+        exportPlanningData:
+          type: boolean
+          description: When `true`, includes existing cell notes and supporting details in `rows[].cellNotes` and `rows[].supportingDetail`, aligned with each row's `data`. When omitted or `false`, both fields are excluded.
+          default: false
+          example: true
+        formatPercentageAsPercent:
+          type: boolean
+          description: When `true`, formats percentage values as percent strings.
+          default: false
+        formatPercetageAsPercent:
+          type: boolean
+          deprecated: true
+          description: Legacy misspelling of `formatPercentageAsPercent`; accepted for backward compatibility.
+        gridDefinition:
+          $ref: '#/components/schemas/DataSliceGridDefinition'
+      required:
+        - gridDefinition
+    ExecuteMdxRequest:
+      type: object
+      properties:
+        mdxQuery:
+          type: string
+          description: |
+            MDX query to execute against the specified application and plan type.
+          example: "SELECT {[Account].[Min Salary],[Account].[Max Salary]} ON COLUMNS, {[Grades].[Grade 1],[Grades].[Grade 2]} ON ROWS FROM [Vision].[Plan1] WHERE ([Scenario].[Current],[Version].[BU Version_1],[Currency].[USD],[Years].[FY17],[Period].[Jan],[Entity].[No Entity])"
+        exportPlanningData:
+          type: boolean
+          description: When `true`, exports planning-formatted data values.
+          default: false
+        formatPercentageAsPercent:
+          type: boolean
+          description: |
+            When `true`, formats percentage values as percent strings. The legacy
+            misspelled request property `formatPercetageAsPercent` is also accepted
+            for backward compatibility.
+          default: false
+        formatPercetageAsPercent:
+          type: boolean
+          deprecated: true
+          description: Legacy misspelling of `formatPercentageAsPercent`; accepted for backward compatibility.
+      required:
+        - mdxQuery
+    DataSliceGridDefinition:
+      type: object
+      description: Legacy data-slice grid definition used only by `exportdataslice`.
+      properties:
+        suppressMissingBlocks:
+          type: boolean
+        suppressMissingRows:
+          type: boolean
+        suppressMissingColumns:
+          type: boolean
+        suppressMissingRowsNative:
+          type: boolean
+        suppressMissingSuppressesZero:
+          type: boolean
+        suppressInvalidScenarioTps:
+          type: boolean
+        suppressInvalidColumns:
+          type: boolean
+        suppressInvalidRows:
+          type: boolean
+        predictionSupportForDynCalcMbrs:
+          type: boolean
+        predictionCalendarName:
+          type: string
+        postProcessPivotRowsAndCols:
+          type: boolean
+        pov:
+          $ref: '#/components/schemas/DataSliceGridSegment'
+        rows:
+          type: array
+          description: Row grid segments.
+          items:
+            $ref: '#/components/schemas/DataSliceGridSegment'
+        columns:
+          type: array
+          description: Column grid segments.
+          items:
+            $ref: '#/components/schemas/DataSliceGridSegment'
+    DataSliceGridSegment:
+      type: object
+      description: A legacy grid segment whose member arrays align with `dimensions`.
+      properties:
+        dimensions:
+          type: array
+          items:
+            type: string
+        members:
+          type: array
+          description: One array of member names per dimension.
+          items:
+            type: array
+            items:
+              type: string
+        exclude:
+          type: array
+          description: Optional members to exclude, aligned with `dimensions`.
+          items:
+            type: array
+            items:
+              type: string
+        excludeAll:
+          type: array
+          description: Optional members and descendants to exclude, aligned with `dimensions`.
+          items:
+            type: array
+            items:
+              type: string
+    DataSliceImportRequest:
+      type: object
+      required:
+        - dataGrid
+      properties:
+        dataGrid:
+          $ref: '#/components/schemas/ExportedDataGrid'
+        aggregateEssbaseData:
+          type: boolean
+          default: false
+          description: Adds numeric values to existing Essbase data when true; otherwise submitted values overwrite existing data.
+        cellNotesOption:
+          type: string
+          default: Skip
+          enum: [Overwrite, Append, Skip]
+          description: Controls import behavior for submitted cell notes.
+        dateFormat:
+          type: string
+          description: Date pattern used to parse date cell values, such as MM-DD-YYYY.
+        strictDateValidation:
+          type: boolean
+          default: false
+        dryRun:
+          type: boolean
+          default: false
+          description: Validates the submitted grid without persisting data.
+        customParams:
+          type: object
+          additionalProperties:
+            type: string
+          description: Optional import flags, including rejected-cell detail controls.
+    AiDataGridDefinition:
+      type: object
+      properties:
+        suppressMissingBlocks:
+          type: boolean
+        suppressMissingRows:
+          type: boolean
+        suppressMissingColumns:
+          type: boolean
+        suppressMissingRowsNative:
+          type: boolean
+        suppressMissingSuppressesZero:
+          type: boolean
+        suppressInvalidScenarioTps:
+          type: boolean
+        suppressInvalidColumns:
+          type: boolean
+        suppressInvalidRows:
+          type: boolean
+        predictionSupportForDynCalcMbrs:
+          type: boolean
+        autoCorrectSegments:
+          type: boolean
+        povAxisDefinition:
+          $ref: '#/components/schemas/PovAxisDefinition'
+        pov:
+          description: Deprecated alias for `povAxisDefinition`.
+          deprecated: true
+          allOf:
+            - $ref: '#/components/schemas/PovAxisDefinition'
+        rowAxisDefinition:
+          $ref: '#/components/schemas/SegmentAxisDefinition'
+        columnAxisDefinition:
+          $ref: '#/components/schemas/SegmentAxisDefinition'
+    PovAxisDefinition:
+      type: object
+      properties:
+        dimensions:
+          type: array
+          items:
+            type: string
+        members:
+          type: array
+          items:
+            type: string
+        exclude:
+          type: array
+          items:
+            type: string
+        excludeAll:
+          type: array
+          items:
+            type: string
+    SegmentAxisDefinition:
+      type: object
+      properties:
+        dimensions:
+          type: array
+          items:
+            type: string
+        segments:
+          type: array
+          description: |
+            Array of axis segments. Each segment is a nested array of member lists
+            aligned to the `dimensions` array.
+          items:
+            type: array
+            items:
+              type: array
+              items:
+                type: string
+    ExportedDataGrid:
+      type: object
+      properties:
+        pov:
+          type: array
+          description: POV members returned in the exported grid. This is response data, not a FormExportDataRequest field.
+          items:
+            type: string
+        columns:
+          type: array
+          items:
+            type: array
+            items:
+              type: string
+        rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/DataGridRow'
+        gridInfo:
+          $ref: '#/components/schemas/DataGridInfo'
+    DataImportStatus:
+      type: object
+      properties:
+        numAcceptedCells:
+          type: integer
+        numRejectedCells:
+          type: integer
+        numUpdatedCells:
+          type: integer
+        rejectedCells:
+          type: array
+          description: First 100 rejected cell coordinates.
+          items:
+            type: string
+        rejectedCellsWithDetails:
+          type: array
+          description: Detailed rejected-cell entries returned only when requested with `customParams.IncludeRejectedCellsWithDetails=true`.
+          items:
+            $ref: '#/components/schemas/RejectedCellDetails'
+        updatedCellsWithDetails:
+          type: array
+          description: First 100 changed cells returned only when requested with `customParams.IncludeUpdatedCellsWithDetails=true`. Values are compared from the form grid after initial after-load callbacks to the final displayed form grid after import save activities and a normal reload of the same form page.
+          items:
+            $ref: '#/components/schemas/UpdatedCellDetails'
+    RejectedCellDetails:
+      type: object
+      properties:
+        memberNames:
+          type: array
+          description: Member names that identify the rejected cell intersection.
+          items:
+            type: string
+        readOnlyReasons:
+          type: array
+          description: Read-only reasons for the rejected cell, when applicable.
+          items:
+            type: string
+        otherReasons:
+          type: array
+          description: Additional validation reasons, such as invalid numeric, date, percentage, or smart-list data.
+          items:
+            type: string
+    UpdatedCellDetails:
+      type: object
+      properties:
+        memberNames:
+          type: array
+          description: Member names that identify the changed cell intersection in Planning grid order for compact display.
+          items:
+            type: string
+        members:
+          type: object
+          description: Dimension-to-member map for the same changed cell intersection. This is the preferred machine-readable representation for AI and automation clients.
+          additionalProperties:
+            type: string
+          example:
+            Currency: USD
+            Scenario: Current
+            Version: BU Version_1
+            Account: Salary
+            Entity: CA
+            Years: FY19
+            Period: Jan
+            Employee: Employee 1
+        oldValue:
+          type: string
+          description: Cell value after initial after-load callbacks and before applying the import payload.
+        newValue:
+          type: string
+          description: Final displayed form value after import save activities and a normal reload of the same form page.
+    DataGridRow:
+      type: object
+      properties:
+        headers:
+          type: array
+          items:
+            type: string
+        data:
+          type: array
+          description: Cell values. Values may be numbers, strings, or server markers such as `#missing`.
+          items:
+            oneOf:
+              - type: number
+              - type: string
+              - type: integer
+        cellNotes:
+          type: array
+          description: |
+            Cell-note lists aligned by index with `data`. For slice exports with
+            `exportPlanningData=true`, columns without notes have empty lists;
+            the field is omitted when the row has no notes. For imports, the array
+            may be shorter than submitted `data`; omitted entries are no-ops.
+            Do not pad import arrays to the loaded form's column count.
+          items:
+            type: array
+            items:
+              $ref: '#/components/schemas/CellNote'
+        supportingDetail:
+          type: array
+          description: |
+            Supporting-detail entries aligned by index with `data`. For slice
+            exports with `exportPlanningData=true`, columns without detail have
+            null entries; the field is omitted when the row has no detail. For
+            imports, the array may be shorter than submitted `data`; omitted
+            entries are no-ops. Do not pad import arrays to the loaded form's column count.
+          items:
+            $ref: '#/components/schemas/SupportingDetail'
+    CellNote:
+      type: object
+      properties:
+        contents:
+          type: string
+    SupportingDetail:
+      type: object
+      nullable: true
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/SupportingDetailItem'
+    SupportingDetailItem:
+      type: object
+      properties:
+        label:
+          type: string
+        operator:
+          type: string
+          description: Arithmetic operator used by the supporting-detail item.
+        value:
+          type: string
+        position:
+          type: integer
+        generation:
+          type: integer
+    DataGridInfo:
+      type: object
+      properties:
+        cubeName:
+          type: string
+        povDimNames:
+          type: array
+          items:
+            type: string
+        pageDimNames:
+          type: array
+          items:
+            type: string
+        rowDimNames:
+          type: array
+          items:
+            type: string
+        columnDimNames:
+          type: array
+          items:
+            type: string
+        allowedPageMembersByDim:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string

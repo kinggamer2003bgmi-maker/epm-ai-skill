@@ -1,0 +1,4151 @@
+{
+  "schemaVersion": 1,
+  "sourceWorkbook": "SM_objectives_account_mapping_300.xlsx",
+  "packageAdjustments": ["Includes EPS and Earnings Per Share synonyms and the Earnings Per Share candidate in the Earnings per Share (EPS) entry; all candidates require live model verification."],
+  "entryCount": 300,
+  "entries": [
+    {
+      "objective": "Accrual Management",
+      "accounts": [
+        "Adj. to Allowance for Doubtful Accounts",
+        "Adj. to Prepaid Expenses",
+        "Allowance for Doubtful Accounts",
+        "Change in Accounts Receivable due to Non-Cash Activity",
+        "Change in Allowance for Doubtful Accounts",
+        "Change in Allowance for Doubtful Accounts due to Non-Cash Activity",
+        "Change in Marketable Securities due to Non-Cash Activity",
+        "Change in Net Accounts Receivable due to Non-Cash Activity",
+        "Change in Prepaid Expenses",
+        "Change in Prepaid Expenses due to Non-Cash Activity",
+        "Change in Total Marketable Securities due to Non-Cash Activity",
+        "Interest on Marketable Securities",
+        "OFS_Car Allowance",
+        "Prepaid Expenses"
+      ]
+    },
+    {
+      "objective": "AP",
+      "accounts": [
+        "Adj. to Allowance for Doubtful Accounts",
+        "Adj. to Prepaid Expenses",
+        "Allowance for Doubtful Accounts",
+        "Change in Accounts Receivable due to Non-Cash Activity",
+        "Change in Allowance for Doubtful Accounts",
+        "Change in Allowance for Doubtful Accounts due to Non-Cash Activity",
+        "Change in Marketable Securities due to Non-Cash Activity",
+        "Change in Net Accounts Receivable due to Non-Cash Activity",
+        "Change in Prepaid Expenses",
+        "Change in Prepaid Expenses due to Non-Cash Activity",
+        "Change in Total Marketable Securities due to Non-Cash Activity",
+        "Interest on Marketable Securities",
+        "OFS_Car Allowance",
+        "Prepaid Expenses"
+      ]
+    },
+    {
+      "objective": "AR",
+      "accounts": [
+        "Adj. to Allowance for Doubtful Accounts",
+        "Adj. to Prepaid Expenses",
+        "Allowance for Doubtful Accounts",
+        "Change in Accounts Receivable due to Non-Cash Activity",
+        "Change in Allowance for Doubtful Accounts",
+        "Change in Allowance for Doubtful Accounts due to Non-Cash Activity",
+        "Change in Marketable Securities due to Non-Cash Activity",
+        "Change in Net Accounts Receivable due to Non-Cash Activity",
+        "Change in Prepaid Expenses",
+        "Change in Prepaid Expenses due to Non-Cash Activity",
+        "Change in Total Marketable Securities due to Non-Cash Activity",
+        "Interest on Marketable Securities",
+        "OFS_Car Allowance",
+        "Prepaid Expenses"
+      ]
+    },
+    {
+      "objective": "Asset Efficiency",
+      "accounts": [
+        "Accumulated Depreciation",
+        "Adj. to Gross Fixed Assets",
+        "Admin Depreciation",
+        "Amortization Expense",
+        "Amortization of Intangible Assets - Cur",
+        "Amortization of Intangible Assets - Current",
+        "Change in Gross Fixed Assets due to Acquisition",
+        "DC Depreciation",
+        "Depreciation & Amortization",
+        "Depreciation Expense",
+        "Gross Fixed Assets",
+        "Long Term Assets",
+        "OFS_Amortization",
+        "OFS_Depreciation",
+        "OFS_Depreciation and Amortization",
+        "Project Depreciation",
+        "Total Amortization"
+      ]
+    },
+    {
+      "objective": "Bad Debt Reduction",
+      "accounts": [
+        "Adj. to Allowance for Doubtful Accounts",
+        "Allowance for Doubtful Accounts",
+        "Change in Allowance for Doubtful Accounts",
+        "Change in Allowance for Doubtful Accounts due to Non-Cash Activity"
+      ]
+    },
+    {
+      "objective": "Balance Sheet Strength",
+      "accounts": [
+        "Acquired Assets",
+        "Additions to Intangible Assets - Current",
+        "Adj. to Gross Fixed Assets",
+        "Adj. to Intangible Assets - Current",
+        "Adj. to Intercompany Current Assetsts",
+        "Adj. to Other Current Assetsts - Non-Operating",
+        "Adj. to Other Current Assetsts - Operating",
+        "Adj. to Total Current Assetsts",
+        "AFUDC - Equity",
+        "Amortization of Intangible Assets - Cur",
+        "Amortization of Intangible Assets - Current",
+        "Capital gifts released to Hospitals' unrestricted net assets",
+        "Capital/other gifts released to unrestricted net assets",
+        "Change in I/C Current Assetsts due to Acquisition",
+        "Change in Intangible Assets - Current due to Acquisition",
+        "Change in Intangible Assets - Current due to Non-Cash Activity",
+        "Change in Intercompany Current Assetsts",
+        "Change in Intercompany Current Assetsts due to Non-Cash Activity",
+        "Change in Net Assets",
+        "Change in Other Current Assetsts - Non-Operating",
+        "Change in Other Current Assetsts - Non-Operating due to Non-Cash Activity",
+        "Change in Other Current Assetsts - Operating",
+        "Change in Other Current Assetsts - Operating due to Non-Cash Activity",
+        "Change in Total Current Assetsts",
+        "Change in Total Current Assetsts due to Non-Cash Activity",
+        "Current Assets",
+        "Current Assetsts",
+        "Equity",
+        "Gain on Sale of Assets",
+        "Gross Fixed Assets",
+        "Hospital equity transfers",
+        "Intangible Assets - Current",
+        "Intercompany Current Assetsts",
+        "Investments:/Equity",
+        "L-T Return on Book Equity",
+        "Long Term Assets",
+        "Long Term Liabilities",
+        "Market Value of Other Assets - DDM",
+        "Net Assets",
+        "Net Assets Reclassified from Restrictions",
+        "Net Assets Reclassified from Restrictions/Permanently Restricted",
+        "Net Assets Reclassified from Restrictions/Temporarily Restricted",
+        "Net Assets Reclassified from Restrictions/Unrestricted",
+        "Net Change In Permanently Restricted Net Assets",
+        "Net Change In Temporarily Restricted Net Assets",
+        "Net Change In Total Net Assets and Balance Sheet Check",
+        "Net Change In Unrestricted Net Assets",
+        "Net Fixed Assets",
+        "New Gain on Sale of Assets",
+        "Nonoperating Assets released from Restrictions",
+        "Nonoperating Assets released from Restrictions/Permanently Restricted",
+        "Nonoperating Assets released from Restrictions/Temporarily Restricted",
+        "Nonoperating Assets released from Restrictions/Unrestricted",
+        "OFS_Gain/(Loss) On Sale of Assets",
+        "OFS_Impairment of Assets",
+        "Other Assets",
+        "Other Current Assetsts - Non-Operating",
+        "Other Current Assetsts - Operating",
+        "Other Current Operating Assets- Acquired",
+        "Other Liabilities",
+        "Return on Endowment/Equity",
+        "Total Assets",
+        "Total Change in Net Assets",
+        "Total Current Assetsts",
+        "Total Liabilities & Net Assets",
+        "Total Net Assets, beginning of year",
+        "Total Net Assets, End Of Year",
+        "Transfer from temporarily restricted net assets",
+        "Transfer from unrestricted net assets",
+        "Transfer to permanently restricted net assets",
+        "Transfer to temporarily restricted net assets",
+        "Valuation Adj. for Cost & Equity Method: EP",
+        "Valuation Adj. for Cost & Equity Method: SVA",
+        "Valuation Adj. for Cost and Equity Method: EP",
+        "Valuation Adj. for Cost and Equity Method: SVA"
+      ]
+    },
+    {
+      "objective": "Benefits Optimization",
+      "accounts": [
+        "Benefits",
+        "OFS_Payroll Taxes",
+        "OFS_Total Benefits and Taxes",
+        "Payroll Taxes",
+        "Unrealized Tax Benefit of Losses"
+      ]
+    },
+    {
+      "objective": "Capacity Utilization",
+      "accounts": [
+        "Total Stores Square Feet"
+      ]
+    },
+    {
+      "objective": "Capex Productivity",
+      "accounts": [
+        "Capex - Furniture & Fixtures",
+        "Capex - Leasehold Improvements",
+        "Capital Addition",
+        "Capital Expenditures",
+        "Capital Projects",
+        "Fixed Capital Investment"
+      ]
+    },
+    {
+      "objective": "Capital Structure Optimization",
+      "accounts": [
+        "AFUDC - Debt",
+        "AFUDC - Equity",
+        "Bad Debt",
+        "Current Liabilities",
+        "Equity",
+        "Funding",
+        "Funding Options",
+        "Hospital equity transfers",
+        "Investments:/Equity",
+        "L-T Return on Book Equity",
+        "Long Term Liabilities",
+        "Long-Term Debt",
+        "Market Value of Debt",
+        "Market Value of Other Liabilities - DDM",
+        "OFS_Bad Debt",
+        "Other Liabilities",
+        "Return on Endowment/Equity",
+        "Senior Debt",
+        "Total Int. on L-T Debt",
+        "Total Liabilities & Net Assets",
+        "Valuation Adj. for Cost & Equity Method: EP",
+        "Valuation Adj. for Cost & Equity Method: SVA",
+        "Valuation Adj. for Cost and Equity Method: EP",
+        "Valuation Adj. for Cost and Equity Method: SVA"
+      ]
+    },
+    {
+      "objective": "Care Access",
+      "accounts": [
+        "ALOS-Other Payer",
+        "Contractuals",
+        "Discharges",
+        "Discharges-BCBS",
+        "Discharges-BCBS * ALOS-BCBS",
+        "Discharges-Commercial",
+        "Discharges-Commercial * ALOS-Commercial",
+        "Discharges-Managed Care",
+        "Discharges-Managed Care * ALOS-Managed Care",
+        "Discharges-Medicaid",
+        "Discharges-Medicaid * ALOS-Medicaid",
+        "Discharges-Medicare",
+        "Discharges-Medicare * ALOS-Medicare",
+        "Discharges-Other Governmental",
+        "Discharges-Other Governmental * ALOS-Other Governmental",
+        "Discharges-Other Payer",
+        "Discharges-Other Payer * ALOS-Other Payer",
+        "Discharges-Self-Pay",
+        "Discharges-Self-Pay * ALOS-Self-Pay",
+        "Fixed Expenses",
+        "IP Gross Revenue",
+        "IP Gross Revenue-BCBS",
+        "IP Gross Revenue-Commercial",
+        "IP Gross Revenue-Managed Care",
+        "IP Gross Revenue-Medicaid",
+        "IP Gross Revenue-Medicare",
+        "IP Gross Revenue-Other Governmental",
+        "IP Gross Revenue-Other Payer",
+        "IP Gross Revenue-Self-Pay",
+        "IP-Other Governmental",
+        "IP-Other Payer",
+        "OP Gross Revenue",
+        "OP-Other Governmental",
+        "OP-Other Payer",
+        "Other Governmental",
+        "Other Payer",
+        "Patient Days",
+        "Patient Days-BCBS",
+        "Patient Days-BCBS * IP Rev per PD-BCBS",
+        "Patient Days-Commercial",
+        "Patient Days-Commercial * IP Rev per PD-Commercial",
+        "Patient Days-Managed Care",
+        "Patient Days-Managed Care * IP Rev per PD-Managed Care",
+        "Patient Days-Medicaid",
+        "Patient Days-Medicaid * IP Rev per PD-Medicaid",
+        "Patient Days-Medicare",
+        "Patient Days-Medicare * IP Rev per PD-Medicare",
+        "Patient Days-Other Governmental",
+        "Patient Days-Other Governmental * IP Rev per PD-Other Governmental",
+        "Patient Days-Other Payer",
+        "Patient Days-Other Payer * IP Rev per PD-Other Payer",
+        "Patient Days-Self-Pay",
+        "Patient Days-Self-Pay * IP Rev per PD-Self-Pay",
+        "Total Discharges",
+        "Total Discharges * Payer Mix % BCBS",
+        "Total Discharges * Payer Mix % Commercial",
+        "Total Discharges * Payer Mix % Managed Care",
+        "Total Discharges * Payer Mix % Medicaid",
+        "Total Discharges * Payer Mix % Medicare",
+        "Total Discharges * Payer Mix % Other Governmental",
+        "Total Discharges * Payer Mix % Other Payer",
+        "Total Discharges * Payer Mix % Self-Pay",
+        "Total Patient Days",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA",
+        "Variable Expenses",
+        "Visits"
+      ]
+    },
+    {
+      "objective": "Case",
+      "accounts": [
+        "Contractuals",
+        "Discharges",
+        "Discharges-Medicaid",
+        "Discharges-Medicaid * ALOS-Medicaid",
+        "Discharges-Medicare",
+        "Discharges-Medicare * ALOS-Medicare",
+        "Discharges-Other Governmental",
+        "Discharges-Other Governmental * ALOS-Other Governmental",
+        "Discharges-Other Payer",
+        "Discharges-Other Payer * ALOS-Other Payer",
+        "Fixed Expenses",
+        "Inpatient Gross Revenue",
+        "IP Gross Revenue",
+        "IP Gross Revenue-Medicaid",
+        "IP Gross Revenue-Medicare",
+        "IP Gross Revenue-Other Governmental",
+        "IP Gross Revenue-Other Payer",
+        "IP Rev per PD-Other Payer",
+        "IP-Other Governmental",
+        "IP-Other Payer",
+        "OP Gross Revenue",
+        "OP-Other Governmental",
+        "OP-Other Payer",
+        "Other Governmental",
+        "Other Payer",
+        "Patient Days",
+        "Patient Days-Medicaid",
+        "Patient Days-Medicare",
+        "Patient Days-Other Governmental",
+        "Patient Days-Other Governmental * IP Rev per PD-Other Governmental",
+        "Patient Days-Other Payer",
+        "Patient Days-Other Payer * IP Rev per PD-Other Payer",
+        "Total Discharges",
+        "Total Patient Days",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA",
+        "Variable Expenses",
+        "Visits"
+      ]
+    },
+    {
+      "objective": "Cash Conversion Cycle",
+      "accounts": [
+        "Adj. to Inventory",
+        "Adj. to Prepaid Expenses",
+        "Change in Accounts Receivable due to Non-Cash Activity",
+        "Change in Inventory",
+        "Change in Inventory due to Acquisition",
+        "Change in Inventory due to Non-Cash Activity",
+        "Change in Net Accounts Receivable due to Non-Cash Activity",
+        "Change in Prepaid Expenses",
+        "Change in Prepaid Expenses due to Non-Cash Activity",
+        "Current Liabilities",
+        "Inventory",
+        "Long Term Liabilities",
+        "Market Value of Other Liabilities - DDM",
+        "Other Liabilities",
+        "Prepaid Expenses",
+        "Total Liabilities & Net Assets"
+      ]
+    },
+    {
+      "objective": "Cash Short Control",
+      "accounts": [
+        "Bank Card Charges",
+        "Write-Offs"
+      ]
+    },
+    {
+      "objective": "Claims Control",
+      "accounts": [
+        "Accident Claims",
+        "Bad Debt",
+        "Bad Debts & Cash Short",
+        "General Insurance",
+        "OFS_Bad Debt",
+        "OFS_Insurance"
+      ]
+    },
+    {
+      "objective": "Claims Management",
+      "accounts": [
+        "Accident Claims",
+        "General Insurance",
+        "OFS_Insurance"
+      ]
+    },
+    {
+      "objective": "Counterparty Risk",
+      "accounts": [
+        "Adj. to Allowance for Doubtful Accounts",
+        "Allowance for Doubtful Accounts",
+        "Change in Allowance for Doubtful Accounts",
+        "OFS_Car Allowance"
+      ]
+    },
+    {
+      "objective": "Coverage",
+      "accounts": [
+        "AFUDC - Debt",
+        "Bad Debt",
+        "Bad Debts & Cash Short",
+        "Bond Issue Expense",
+        "Interest Expense",
+        "Interest Expense on Internal Payable (for Internal Bank)",
+        "Long-Term Debt",
+        "Market Value of Debt",
+        "OFS_Bad Debt",
+        "Other Interest Expense",
+        "Senior Debt",
+        "Total Int. on L-T Debt",
+        "Total Interest Expense",
+        "Total Long-Term Interest Expense",
+        "Total Short-Term Interest Expense"
+      ]
+    },
+    {
+      "objective": "Credit",
+      "accounts": [
+        "Adj. to Allowance for Doubtful Accounts",
+        "Allowance for Doubtful Accounts",
+        "Change in Allowance for Doubtful Accounts",
+        "OFS_Car Allowance"
+      ]
+    },
+    {
+      "objective": "Customer Acquisition",
+      "accounts": [
+        "Admitted Students",
+        "Admitted Students/Graduate",
+        "Admitted Students/Undergraduate",
+        "Advertising",
+        "Change in Cash due to Acquisition",
+        "Change in Current Deferred Tax Asset due to Acquisition",
+        "Change in Gross Fixed Assets due to Acquisition",
+        "Change in I/C Current Assetsts due to Acquisition",
+        "Change in Intangible Assets - Current due to Acquisition",
+        "Change in Inventory due to Acquisition",
+        "Financing Due to Acquisition",
+        "New / Move",
+        "New / Move (-1y)"
+      ]
+    },
+    {
+      "objective": "Customer Retention",
+      "accounts": [
+        "Charity",
+        "Student Aid",
+        "Student Aid - Auxiliary",
+        "Student Aid - Tuition",
+        "Sublease Income"
+      ]
+    },
+    {
+      "objective": "Debt Service",
+      "accounts": [
+        "AFUDC - Debt",
+        "Bad Debt",
+        "Bad Debts & Cash Short",
+        "Bond Issue Expense",
+        "Interest Expense",
+        "Interest Expense on Internal Payable (for Internal Bank)",
+        "Long-Term Debt",
+        "Market Value of Debt",
+        "OFS_Bad Debt",
+        "Other Interest Expense",
+        "Senior Debt",
+        "Total Int. on L-T Debt",
+        "Total Interest Expense",
+        "Total Long-Term Interest Expense",
+        "Total Short-Term Interest Expense"
+      ]
+    },
+    {
+      "objective": "Depreciation",
+      "accounts": [
+        "Accumulated Depreciation",
+        "Adj. to Gross Fixed Assets",
+        "Admin Depreciation",
+        "Amortization Expense",
+        "Amortization of Intangible Assets - Cur",
+        "Amortization of Intangible Assets - Current",
+        "Change in Gross Fixed Assets due to Acquisition",
+        "DC Depreciation",
+        "Depreciation & Amortization",
+        "Depreciation Expense",
+        "Gross Fixed Assets",
+        "Long Term Assets",
+        "OFS_Amortization",
+        "OFS_Depreciation",
+        "OFS_Depreciation and Amortization",
+        "Project Depreciation",
+        "Total Amortization"
+      ]
+    },
+    {
+      "objective": "Distribution Efficiency",
+      "accounts": [
+        "Distribution Service Center",
+        "DSC Operations % of Sales",
+        "Warehouse Shrink"
+      ]
+    },
+    {
+      "objective": "Donation Income",
+      "accounts": [
+        "Auxiliary Enterprise Expense",
+        "Capital gifts released to Hospitals' unrestricted net assets",
+        "Capital/other gifts released from restrictions",
+        "Capital/other gifts released to unrestricted net assets",
+        "Endowment",
+        "Endowment Income",
+        "Expendable Gifts invested in the endowment",
+        "Interest Income on Internal Receivable (for Internal Bank)",
+        "Net Assets",
+        "Net Assets Reclassified from Restrictions/Permanently Restricted",
+        "Net Assets Reclassified from Restrictions/Temporarily Restricted",
+        "Net Assets Reclassified from Restrictions/Unrestricted",
+        "Net Change In Permanently Restricted Net Assets",
+        "Net Change In Temporarily Restricted Net Assets",
+        "Net Change In Unrestricted Net Assets",
+        "Nonoperating Assets released from Restrictions/Permanently Restricted",
+        "Nonoperating Assets released from Restrictions/Temporarily Restricted",
+        "Nonoperating Assets released from Restrictions/Unrestricted",
+        "Nonoperating Expense",
+        "Nonoperating Expense/Permanently Restricted",
+        "Nonoperating Expense/Temporarily Restricted",
+        "Nonoperating Expense/Unrestricted",
+        "Nonoperating Income",
+        "Operating Expenses",
+        "Other Losses",
+        "Other Losses/Permanently Restricted",
+        "Other Losses/Temporarily Restricted",
+        "Other Losses/Unrestricted",
+        "Return on Endowment",
+        "Return on Endowment/Cash",
+        "Return on Endowment/Equity",
+        "Return on Endowment/Fixed Income",
+        "Swap interest and unrealized losses",
+        "Total Expenses",
+        "Transfer from temporarily restricted net assets",
+        "Transfer from unrestricted net assets",
+        "Transfer to permanently restricted net assets",
+        "Transfer to temporarily restricted net assets",
+        "Tuition + Endowment Payout",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA"
+      ]
+    },
+    {
+      "objective": "Endowment",
+      "accounts": [
+        "Auxiliary Enterprise Expense",
+        "Capital gifts released to Hospitals' unrestricted net assets",
+        "Capital/other gifts released from restrictions",
+        "Capital/other gifts released to unrestricted net assets",
+        "Endowment",
+        "Endowment Income",
+        "Expendable Gifts invested in the endowment",
+        "Interest Income on Internal Receivable (for Internal Bank)",
+        "Net Assets",
+        "Net Assets Reclassified from Restrictions/Permanently Restricted",
+        "Net Assets Reclassified from Restrictions/Temporarily Restricted",
+        "Net Assets Reclassified from Restrictions/Unrestricted",
+        "Net Change In Permanently Restricted Net Assets",
+        "Net Change In Temporarily Restricted Net Assets",
+        "Net Change In Unrestricted Net Assets",
+        "Nonoperating Assets released from Restrictions/Permanently Restricted",
+        "Nonoperating Assets released from Restrictions/Temporarily Restricted",
+        "Nonoperating Assets released from Restrictions/Unrestricted",
+        "Nonoperating Expense",
+        "Nonoperating Expense/Permanently Restricted",
+        "Nonoperating Expense/Temporarily Restricted",
+        "Nonoperating Expense/Unrestricted",
+        "Nonoperating Income",
+        "Operating Expenses",
+        "Other Losses",
+        "Other Losses/Permanently Restricted",
+        "Other Losses/Temporarily Restricted",
+        "Other Losses/Unrestricted",
+        "Return on Endowment",
+        "Return on Endowment/Cash",
+        "Return on Endowment/Equity",
+        "Return on Endowment/Fixed Income",
+        "Swap interest and unrealized losses",
+        "Total Expenses",
+        "Transfer from temporarily restricted net assets",
+        "Transfer from unrestricted net assets",
+        "Transfer to permanently restricted net assets",
+        "Transfer to temporarily restricted net assets",
+        "Tuition + Endowment Payout",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA"
+      ]
+    },
+    {
+      "objective": "Energy Cost Control",
+      "accounts": [
+        "Fuel & Purchases",
+        "Utility Expense"
+      ]
+    },
+    {
+      "objective": "Facility Productivity",
+      "accounts": [
+        "Closings Due to Superstore",
+        "Closings Due to Superstores",
+        "Closings Due to Superstores/Brand A",
+        "Closings Due to Superstores/Brand B",
+        "Closings Due to Superstores/Factory",
+        "Current Year Accum. New Stores",
+        "Current Year Accum. New Stores/Brand A",
+        "Current Year Accum. New Stores/Brand B",
+        "Current Year New Stores",
+        "Current Year New Stores/Brand A",
+        "Current Year New Stores/Brand B",
+        "Current Year New Stores/Factory",
+        "Freight- Stores",
+        "New Store Allowances",
+        "Store Shrink",
+        "Target Current Year New Stores",
+        "Target Current Year New Stores/Brand A",
+        "Target Current Year New Stores/Brand B",
+        "Target Current Year New Stores/Factory",
+        "Total Stores",
+        "Total Stores Square Feet",
+        "Total Stores/Brand A",
+        "Total Stores/Brand B",
+        "Total Stores/Factory"
+      ]
+    },
+    {
+      "objective": "Footprint Optimization",
+      "accounts": [
+        "Closings",
+        "Closings Due to Performance",
+        "Closings Due to Relocation",
+        "Closings Due to Superstore",
+        "Closings Due to Superstores",
+        "Closings Due to Superstores/Brand A",
+        "Closings Due to Superstores/Brand B",
+        "Closings Due to Superstores/Factory",
+        "Current Year Accum. New Stores",
+        "Current Year Accum. New Stores/Brand A",
+        "Current Year Accum. New Stores/Brand B",
+        "Current Year New Stores",
+        "Current Year New Stores/Brand A",
+        "Current Year New Stores/Brand B",
+        "Current Year New Stores/Factory",
+        "Current Year Relocations",
+        "Current Year Relocations/Brand A",
+        "Current Year Relocations/Brand B",
+        "Current Year Relocations/Factory",
+        "New Store Allowances",
+        "Pre-Opening and Closing Costs",
+        "Target Current Year New Stores",
+        "Target Current Year New Stores/Brand A",
+        "Target Current Year New Stores/Brand B",
+        "Target Current Year New Stores/Factory",
+        "Target Current Year Relocations",
+        "Target Current Year Relocations/Brand A",
+        "Target Current Year Relocations/Brand B",
+        "Target Current Year Relocations/Factory",
+        "Total Expense Closing"
+      ]
+    },
+    {
+      "objective": "Fraud",
+      "accounts": [
+        "Bank Card Charges",
+        "Write-Offs"
+      ]
+    },
+    {
+      "objective": "Free Cash Flow",
+      "accounts": [
+        "Capex - Furniture & Fixtures",
+        "Capex - Leasehold Improvements",
+        "Capital Addition",
+        "Capital Expenditures",
+        "Fixed Capital Investment",
+        "Free Cash Flow Residual Value Method"
+      ]
+    },
+    {
+      "objective": "Freight",
+      "accounts": [
+        "AFUDC - Debt",
+        "AFUDC - Equity",
+        "DC Depreciation",
+        "Distribution Service Center",
+        "Freight- Capitalization",
+        "Freight- DC",
+        "Freight- Stores"
+      ]
+    },
+    {
+      "objective": "Fuel",
+      "accounts": [
+        "Interest on Excess Mkt. Securities",
+        "Minority Interest in Income",
+        "Net Operating Revenues",
+        "O & M Expense",
+        "Operating Revenues",
+        "Other Expenses & Losses",
+        "Other Interest Income",
+        "Total Interest Income",
+        "Total Operating Revenues",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA"
+      ]
+    },
+    {
+      "objective": "Funding Mix",
+      "accounts": [
+        "Funding",
+        "Funding Options",
+        "Market Value of Debt",
+        "Market Value of Other Assets - DDM",
+        "Market Value of Other Liabilities - DDM"
+      ]
+    },
+    {
+      "objective": "General & Administrative Efficiency",
+      "accounts": [
+        "Admin Depreciation",
+        "Admin Drop Off Rate",
+        "Administrative Expenses",
+        "Distribution Service Center",
+        "Double Fold",
+        "OFS_Office and General Expense",
+        "OFS_Support Revenue",
+        "OFS_Total Office Expense",
+        "Other Admin",
+        "Sales & Sales Corporate Adjustment"
+      ]
+    },
+    {
+      "objective": "Generation Efficiency",
+      "accounts": [
+        "Interest on Excess Mkt. Securities",
+        "Minority Interest in Income",
+        "Net Operating Revenues",
+        "O & M Expense",
+        "Operating Revenues",
+        "Other Expenses & Losses",
+        "Other Interest Income",
+        "Total Interest Income",
+        "Total Operating Revenues",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA"
+      ]
+    },
+    {
+      "objective": "Geographic Expansion",
+      "accounts": [
+        "Capital Addition",
+        "Capital Expenditures",
+        "Capital Projects",
+        "Change in Cash due to Acquisition",
+        "Change in Current Deferred Tax Asset due to Acquisition",
+        "Change in Gross Fixed Assets due to Acquisition",
+        "Change in I/C Current Assetsts due to Acquisition",
+        "Change in Intangible Assets - Current due to Acquisition",
+        "Change in Inventory due to Acquisition",
+        "Current Year Accum. New Stores",
+        "Current Year Accum. New Stores/Brand A",
+        "Current Year Accum. New Stores/Brand B",
+        "Current Year New Stores",
+        "Current Year New Stores/Brand A",
+        "Current Year New Stores/Brand B",
+        "Current Year New Stores/Factory",
+        "Financing Due to Acquisition",
+        "New Store Allowances",
+        "Target Current Year New Stores",
+        "Target Current Year New Stores/Brand A",
+        "Target Current Year New Stores/Brand B",
+        "Target Current Year New Stores/Factory"
+      ]
+    },
+    {
+      "objective": "Gross Margin Expansion",
+      "accounts": [
+        "Cash Discounts Domestic $",
+        "Cost of Goods Sold",
+        "Freight- Capitalization",
+        "Freight- DC",
+        "Freight- Stores",
+        "Fuel & Purchases",
+        "Gross Profit",
+        "Gross Profit Variance from Base",
+        "Gross Retirements",
+        "Interest Income",
+        "Interest on Excess Mkt. Securities",
+        "Minority Interest in Income",
+        "Misc. Other Expenses & Losses",
+        "OFS_Gross Profit",
+        "OFS_Other Cost of sales",
+        "OFS_Total Cost Of Sales",
+        "Other Expense",
+        "Other Expenses & Losses",
+        "Other Interest Income",
+        "Other Product COS",
+        "Sales",
+        "Store Shrink",
+        "Supplies, Bags & Postage",
+        "Total Expense Pre-Opening",
+        "Total Interest Income",
+        "Total Purchases",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA",
+        "Warehouse Shrink"
+      ]
+    },
+    {
+      "objective": "Insurance",
+      "accounts": [
+        "Accident Claims",
+        "General Insurance",
+        "OFS_Insurance"
+      ]
+    },
+    {
+      "objective": "Interest Expense Control",
+      "accounts": [
+        "AFUDC - Debt",
+        "AFUDC - Equity",
+        "Bond Issue Expense",
+        "Interest Capitalized",
+        "Interest Expense",
+        "Interest Expense on Internal Payable (for Internal Bank)",
+        "Other Interest Expense",
+        "Total Interest Expense",
+        "Total Long-Term Interest Expense",
+        "Total Short-Term Interest Expense"
+      ]
+    },
+    {
+      "objective": "Inventory Turns",
+      "accounts": [
+        "Adj. to Allowance for Doubtful Accounts",
+        "Adj. to Inventory",
+        "Adj. to Prepaid Expenses",
+        "Allowance for Doubtful Accounts",
+        "Change in Accounts Receivable due to Non-Cash Activity",
+        "Change in Allowance for Doubtful Accounts",
+        "Change in Allowance for Doubtful Accounts due to Non-Cash Activity",
+        "Change in Inventory",
+        "Change in Inventory due to Acquisition",
+        "Change in Inventory due to Non-Cash Activity",
+        "Change in Net Accounts Receivable due to Non-Cash Activity",
+        "Change in Prepaid Expenses",
+        "Change in Prepaid Expenses due to Non-Cash Activity",
+        "Current Stock Price",
+        "Inventory",
+        "Prepaid Expenses"
+      ]
+    },
+    {
+      "objective": "Labor Productivity",
+      "accounts": [
+        "Interest Income",
+        "Non-Selling Payroll",
+        "OFS_Labor Expense",
+        "OFS_Payroll Taxes",
+        "Other Product COS",
+        "Payroll Taxes",
+        "Salaries and Wages",
+        "Salary Expense",
+        "Selling Payroll",
+        "Supplies, Bags & Postage",
+        "Total Expense Pre-Opening",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA"
+      ]
+    },
+    {
+      "objective": "Liquidity",
+      "accounts": [
+        "Funding",
+        "Funding Options",
+        "Market Value of Debt",
+        "Market Value of Other Assets - DDM",
+        "Market Value of Other Liabilities - DDM"
+      ]
+    },
+    {
+      "objective": "Liquidity Buffer",
+      "accounts": [
+        "Adj. to Cash",
+        "Bad Debts & Cash Short",
+        "Cash",
+        "Cash Discounts Domestic $",
+        "Cash/Cash Equivalents",
+        "Change in Accounts Receivable due to Non-Cash Activity",
+        "Change in Allowance for Doubtful Accounts due to Non-Cash Activity",
+        "Change in Cash",
+        "Change in Cash due to Acquisition",
+        "Change in Current Deferred Tax Asset due to Non-Cash Activity",
+        "Change in Intangible Assets - Current due to Non-Cash Activity",
+        "Change in Intercompany Current Assetsts due to Non-Cash Activity",
+        "Change in Inventory due to Non-Cash Activity",
+        "Change in Marketable Securities due to Non-Cash Activity",
+        "Change in Net Accounts Receivable due to Non-Cash Activity",
+        "Change in Other Current Assetsts - Non-Operating due to Non-Cash Activity",
+        "Change in Other Current Assetsts - Operating due to Non-Cash Activity",
+        "Change in Prepaid Expenses due to Non-Cash Activity",
+        "Change in Total Current Assetsts due to Non-Cash Activity",
+        "Change in Total Marketable Securities due to Non-Cash Activity",
+        "Free Cash Flow Residual Value Method",
+        "Interest on Marketable Securities",
+        "Investments:/Cash",
+        "Net Cash From Operations",
+        "Return on Endowment/Cash"
+      ]
+    },
+    {
+      "objective": "Logistics Optimization",
+      "accounts": [
+        "AFUDC - Debt",
+        "AFUDC - Equity",
+        "DC Depreciation",
+        "Distribution Service Center",
+        "Freight- Capitalization",
+        "Freight- DC",
+        "Freight- Stores"
+      ]
+    },
+    {
+      "objective": "Market",
+      "accounts": [
+        "Capital Addition",
+        "Capital Expenditures",
+        "Capital Projects",
+        "Change in Cash due to Acquisition",
+        "Change in Current Deferred Tax Asset due to Acquisition",
+        "Change in Gross Fixed Assets due to Acquisition",
+        "Change in I/C Current Assetsts due to Acquisition",
+        "Change in Intangible Assets - Current due to Acquisition",
+        "Change in Inventory due to Acquisition",
+        "Current Year Accum. New Stores",
+        "Current Year Accum. New Stores/Brand A",
+        "Current Year Accum. New Stores/Brand B",
+        "Current Year New Stores",
+        "Current Year New Stores/Brand A",
+        "Current Year New Stores/Brand B",
+        "Current Year New Stores/Factory",
+        "Financing Due to Acquisition",
+        "New Store Allowances",
+        "Target Current Year New Stores",
+        "Target Current Year New Stores/Brand A",
+        "Target Current Year New Stores/Brand B",
+        "Target Current Year New Stores/Factory"
+      ]
+    },
+    {
+      "objective": "Member",
+      "accounts": [
+        "Commercial",
+        "Contractuals",
+        "Discharges-BCBS",
+        "Discharges-BCBS * ALOS-BCBS",
+        "Discharges-Commercial",
+        "Discharges-Commercial * ALOS-Commercial",
+        "Discharges-Managed Care",
+        "Discharges-Managed Care * ALOS-Managed Care",
+        "Discharges-Medicaid",
+        "Discharges-Medicaid * ALOS-Medicaid",
+        "Discharges-Medicare",
+        "Discharges-Medicare * ALOS-Medicare",
+        "Discharges-Self-Pay",
+        "Discharges-Self-Pay * ALOS-Self-Pay",
+        "Fixed Expenses",
+        "IP Gross Revenue-BCBS",
+        "IP Gross Revenue-Commercial",
+        "IP Gross Revenue-Managed Care",
+        "IP Gross Revenue-Medicaid",
+        "IP Gross Revenue-Medicare",
+        "IP Gross Revenue-Self-Pay",
+        "IP-Commercial",
+        "IP-Managed Care",
+        "IP-Medicaid",
+        "IP-Medicare",
+        "IP-Other Governmental",
+        "IP-Other Payer",
+        "IP-Self-Pay",
+        "Managed Care",
+        "Medicaid",
+        "Medicare",
+        "OP-Commercial",
+        "OP-Managed Care",
+        "OP-Medicaid",
+        "OP-Medicare",
+        "OP-Other Governmental",
+        "OP-Other Payer",
+        "OP-Self-Pay",
+        "Other Governmental",
+        "Other Payer",
+        "Patient Days-BCBS",
+        "Patient Days-Commercial",
+        "Patient Days-Managed Care",
+        "Patient Days-Medicaid",
+        "Patient Days-Medicaid * IP Rev per PD-Medicaid",
+        "Patient Days-Medicare",
+        "Patient Days-Medicare * IP Rev per PD-Medicare",
+        "Patient Days-Self-Pay",
+        "Payer Mix % BCBS",
+        "Payer Mix % Commercial",
+        "Payer Mix % Managed Care",
+        "Payer Mix % Medicaid",
+        "Payer Mix % Medicare",
+        "Payer Mix % Other Governmental",
+        "Payer Mix % Other Payer",
+        "Payer Mix % Self-Pay",
+        "Self-Pay",
+        "Total Discharges * Payer Mix % BCBS",
+        "Total Discharges * Payer Mix % Commercial",
+        "Total Discharges * Payer Mix % Managed Care",
+        "Total Discharges * Payer Mix % Medicaid",
+        "Total Discharges * Payer Mix % Medicare",
+        "Total Discharges * Payer Mix % Other Governmental",
+        "Total Discharges * Payer Mix % Other Payer",
+        "Total Discharges * Payer Mix % Self-Pay",
+        "Total Payer Mix %",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA",
+        "Variable Expenses"
+      ]
+    },
+    {
+      "objective": "Mix Improvement",
+      "accounts": [
+        "Commercial",
+        "Detailed D&A",
+        "Discharges-BCBS",
+        "Discharges-BCBS * ALOS-BCBS",
+        "Discharges-Commercial",
+        "Discharges-Commercial * ALOS-Commercial",
+        "Discharges-Managed Care",
+        "Discharges-Managed Care * ALOS-Managed Care",
+        "Discharges-Self-Pay",
+        "Discharges-Self-Pay * ALOS-Self-Pay",
+        "Interest",
+        "IP Gross Revenue-BCBS",
+        "IP Gross Revenue-Commercial",
+        "IP Gross Revenue-Managed Care",
+        "IP Gross Revenue-Self-Pay",
+        "IP-Commercial",
+        "IP-Managed Care",
+        "IP-Self-Pay",
+        "Managed Care",
+        "Misc. Other Expenses & Losses",
+        "Misc. Other Income / Expense",
+        "Non Operating Activity",
+        "OFS_FOG Expense",
+        "OFS_Interest (Income)/Expense",
+        "OFS_Miscellaneous Expenses",
+        "OFS_Other (Income)/Expense",
+        "OFS_Other Non Operating Income/Expense",
+        "OFS_Other Selling Expense",
+        "OFS_Selling Expense",
+        "OFS_Total Expenses",
+        "OFS_Total Facilities Expenses",
+        "OFS_Total Marketing Expense",
+        "OFS_Total Other Expenses",
+        "OFS_Total Selling Expense",
+        "OFS_Total Travel and Entertainment Expense",
+        "OP-Commercial",
+        "OP-Managed Care",
+        "OP-Self-Pay",
+        "Operating Activity",
+        "Other Expense",
+        "Other Expenses & Losses",
+        "Other Interest Income",
+        "Patient Days-BCBS",
+        "Patient Days-BCBS * IP Rev per PD-BCBS",
+        "Patient Days-Commercial",
+        "Patient Days-Commercial * IP Rev per PD-Commercial",
+        "Patient Days-Managed Care",
+        "Patient Days-Managed Care * IP Rev per PD-Managed Care",
+        "Patient Days-Self-Pay",
+        "Patient Days-Self-Pay * IP Rev per PD-Self-Pay",
+        "Payer Mix % BCBS",
+        "Payer Mix % Commercial",
+        "Payer Mix % Managed Care",
+        "Payer Mix % Medicaid",
+        "Payer Mix % Medicare",
+        "Payer Mix % Other Governmental",
+        "Payer Mix % Other Payer",
+        "Payer Mix % Self-Pay",
+        "Self-Pay",
+        "Selling Expense",
+        "Total Discharges * Payer Mix % BCBS",
+        "Total Discharges * Payer Mix % Commercial",
+        "Total Discharges * Payer Mix % Managed Care",
+        "Total Discharges * Payer Mix % Medicaid",
+        "Total Discharges * Payer Mix % Medicare",
+        "Total Discharges * Payer Mix % Other Governmental",
+        "Total Discharges * Payer Mix % Other Payer",
+        "Total Discharges * Payer Mix % Self-Pay",
+        "Total Interest Income",
+        "Total Payer Mix %",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA"
+      ]
+    },
+    {
+      "objective": "Model Governance",
+      "accounts": [
+        "Assumption Factors",
+        "Avg. Size Assumptions",
+        "Free Cash Flow Residual Value Method"
+      ]
+    },
+    {
+      "objective": "Net Income Growth",
+      "accounts": [
+        "Gross Profit",
+        "Gross Profit Variance from Base",
+        "Income After Taxes",
+        "Net Operating Profit",
+        "OFS_Gross Profit",
+        "Operating Profit",
+        "Operating Profit (Before D&A)"
+      ]
+    },
+    {
+      "objective": "Occupancy Cost Control",
+      "accounts": [
+        "Additions to Intangible Assets - Current",
+        "Adj. to Current Deferred Tax Asset",
+        "Adj. to Intangible Assets - Current",
+        "Adj. to Intercompany Current Assetsts",
+        "Adj. to Other Current Assetsts - Non-Operating",
+        "Adj. to Other Current Assetsts - Operating",
+        "Adj. to Total Current Assetsts",
+        "Amortization of Intangible Assets - Current",
+        "Base Rent",
+        "Capex - Leasehold Improvements",
+        "Capital gifts released to Hospitals' unrestricted net assets",
+        "Capital/other gifts released from restrictions",
+        "Capital/other gifts released to unrestricted net assets",
+        "Change in Current Deferred Tax Asset",
+        "Change in Current Deferred Tax Asset due to Acquisition",
+        "Change in Current Deferred Tax Asset due to Non-Cash Activity",
+        "Change in I/C Current Assetsts due to Acquisition",
+        "Change in Intangible Assets - Current due to Acquisition",
+        "Change in Intangible Assets - Current due to Non-Cash Activity",
+        "Change in Intercompany Current Assetsts",
+        "Change in Intercompany Current Assetsts due to Non-Cash Activity",
+        "Change in Other Current Assetsts - Non-Operating",
+        "Change in Other Current Assetsts - Non-Operating due to Non-Cash Activity",
+        "Change in Other Current Assetsts - Operating",
+        "Change in Other Current Assetsts - Operating due to Non-Cash Activity",
+        "Change in Total Current Assetsts",
+        "Change in Total Current Assetsts due to Non-Cash Activity",
+        "Current Assets",
+        "Current Assetsts",
+        "Current Deferred Tax Asset",
+        "Current Liabilities",
+        "Current Provision for Income Taxes",
+        "Current Provision for Income Taxes (Excl. NOL)",
+        "Current Stock Price",
+        "Current Year Accum. New Stores",
+        "Current Year Accum. New Stores/Brand A",
+        "Current Year Accum. New Stores/Brand B",
+        "Current Year New Stores",
+        "Current Year New Stores/Brand A",
+        "Current Year New Stores/Brand B",
+        "Current Year New Stores/Factory",
+        "Current Year Relocations",
+        "Current Year Relocations/Brand A",
+        "Current Year Relocations/Brand B",
+        "Current Year Relocations/Factory",
+        "Housekeeping",
+        "Intangible Assets - Current",
+        "Intercompany Current Assetsts",
+        "Nonoperating Assets released from Restrictions",
+        "Nonoperating Assets released from Restrictions/Permanently Restricted",
+        "Nonoperating Assets released from Restrictions/Temporarily Restricted",
+        "Nonoperating Assets released from Restrictions/Unrestricted",
+        "OFS_Car Rental",
+        "OFS_Rent Expense",
+        "OFS_Repairs and Maintenance",
+        "Other Current Assetsts - Non-Operating",
+        "Other Current Assetsts - Operating",
+        "Other Current Operating Assets- Acquired",
+        "Percent Rent",
+        "POS Lease & Maintenance",
+        "Repairs & Maintenance",
+        "Sublease Income",
+        "Target Current Year New Stores",
+        "Target Current Year New Stores/Brand A",
+        "Target Current Year New Stores/Brand B",
+        "Target Current Year New Stores/Factory",
+        "Target Current Year Relocations",
+        "Target Current Year Relocations/Brand A",
+        "Target Current Year Relocations/Brand B",
+        "Target Current Year Relocations/Factory",
+        "Total Current Assetsts",
+        "Total Expense Dead Rent",
+        "Utilities & Telephone"
+      ]
+    },
+    {
+      "objective": "Operating Cash Flow",
+      "accounts": [
+        "Adj. to Cash",
+        "Free Cash Flow Residual Value Method",
+        "Net Cash From Operations"
+      ]
+    },
+    {
+      "objective": "Operating Margin Expansion",
+      "accounts": [
+        "Gross Retirements",
+        "Interest on Excess Mkt. Securities",
+        "Minority Interest in Income",
+        "Misc. Other Expenses & Losses",
+        "Net Operating Profit",
+        "O & M Expense",
+        "OFS_Operating Expenses",
+        "Operating Expenses",
+        "Operating Profit",
+        "Operating Profit (Before D&A)",
+        "Other Expense",
+        "Other Expenses & Losses",
+        "Other Interest Income",
+        "Sales",
+        "SG & A Expense",
+        "Total Interest Income",
+        "Total Operating Expenses",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA"
+      ]
+    },
+    {
+      "objective": "Other Obligations",
+      "accounts": [
+        "Current Liabilities",
+        "Long Term Liabilities",
+        "Market Value of Other Liabilities - DDM",
+        "Other Liabilities",
+        "Total Liabilities & Net Assets"
+      ]
+    },
+    {
+      "objective": "Patient Throughput",
+      "accounts": [
+        "ALOS-Other Payer",
+        "Contractuals",
+        "Discharges",
+        "Discharges-BCBS",
+        "Discharges-BCBS * ALOS-BCBS",
+        "Discharges-Commercial",
+        "Discharges-Commercial * ALOS-Commercial",
+        "Discharges-Managed Care",
+        "Discharges-Managed Care * ALOS-Managed Care",
+        "Discharges-Medicaid",
+        "Discharges-Medicaid * ALOS-Medicaid",
+        "Discharges-Medicare",
+        "Discharges-Medicare * ALOS-Medicare",
+        "Discharges-Other Governmental",
+        "Discharges-Other Governmental * ALOS-Other Governmental",
+        "Discharges-Other Payer",
+        "Discharges-Other Payer * ALOS-Other Payer",
+        "Discharges-Self-Pay",
+        "Discharges-Self-Pay * ALOS-Self-Pay",
+        "Fixed Expenses",
+        "IP Gross Revenue",
+        "IP Gross Revenue-BCBS",
+        "IP Gross Revenue-Commercial",
+        "IP Gross Revenue-Managed Care",
+        "IP Gross Revenue-Medicaid",
+        "IP Gross Revenue-Medicare",
+        "IP Gross Revenue-Other Governmental",
+        "IP Gross Revenue-Other Payer",
+        "IP Gross Revenue-Self-Pay",
+        "IP-Other Governmental",
+        "IP-Other Payer",
+        "OP Gross Revenue",
+        "OP-Other Governmental",
+        "OP-Other Payer",
+        "Other Governmental",
+        "Other Payer",
+        "Patient Days",
+        "Patient Days-BCBS",
+        "Patient Days-BCBS * IP Rev per PD-BCBS",
+        "Patient Days-Commercial",
+        "Patient Days-Commercial * IP Rev per PD-Commercial",
+        "Patient Days-Managed Care",
+        "Patient Days-Managed Care * IP Rev per PD-Managed Care",
+        "Patient Days-Medicaid",
+        "Patient Days-Medicaid * IP Rev per PD-Medicaid",
+        "Patient Days-Medicare",
+        "Patient Days-Medicare * IP Rev per PD-Medicare",
+        "Patient Days-Other Governmental",
+        "Patient Days-Other Governmental * IP Rev per PD-Other Governmental",
+        "Patient Days-Other Payer",
+        "Patient Days-Other Payer * IP Rev per PD-Other Payer",
+        "Patient Days-Self-Pay",
+        "Patient Days-Self-Pay * IP Rev per PD-Self-Pay",
+        "Total Discharges",
+        "Total Discharges * Payer Mix % BCBS",
+        "Total Discharges * Payer Mix % Commercial",
+        "Total Discharges * Payer Mix % Managed Care",
+        "Total Discharges * Payer Mix % Medicaid",
+        "Total Discharges * Payer Mix % Medicare",
+        "Total Discharges * Payer Mix % Other Governmental",
+        "Total Discharges * Payer Mix % Other Payer",
+        "Total Discharges * Payer Mix % Self-Pay",
+        "Total Patient Days",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA",
+        "Variable Expenses",
+        "Visits"
+      ]
+    },
+    {
+      "objective": "Payer",
+      "accounts": [
+        "Commercial",
+        "Contractuals",
+        "Discharges-BCBS",
+        "Discharges-BCBS * ALOS-BCBS",
+        "Discharges-Commercial",
+        "Discharges-Commercial * ALOS-Commercial",
+        "Discharges-Managed Care",
+        "Discharges-Managed Care * ALOS-Managed Care",
+        "Discharges-Medicaid",
+        "Discharges-Medicaid * ALOS-Medicaid",
+        "Discharges-Medicare",
+        "Discharges-Medicare * ALOS-Medicare",
+        "Discharges-Self-Pay",
+        "Discharges-Self-Pay * ALOS-Self-Pay",
+        "Fixed Expenses",
+        "IP Gross Revenue-BCBS",
+        "IP Gross Revenue-Commercial",
+        "IP Gross Revenue-Managed Care",
+        "IP Gross Revenue-Medicaid",
+        "IP Gross Revenue-Medicare",
+        "IP Gross Revenue-Self-Pay",
+        "IP-Commercial",
+        "IP-Managed Care",
+        "IP-Medicaid",
+        "IP-Medicare",
+        "IP-Other Governmental",
+        "IP-Other Payer",
+        "IP-Self-Pay",
+        "Managed Care",
+        "Medicaid",
+        "Medicare",
+        "OP-Commercial",
+        "OP-Managed Care",
+        "OP-Medicaid",
+        "OP-Medicare",
+        "OP-Other Governmental",
+        "OP-Other Payer",
+        "OP-Self-Pay",
+        "Other Governmental",
+        "Other Payer",
+        "Patient Days-BCBS",
+        "Patient Days-Commercial",
+        "Patient Days-Managed Care",
+        "Patient Days-Medicaid",
+        "Patient Days-Medicaid * IP Rev per PD-Medicaid",
+        "Patient Days-Medicare",
+        "Patient Days-Medicare * IP Rev per PD-Medicare",
+        "Patient Days-Self-Pay",
+        "Payer Mix % BCBS",
+        "Payer Mix % Commercial",
+        "Payer Mix % Managed Care",
+        "Payer Mix % Medicaid",
+        "Payer Mix % Medicare",
+        "Payer Mix % Other Governmental",
+        "Payer Mix % Other Payer",
+        "Payer Mix % Self-Pay",
+        "Self-Pay",
+        "Total Discharges * Payer Mix % BCBS",
+        "Total Discharges * Payer Mix % Commercial",
+        "Total Discharges * Payer Mix % Managed Care",
+        "Total Discharges * Payer Mix % Medicaid",
+        "Total Discharges * Payer Mix % Medicare",
+        "Total Discharges * Payer Mix % Other Governmental",
+        "Total Discharges * Payer Mix % Other Payer",
+        "Total Discharges * Payer Mix % Self-Pay",
+        "Total Payer Mix %",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA",
+        "Variable Expenses"
+      ]
+    },
+    {
+      "objective": "Payroll Optimization",
+      "accounts": [
+        "Non-Selling Payroll",
+        "OFS_Labor Expense",
+        "OFS_Payroll Taxes",
+        "Payroll Taxes",
+        "Salaries and Wages",
+        "Salary Expense",
+        "Selling Payroll"
+      ]
+    },
+    {
+      "objective": "Pension",
+      "accounts": [
+        "Current Liabilities",
+        "Long Term Liabilities",
+        "Market Value of Other Liabilities - DDM",
+        "Other Liabilities",
+        "Total Liabilities & Net Assets"
+      ]
+    },
+    {
+      "objective": "Plant Reliability",
+      "accounts": [
+        "Accumulated Depreciation",
+        "Adj. to Gross Fixed Assets",
+        "Change in Gross Fixed Assets due to Acquisition",
+        "Gross Fixed Assets",
+        "Interest on Excess Mkt. Securities",
+        "Minority Interest in Income",
+        "O & M Expense",
+        "Other Expenses & Losses",
+        "Other Interest Income",
+        "Total Interest Income",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA"
+      ]
+    },
+    {
+      "objective": "Price Realization",
+      "accounts": [
+        "Admin Drop Off Rate",
+        "Current Stock Price",
+        "Detailed D&A",
+        "Interest",
+        "IP Rev per PD-Other Payer",
+        "Market Value of Debt",
+        "Misc. Other Expenses & Losses",
+        "Misc. Other Income / Expense",
+        "Non Operating Activity",
+        "OFS_FOG Expense",
+        "OFS_Interest (Income)/Expense",
+        "OFS_Miscellaneous Expenses",
+        "OFS_Other (Income)/Expense",
+        "OFS_Other Non Operating Income/Expense",
+        "OFS_Other Selling Expense",
+        "OFS_Selling Expense",
+        "OFS_Total Expenses",
+        "OFS_Total Facilities Expenses",
+        "OFS_Total Marketing Expense",
+        "OFS_Total Other Expenses",
+        "OFS_Total Selling Expense",
+        "OFS_Total Travel and Entertainment Expense",
+        "Operating Activity",
+        "Other Expense",
+        "Other Expenses & Losses",
+        "Other Interest Income",
+        "Patient Days-BCBS * IP Rev per PD-BCBS",
+        "Patient Days-Commercial * IP Rev per PD-Commercial",
+        "Patient Days-Managed Care * IP Rev per PD-Managed Care",
+        "Patient Days-Medicaid * IP Rev per PD-Medicaid",
+        "Patient Days-Medicare * IP Rev per PD-Medicare",
+        "Patient Days-Other Governmental * IP Rev per PD-Other Governmental",
+        "Patient Days-Other Payer * IP Rev per PD-Other Payer",
+        "Patient Days-Self-Pay * IP Rev per PD-Self-Pay",
+        "Revenue Drivers",
+        "Sales",
+        "Sales & Sales Corporate Adjustment",
+        "Selling Expense",
+        "Student Aid - Tuition",
+        "Total Interest Income",
+        "Tuition",
+        "Tuition + Endowment Payout",
+        "Tuition and Fees",
+        "Tuition and Fees/Autumn",
+        "Tuition and Fees/Graduate",
+        "Tuition and Fees/Graduate/Autumn",
+        "Tuition and Fees/Graduate/Summer",
+        "Tuition and Fees/Summer",
+        "Tuition and Fees/Undergraduate",
+        "Tuition and Fees/Undergraduate/Autumn",
+        "Tuition and Fees/Undergraduate/Summer",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA"
+      ]
+    },
+    {
+      "objective": "Procurement",
+      "accounts": [
+        "Cash Discounts Domestic $",
+        "Fuel & Purchases",
+        "Import Load",
+        "P&Q - Domestic $",
+        "P&Q - Imports $",
+        "Total Purchases"
+      ]
+    },
+    {
+      "objective": "Purchase Cost",
+      "accounts": [
+        "Cash Discounts Domestic $",
+        "Fuel & Purchases",
+        "Import Load",
+        "New Store Allowances",
+        "P&Q - Domestic $",
+        "P&Q - Imports $",
+        "Total Purchases"
+      ]
+    },
+    {
+      "objective": "Purchase Cost Reduction",
+      "accounts": [
+        "Cash Discounts Domestic $",
+        "Fuel & Purchases",
+        "Import Load",
+        "P&Q - Domestic $",
+        "P&Q - Imports $",
+        "Total Purchases"
+      ]
+    },
+    {
+      "objective": "Rate Base",
+      "accounts": [
+        "Accumulated Depreciation",
+        "Adj. to Gross Fixed Assets",
+        "Change in Gross Fixed Assets due to Acquisition",
+        "Gross Fixed Assets",
+        "Interest on Excess Mkt. Securities",
+        "Minority Interest in Income",
+        "O & M Expense",
+        "Other Expenses & Losses",
+        "Other Interest Income",
+        "Total Interest Income",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA"
+      ]
+    },
+    {
+      "objective": "Regulatory",
+      "accounts": [
+        "Current Provision for Income Taxes",
+        "Current Provision for Income Taxes (Excl. NOL)",
+        "Deferred Income Taxes (Non-Op. Income)",
+        "Deferred Income Taxes (Oper. Income)",
+        "Deferred Provision for Income Taxes",
+        "Earnings Before Interest & Taxes",
+        "Earnings Before Taxes",
+        "Income After Taxes",
+        "OFS_Other Taxes",
+        "OFS_Payroll Taxes",
+        "OFS_Taxes",
+        "OFS_Total Benefits and Taxes",
+        "OFS_Total Taxes",
+        "Other Taxes",
+        "Other Taxes (Non-Op. Income)",
+        "Other Taxes (Oper. Income)",
+        "Payroll Taxes",
+        "Provision for Income Taxes",
+        "Taxes",
+        "Total Deferred Taxes",
+        "Total Taxes",
+        "Trial Provision for Income Taxes"
+      ]
+    },
+    {
+      "objective": "Reporting",
+      "accounts": [
+        "Assumption Factors",
+        "Avg. Size Assumptions",
+        "Free Cash Flow Residual Value Method"
+      ]
+    },
+    {
+      "objective": "Retention",
+      "accounts": [
+        "Admitted Students",
+        "Admitted Students/Graduate",
+        "Admitted Students/Undergraduate",
+        "Auxiliary Enterprise Expense",
+        "Enrolled Students",
+        "Enrolled Students/Autumn",
+        "Enrolled Students/Graduate",
+        "Enrolled Students/Graduate/Autumn",
+        "Enrolled Students/Graduate/Summer",
+        "Enrolled Students/Summer",
+        "Enrolled Students/Undergraduate",
+        "Enrolled Students/Undergraduate/Autumn",
+        "Enrolled Students/Undergraduate/Summer",
+        "Interest Income on Internal Receivable (for Internal Bank)",
+        "Net Assets",
+        "Nonoperating Expense",
+        "Nonoperating Income",
+        "Operating Expenses",
+        "Other Losses",
+        "Student Aid",
+        "Student Aid - Auxiliary",
+        "Student Aid - Tuition",
+        "Student Growth %",
+        "Student Income Accounts",
+        "Student Income Drivers",
+        "Student Services",
+        "Swap interest and unrealized losses",
+        "Total Expenses",
+        "Tuition",
+        "Tuition + Endowment Payout",
+        "Tuition and Fees",
+        "Tuition and Fees/Autumn",
+        "Tuition and Fees/Graduate",
+        "Tuition and Fees/Graduate/Autumn",
+        "Tuition and Fees/Graduate/Summer",
+        "Tuition and Fees/Summer",
+        "Tuition and Fees/Undergraduate",
+        "Tuition and Fees/Undergraduate/Autumn",
+        "Tuition and Fees/Undergraduate/Summer",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA"
+      ]
+    },
+    {
+      "objective": "Revenue Growth",
+      "accounts": [
+        "Comp Sales",
+        "DSC Operations % of Sales",
+        "Excess of Revenues over Expenses",
+        "Gross Retirements",
+        "Higher Comp Sales",
+        "Inpatient Gross Revenue",
+        "Inpatient Revenue and Volumes",
+        "Interest Income",
+        "Interest on Excess Mkt. Securities",
+        "IP Gross Revenue",
+        "IP Gross Revenue-BCBS",
+        "IP Gross Revenue-Commercial",
+        "IP Gross Revenue-Managed Care",
+        "IP Gross Revenue-Medicaid",
+        "IP Gross Revenue-Medicare",
+        "IP Gross Revenue-Other Governmental",
+        "IP Gross Revenue-Other Payer",
+        "IP Gross Revenue-Self-Pay",
+        "Lower Comp Sales",
+        "Minority Interest in Income",
+        "Misc. Other Expenses & Losses",
+        "Misc. Other Revenues & Gains",
+        "Net Operating Revenues",
+        "Net Revenue",
+        "OFS_Adjustments to Revenue",
+        "OFS_Other Cost of sales",
+        "OFS_Other Revenue",
+        "OFS_Product Revenue",
+        "OFS_Services Revenue",
+        "OFS_Support Revenue",
+        "OFS_Total Cost Of Sales",
+        "OFS_Total Revenue",
+        "OP Gross Revenue",
+        "Operating Revenues",
+        "Other Expense",
+        "Other Expenses & Losses",
+        "Other Interest Income",
+        "Other Product COS",
+        "Other Revenue",
+        "Other Revenues",
+        "Other Revenues & Gains",
+        "Outpatient Revenue and Volumes",
+        "Revenue Drivers",
+        "Sales",
+        "Sales (Net)",
+        "Sales & Sales Corporate Adjustment",
+        "Sales and Services",
+        "Supplies, Bags & Postage",
+        "Total Expense Pre-Opening",
+        "Total Interest Income",
+        "Total Operating Revenues",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA"
+      ]
+    },
+    {
+      "objective": "Revenue per Service",
+      "accounts": [
+        "Contractuals",
+        "Discharges",
+        "Discharges-Medicaid",
+        "Discharges-Medicaid * ALOS-Medicaid",
+        "Discharges-Medicare",
+        "Discharges-Medicare * ALOS-Medicare",
+        "Discharges-Other Governmental",
+        "Discharges-Other Governmental * ALOS-Other Governmental",
+        "Discharges-Other Payer",
+        "Discharges-Other Payer * ALOS-Other Payer",
+        "Fixed Expenses",
+        "Inpatient Gross Revenue",
+        "IP Gross Revenue",
+        "IP Gross Revenue-Medicaid",
+        "IP Gross Revenue-Medicare",
+        "IP Gross Revenue-Other Governmental",
+        "IP Gross Revenue-Other Payer",
+        "IP Rev per PD-Other Payer",
+        "IP-Other Governmental",
+        "IP-Other Payer",
+        "OP Gross Revenue",
+        "OP-Other Governmental",
+        "OP-Other Payer",
+        "Other Governmental",
+        "Other Payer",
+        "Patient Days",
+        "Patient Days-Medicaid",
+        "Patient Days-Medicare",
+        "Patient Days-Other Governmental",
+        "Patient Days-Other Governmental * IP Rev per PD-Other Governmental",
+        "Patient Days-Other Payer",
+        "Patient Days-Other Payer * IP Rev per PD-Other Payer",
+        "Total Discharges",
+        "Total Patient Days",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA",
+        "Variable Expenses",
+        "Visits"
+      ]
+    },
+    {
+      "objective": "Revenue per Student",
+      "accounts": [
+        "Admitted Students",
+        "Admitted Students/Graduate",
+        "Admitted Students/Undergraduate",
+        "Auxiliary Enterprise Expense",
+        "Interest Income on Internal Receivable (for Internal Bank)",
+        "Nonoperating Expense",
+        "Nonoperating Income",
+        "Other Losses",
+        "Student Aid",
+        "Student Aid - Auxiliary",
+        "Student Aid - Tuition",
+        "Student Growth %",
+        "Swap interest and unrealized losses",
+        "Total Expenses",
+        "Tuition",
+        "Tuition + Endowment Payout",
+        "Tuition and Fees",
+        "Tuition and Fees/Autumn",
+        "Tuition and Fees/Graduate",
+        "Tuition and Fees/Graduate/Autumn",
+        "Tuition and Fees/Graduate/Summer",
+        "Tuition and Fees/Summer",
+        "Tuition and Fees/Undergraduate",
+        "Tuition and Fees/Undergraduate/Autumn",
+        "Tuition and Fees/Undergraduate/Summer",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA"
+      ]
+    },
+    {
+      "objective": "Safety",
+      "accounts": [
+        "Accident Claims",
+        "Bad Debt",
+        "Bad Debts & Cash Short",
+        "General Insurance",
+        "OFS_Bad Debt",
+        "OFS_Insurance"
+      ]
+    },
+    {
+      "objective": "Sales per Sq Ft",
+      "accounts": [
+        "Total Stores Square Feet"
+      ]
+    },
+    {
+      "objective": "Satisfaction",
+      "accounts": [
+        "Charity",
+        "Student Aid",
+        "Student Aid - Auxiliary",
+        "Student Aid - Tuition",
+        "Sublease Income"
+      ]
+    },
+    {
+      "objective": "Scenario Planning",
+      "accounts": [
+        "Base Rent",
+        "Gross Profit Variance from Base"
+      ]
+    },
+    {
+      "objective": "SG&A Reduction",
+      "accounts": [
+        "Administrative Expenses",
+        "General Insurance",
+        "Misc Expenses",
+        "OFS_Office and General Expense",
+        "Other Admin",
+        "Other Controllable",
+        "Other Operating Income/(Exp.)",
+        "SG & A Expense",
+        "SG&A Expenses"
+      ]
+    },
+    {
+      "objective": "Shareholder Value",
+      "accounts": [
+        "Gross Profit",
+        "Gross Profit Variance from Base",
+        "Net Operating Profit",
+        "OFS_Gross Profit",
+        "Operating Profit",
+        "Operating Profit (Before D&A)"
+      ]
+    },
+    {
+      "objective": "Shrink Reduction",
+      "accounts": [
+        "Bad Debt",
+        "Bad Debts & Cash Short",
+        "Damages, Net of Recoveries",
+        "OFS_Bad Debt",
+        "Store Shrink",
+        "Total Expense Write-Off",
+        "Warehouse Shrink",
+        "Write-Offs"
+      ]
+    },
+    {
+      "objective": "Store",
+      "accounts": [
+        "Closings Due to Superstore",
+        "Closings Due to Superstores",
+        "Closings Due to Superstores/Brand A",
+        "Closings Due to Superstores/Brand B",
+        "Closings Due to Superstores/Factory",
+        "Current Year Accum. New Stores",
+        "Current Year Accum. New Stores/Brand A",
+        "Current Year Accum. New Stores/Brand B",
+        "Current Year New Stores",
+        "Current Year New Stores/Brand A",
+        "Current Year New Stores/Brand B",
+        "Current Year New Stores/Factory",
+        "Freight- Stores",
+        "New Store Allowances",
+        "Store Shrink",
+        "Target Current Year New Stores",
+        "Target Current Year New Stores/Brand A",
+        "Target Current Year New Stores/Brand B",
+        "Target Current Year New Stores/Factory",
+        "Total Stores",
+        "Total Stores Square Feet",
+        "Total Stores/Brand A",
+        "Total Stores/Brand B",
+        "Total Stores/Factory"
+      ]
+    },
+    {
+      "objective": "Student Enrollment",
+      "accounts": [
+        "Admitted Students",
+        "Admitted Students/Graduate",
+        "Admitted Students/Undergraduate",
+        "Auxiliary Enterprise Expense",
+        "Enrolled Students",
+        "Enrolled Students/Autumn",
+        "Enrolled Students/Graduate",
+        "Enrolled Students/Graduate/Autumn",
+        "Enrolled Students/Graduate/Summer",
+        "Enrolled Students/Summer",
+        "Enrolled Students/Undergraduate",
+        "Enrolled Students/Undergraduate/Autumn",
+        "Enrolled Students/Undergraduate/Summer",
+        "Interest Income on Internal Receivable (for Internal Bank)",
+        "Net Assets",
+        "Nonoperating Expense",
+        "Nonoperating Income",
+        "Operating Expenses",
+        "Other Losses",
+        "Student Aid",
+        "Student Aid - Auxiliary",
+        "Student Aid - Tuition",
+        "Student Growth %",
+        "Student Income Accounts",
+        "Student Income Drivers",
+        "Student Services",
+        "Swap interest and unrealized losses",
+        "Total Expenses",
+        "Tuition",
+        "Tuition + Endowment Payout",
+        "Tuition and Fees",
+        "Tuition and Fees/Autumn",
+        "Tuition and Fees/Graduate",
+        "Tuition and Fees/Graduate/Autumn",
+        "Tuition and Fees/Graduate/Summer",
+        "Tuition and Fees/Summer",
+        "Tuition and Fees/Undergraduate",
+        "Tuition and Fees/Undergraduate/Autumn",
+        "Tuition and Fees/Undergraduate/Summer",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA"
+      ]
+    },
+    {
+      "objective": "Subscriber Mix",
+      "accounts": [
+        "Commercial",
+        "Contractuals",
+        "Discharges-BCBS",
+        "Discharges-BCBS * ALOS-BCBS",
+        "Discharges-Commercial",
+        "Discharges-Commercial * ALOS-Commercial",
+        "Discharges-Managed Care",
+        "Discharges-Managed Care * ALOS-Managed Care",
+        "Discharges-Medicaid",
+        "Discharges-Medicaid * ALOS-Medicaid",
+        "Discharges-Medicare",
+        "Discharges-Medicare * ALOS-Medicare",
+        "Discharges-Self-Pay",
+        "Discharges-Self-Pay * ALOS-Self-Pay",
+        "Fixed Expenses",
+        "IP Gross Revenue-BCBS",
+        "IP Gross Revenue-Commercial",
+        "IP Gross Revenue-Managed Care",
+        "IP Gross Revenue-Medicaid",
+        "IP Gross Revenue-Medicare",
+        "IP Gross Revenue-Self-Pay",
+        "IP-Commercial",
+        "IP-Managed Care",
+        "IP-Medicaid",
+        "IP-Medicare",
+        "IP-Other Governmental",
+        "IP-Other Payer",
+        "IP-Self-Pay",
+        "Managed Care",
+        "Medicaid",
+        "Medicare",
+        "OP-Commercial",
+        "OP-Managed Care",
+        "OP-Medicaid",
+        "OP-Medicare",
+        "OP-Other Governmental",
+        "OP-Other Payer",
+        "OP-Self-Pay",
+        "Other Governmental",
+        "Other Payer",
+        "Patient Days-BCBS",
+        "Patient Days-Commercial",
+        "Patient Days-Managed Care",
+        "Patient Days-Medicaid",
+        "Patient Days-Medicaid * IP Rev per PD-Medicaid",
+        "Patient Days-Medicare",
+        "Patient Days-Medicare * IP Rev per PD-Medicare",
+        "Patient Days-Self-Pay",
+        "Payer Mix % BCBS",
+        "Payer Mix % Commercial",
+        "Payer Mix % Managed Care",
+        "Payer Mix % Medicaid",
+        "Payer Mix % Medicare",
+        "Payer Mix % Other Governmental",
+        "Payer Mix % Other Payer",
+        "Payer Mix % Self-Pay",
+        "Self-Pay",
+        "Total Discharges * Payer Mix % BCBS",
+        "Total Discharges * Payer Mix % Commercial",
+        "Total Discharges * Payer Mix % Managed Care",
+        "Total Discharges * Payer Mix % Medicaid",
+        "Total Discharges * Payer Mix % Medicare",
+        "Total Discharges * Payer Mix % Other Governmental",
+        "Total Discharges * Payer Mix % Other Payer",
+        "Total Discharges * Payer Mix % Self-Pay",
+        "Total Payer Mix %",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA",
+        "Variable Expenses"
+      ]
+    },
+    {
+      "objective": "Tax Compliance",
+      "accounts": [
+        "Current Provision for Income Taxes",
+        "Current Provision for Income Taxes (Excl. NOL)",
+        "Deferred Income Taxes (Non-Op. Income)",
+        "Deferred Income Taxes (Oper. Income)",
+        "Deferred Provision for Income Taxes",
+        "Earnings Before Interest & Taxes",
+        "Earnings Before Taxes",
+        "Income After Taxes",
+        "OFS_Other Taxes",
+        "OFS_Payroll Taxes",
+        "OFS_Taxes",
+        "OFS_Total Benefits and Taxes",
+        "OFS_Total Taxes",
+        "Other Taxes",
+        "Other Taxes (Non-Op. Income)",
+        "Other Taxes (Oper. Income)",
+        "Payroll Taxes",
+        "Provision for Income Taxes",
+        "Taxes",
+        "Total Deferred Taxes",
+        "Total Taxes",
+        "Trial Provision for Income Taxes"
+      ]
+    },
+    {
+      "objective": "Tax Planning",
+      "accounts": [
+        "Adj. to Current Deferred Tax Asset",
+        "After Tax Expenses",
+        "After Tax Items",
+        "Calculate Tax Effect of Losses?",
+        "Change in Current Deferred Tax Asset",
+        "Change in Current Deferred Tax Asset due to Acquisition",
+        "Change in Current Deferred Tax Asset due to Non-Cash Activity",
+        "Current Deferred Tax Asset",
+        "Current Provision for Income Taxes",
+        "Current Provision for Income Taxes (Excl. NOL)",
+        "Deferred Income Taxes (Non-Op. Income)",
+        "Deferred Income Taxes (Oper. Income)",
+        "Deferred Provision for Income Taxes",
+        "Earnings Before Interest & Taxes",
+        "Earnings Before Taxes",
+        "Income After Taxes",
+        "OFS_Other Taxes",
+        "OFS_Taxes",
+        "OFS_Total Benefits and Taxes",
+        "OFS_Total Taxes",
+        "Other After-tax Expenses",
+        "Other Taxes",
+        "Other Taxes (Non-Op. Income)",
+        "Other Taxes (Oper. Income)",
+        "Provision for Income Taxes",
+        "Taxes",
+        "Total Deferred Taxes",
+        "Total Taxes",
+        "Trial Provision for Income Taxes",
+        "Unrealized Tax Benefit of Losses",
+        "Years of Loss Carryback",
+        "Years of Loss Carryforward"
+      ]
+    },
+    {
+      "objective": "Tuition Yield",
+      "accounts": [
+        "Admitted Students",
+        "Admitted Students/Graduate",
+        "Admitted Students/Undergraduate",
+        "Auxiliary Enterprise Expense",
+        "Interest Income on Internal Receivable (for Internal Bank)",
+        "Nonoperating Expense",
+        "Nonoperating Income",
+        "Other Losses",
+        "Student Aid",
+        "Student Aid - Auxiliary",
+        "Student Aid - Tuition",
+        "Student Growth %",
+        "Swap interest and unrealized losses",
+        "Total Expenses",
+        "Tuition",
+        "Tuition + Endowment Payout",
+        "Tuition and Fees",
+        "Tuition and Fees/Autumn",
+        "Tuition and Fees/Graduate",
+        "Tuition and Fees/Graduate/Autumn",
+        "Tuition and Fees/Graduate/Summer",
+        "Tuition and Fees/Summer",
+        "Tuition and Fees/Undergraduate",
+        "Tuition and Fees/Undergraduate/Autumn",
+        "Tuition and Fees/Undergraduate/Summer",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA"
+      ]
+    },
+    {
+      "objective": "Utility",
+      "accounts": [
+        "Fuel & Purchases",
+        "Utility Expense"
+      ]
+    },
+    {
+      "objective": "Vendor Economics",
+      "accounts": [
+        "Cash Discounts Domestic $",
+        "Fuel & Purchases",
+        "Import Load",
+        "New Store Allowances",
+        "P&Q - Domestic $",
+        "P&Q - Imports $",
+        "Total Purchases"
+      ]
+    },
+    {
+      "objective": "Visit",
+      "accounts": [
+        "Contractuals",
+        "Discharges",
+        "Discharges-Medicaid",
+        "Discharges-Medicaid * ALOS-Medicaid",
+        "Discharges-Medicare",
+        "Discharges-Medicare * ALOS-Medicare",
+        "Discharges-Other Governmental",
+        "Discharges-Other Governmental * ALOS-Other Governmental",
+        "Discharges-Other Payer",
+        "Discharges-Other Payer * ALOS-Other Payer",
+        "Fixed Expenses",
+        "Inpatient Gross Revenue",
+        "IP Gross Revenue",
+        "IP Gross Revenue-Medicaid",
+        "IP Gross Revenue-Medicare",
+        "IP Gross Revenue-Other Governmental",
+        "IP Gross Revenue-Other Payer",
+        "IP Rev per PD-Other Payer",
+        "IP-Other Governmental",
+        "IP-Other Payer",
+        "OP Gross Revenue",
+        "OP-Other Governmental",
+        "OP-Other Payer",
+        "Other Governmental",
+        "Other Payer",
+        "Patient Days",
+        "Patient Days-Medicaid",
+        "Patient Days-Medicare",
+        "Patient Days-Other Governmental",
+        "Patient Days-Other Governmental * IP Rev per PD-Other Governmental",
+        "Patient Days-Other Payer",
+        "Patient Days-Other Payer * IP Rev per PD-Other Payer",
+        "Total Discharges",
+        "Total Patient Days",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA",
+        "Variable Expenses",
+        "Visits"
+      ]
+    },
+    {
+      "objective": "Volume Growth",
+      "accounts": [
+        "Admitted Students",
+        "Admitted Students/Graduate",
+        "Admitted Students/Undergraduate",
+        "Detailed D&A",
+        "Discharges",
+        "Discharges-BCBS",
+        "Discharges-BCBS * ALOS-BCBS",
+        "Discharges-Commercial",
+        "Discharges-Commercial * ALOS-Commercial",
+        "Discharges-Managed Care",
+        "Discharges-Managed Care * ALOS-Managed Care",
+        "Discharges-Medicaid",
+        "Discharges-Medicaid * ALOS-Medicaid",
+        "Discharges-Medicare",
+        "Discharges-Medicare * ALOS-Medicare",
+        "Discharges-Other Governmental",
+        "Discharges-Other Governmental * ALOS-Other Governmental",
+        "Discharges-Other Payer",
+        "Discharges-Other Payer * ALOS-Other Payer",
+        "Discharges-Self-Pay",
+        "Discharges-Self-Pay * ALOS-Self-Pay",
+        "Interest",
+        "Misc. Other Expenses & Losses",
+        "Misc. Other Income / Expense",
+        "Non Operating Activity",
+        "OFS_FOG Expense",
+        "OFS_Interest (Income)/Expense",
+        "OFS_Miscellaneous Expenses",
+        "OFS_Other (Income)/Expense",
+        "OFS_Other Non Operating Income/Expense",
+        "OFS_Other Selling Expense",
+        "OFS_Selling Expense",
+        "OFS_Total Expenses",
+        "OFS_Total Facilities Expenses",
+        "OFS_Total Marketing Expense",
+        "OFS_Total Other Expenses",
+        "OFS_Total Selling Expense",
+        "OFS_Total Travel and Entertainment Expense",
+        "Operating Activity",
+        "Other Expense",
+        "Other Expenses & Losses",
+        "Other Interest Income",
+        "Patient Days",
+        "Patient Days-BCBS",
+        "Patient Days-BCBS * IP Rev per PD-BCBS",
+        "Patient Days-Commercial",
+        "Patient Days-Commercial * IP Rev per PD-Commercial",
+        "Patient Days-Managed Care",
+        "Patient Days-Managed Care * IP Rev per PD-Managed Care",
+        "Patient Days-Medicaid",
+        "Patient Days-Medicaid * IP Rev per PD-Medicaid",
+        "Patient Days-Medicare",
+        "Patient Days-Medicare * IP Rev per PD-Medicare",
+        "Patient Days-Other Governmental",
+        "Patient Days-Other Governmental * IP Rev per PD-Other Governmental",
+        "Patient Days-Other Payer",
+        "Patient Days-Other Payer * IP Rev per PD-Other Payer",
+        "Patient Days-Self-Pay",
+        "Patient Days-Self-Pay * IP Rev per PD-Self-Pay",
+        "Revenue Drivers",
+        "Sales",
+        "Selling Expense",
+        "Student Growth %",
+        "Total Discharges",
+        "Total Discharges * Payer Mix % BCBS",
+        "Total Discharges * Payer Mix % Commercial",
+        "Total Discharges * Payer Mix % Managed Care",
+        "Total Discharges * Payer Mix % Medicaid",
+        "Total Discharges * Payer Mix % Medicare",
+        "Total Discharges * Payer Mix % Other Governmental",
+        "Total Discharges * Payer Mix % Other Payer",
+        "Total Discharges * Payer Mix % Self-Pay",
+        "Total Interest Income",
+        "Total Patient Days",
+        "Tuition and Fees",
+        "Tuition and Fees/Autumn",
+        "Tuition and Fees/Graduate",
+        "Tuition and Fees/Graduate/Autumn",
+        "Tuition and Fees/Graduate/Summer",
+        "Tuition and Fees/Summer",
+        "Tuition and Fees/Undergraduate",
+        "Tuition and Fees/Undergraduate/Autumn",
+        "Tuition and Fees/Undergraduate/Summer",
+        "Unit Volume",
+        "Valuation Adj. for Minority Interest: EP",
+        "Valuation Adj. for Minority Interest: SVA",
+        "Visits"
+      ]
+    },
+    {
+      "objective": "Warehouse",
+      "accounts": [
+        "Distribution Service Center",
+        "DSC Operations % of Sales",
+        "Warehouse Shrink"
+      ]
+    },
+    {
+      "objective": "Workforce Utilization",
+      "accounts": [
+        "Non-Selling Payroll",
+        "Selling Payroll"
+      ]
+    },
+    {
+      "objective": "Earnings per Share (EPS)",
+      "synonyms": ["EPS", "Earnings Per Share"],
+      "accounts": [
+        "Earnings Per Share",
+        "Income After Taxes",
+        "Net Operating Profit",
+        "Gross Profit",
+        "Operating Profit"
+      ]
+    },
+    {
+      "objective": "Basic EPS Growth",
+      "accounts": [
+        "Income After Taxes",
+        "Net Operating Profit",
+        "Gross Profit Variance from Base",
+        "Operating Profit"
+      ]
+    },
+    {
+      "objective": "Diluted EPS (Earnings Input)",
+      "accounts": [
+        "Income After Taxes",
+        "Net Operating Profit",
+        "Gross Profit",
+        "Operating Profit"
+      ]
+    },
+    {
+      "objective": "EPS Accretion / Dilution",
+      "accounts": [
+        "Income After Taxes",
+        "Change in Cash due to Acquisition",
+        "Long-Term Debt",
+        "Interest Expense",
+        "Gross Profit Variance from Base"
+      ]
+    },
+    {
+      "objective": "Per-Share Value Creation",
+      "accounts": [
+        "Free Cash Flow Residual Value Method",
+        "Net Cash From Operations",
+        "Equity",
+        "Income After Taxes",
+        "Market Value of Debt"
+      ]
+    },
+    {
+      "objective": "Return on Equity (ROE)",
+      "accounts": [
+        "Income After Taxes",
+        "Equity",
+        "L-T Return on Book Equity",
+        "Net Operating Profit"
+      ]
+    },
+    {
+      "objective": "Earnings Quality & Cash Conversion",
+      "accounts": [
+        "Income After Taxes",
+        "Net Cash From Operations",
+        "Depreciation & Amortization",
+        "Adj. to Cash",
+        "Change in Net Accounts Receivable due to Non-Cash Activity"
+      ]
+    },
+    {
+      "objective": "EBITDA Margin Expansion",
+      "accounts": [
+        "Income After Taxes",
+        "Net Operating Profit",
+        "Operating Profit",
+        "Gross Profit"
+      ]
+    },
+    {
+      "objective": "EBITDA Cash Conversion",
+      "accounts": [
+        "Operating Profit (Before D&A)",
+        "Operating Profit",
+        "Net Operating Revenues",
+        "Operating Expenses"
+      ]
+    },
+    {
+      "objective": "EBITDA Stability",
+      "accounts": [
+        "Earnings Before Interest & Taxes",
+        "Earnings Before Taxes",
+        "Income After Taxes",
+        "Interest Expense"
+      ]
+    },
+    {
+      "objective": "EBITDA Forecast Reliability",
+      "accounts": [
+        "Gross Profit",
+        "OFS_Gross Profit",
+        "Gross Profit Variance from Base",
+        "Sales"
+      ]
+    },
+    {
+      "objective": "EBITDA-to-Sales Improvement",
+      "accounts": [
+        "Income After Taxes",
+        "Net Operating Profit",
+        "Operating Profit",
+        "Gross Profit"
+      ]
+    },
+    {
+      "objective": "EBIT-to-EBITDA Spread Optimization",
+      "accounts": [
+        "Operating Profit (Before D&A)",
+        "Operating Profit",
+        "Net Operating Revenues",
+        "Operating Expenses"
+      ]
+    },
+    {
+      "objective": "EBIT Growth Acceleration",
+      "accounts": [
+        "Earnings Before Interest & Taxes",
+        "Earnings Before Taxes",
+        "Income After Taxes",
+        "Interest Expense"
+      ]
+    },
+    {
+      "objective": "EBIT Stability Improvement",
+      "accounts": [
+        "Gross Profit",
+        "OFS_Gross Profit",
+        "Gross Profit Variance from Base",
+        "Sales"
+      ]
+    },
+    {
+      "objective": "Operating Profit Growth Acceleration",
+      "accounts": [
+        "Income After Taxes",
+        "Net Operating Profit",
+        "Operating Profit",
+        "Gross Profit"
+      ]
+    },
+    {
+      "objective": "Operating Profit Volatility Reduction",
+      "accounts": [
+        "Operating Profit (Before D&A)",
+        "Operating Profit",
+        "Net Operating Revenues",
+        "Operating Expenses"
+      ]
+    },
+    {
+      "objective": "Gross Profit Retention",
+      "accounts": [
+        "Earnings Before Interest & Taxes",
+        "Earnings Before Taxes",
+        "Income After Taxes",
+        "Interest Expense"
+      ]
+    },
+    {
+      "objective": "Gross Profit Mix Enhancement",
+      "accounts": [
+        "Gross Profit",
+        "OFS_Gross Profit",
+        "Gross Profit Variance from Base",
+        "Sales"
+      ]
+    },
+    {
+      "objective": "Gross Profit Variance Reduction",
+      "accounts": [
+        "Income After Taxes",
+        "Net Operating Profit",
+        "Operating Profit",
+        "Gross Profit"
+      ]
+    },
+    {
+      "objective": "Pre-Tax Income Growth",
+      "accounts": [
+        "Operating Profit (Before D&A)",
+        "Operating Profit",
+        "Net Operating Revenues",
+        "Operating Expenses"
+      ]
+    },
+    {
+      "objective": "Pre-Tax Income Stability",
+      "accounts": [
+        "Earnings Before Interest & Taxes",
+        "Earnings Before Taxes",
+        "Income After Taxes",
+        "Interest Expense"
+      ]
+    },
+    {
+      "objective": "After-Tax Profit Optimization",
+      "accounts": [
+        "Gross Profit",
+        "OFS_Gross Profit",
+        "Gross Profit Variance from Base",
+        "Sales"
+      ]
+    },
+    {
+      "objective": "Net Income Conversion",
+      "accounts": [
+        "Income After Taxes",
+        "Net Operating Profit",
+        "Operating Profit",
+        "Gross Profit"
+      ]
+    },
+    {
+      "objective": "Net Income Predictability",
+      "accounts": [
+        "Operating Profit (Before D&A)",
+        "Operating Profit",
+        "Net Operating Revenues",
+        "Operating Expenses"
+      ]
+    },
+    {
+      "objective": "Earnings Forecast Reliability",
+      "accounts": [
+        "Earnings Before Interest & Taxes",
+        "Earnings Before Taxes",
+        "Income After Taxes",
+        "Interest Expense"
+      ]
+    },
+    {
+      "objective": "Earnings Volatility Reduction",
+      "accounts": [
+        "Gross Profit",
+        "OFS_Gross Profit",
+        "Gross Profit Variance from Base",
+        "Sales"
+      ]
+    },
+    {
+      "objective": "Earnings Resilience",
+      "accounts": [
+        "Income After Taxes",
+        "Net Operating Profit",
+        "Operating Profit",
+        "Gross Profit"
+      ]
+    },
+    {
+      "objective": "Earnings Base Expansion",
+      "accounts": [
+        "Operating Profit (Before D&A)",
+        "Operating Profit",
+        "Net Operating Revenues",
+        "Operating Expenses"
+      ]
+    },
+    {
+      "objective": "Cash Earnings Growth",
+      "accounts": [
+        "Earnings Before Interest & Taxes",
+        "Earnings Before Taxes",
+        "Income After Taxes",
+        "Interest Expense"
+      ]
+    },
+    {
+      "objective": "Cash Earnings Stability",
+      "accounts": [
+        "Gross Profit",
+        "OFS_Gross Profit",
+        "Gross Profit Variance from Base",
+        "Sales"
+      ]
+    },
+    {
+      "objective": "Economic Profit Growth",
+      "accounts": [
+        "Income After Taxes",
+        "Net Operating Profit",
+        "Operating Profit",
+        "Gross Profit"
+      ]
+    },
+    {
+      "objective": "Economic Profit Resilience",
+      "accounts": [
+        "Operating Profit (Before D&A)",
+        "Operating Profit",
+        "Net Operating Revenues",
+        "Operating Expenses"
+      ]
+    },
+    {
+      "objective": "EPS Forecast Readiness",
+      "accounts": [
+        "Earnings Before Interest & Taxes",
+        "Earnings Before Taxes",
+        "Income After Taxes",
+        "Interest Expense"
+      ]
+    },
+    {
+      "objective": "Diluted EPS Sensitivity Readiness",
+      "accounts": [
+        "Gross Profit",
+        "OFS_Gross Profit",
+        "Gross Profit Variance from Base",
+        "Sales"
+      ]
+    },
+    {
+      "objective": "EPS Denominator Readiness",
+      "accounts": [
+        "Income After Taxes",
+        "Net Operating Profit",
+        "Operating Profit",
+        "Gross Profit"
+      ]
+    },
+    {
+      "objective": "EPS Accretion Scenario Readiness",
+      "accounts": [
+        "Operating Profit (Before D&A)",
+        "Operating Profit",
+        "Net Operating Revenues",
+        "Operating Expenses"
+      ]
+    },
+    {
+      "objective": "Per-Share Cash Flow Readiness",
+      "accounts": [
+        "Earnings Before Interest & Taxes",
+        "Earnings Before Taxes",
+        "Income After Taxes",
+        "Interest Expense"
+      ]
+    },
+    {
+      "objective": "Earnings Mix Stabilization",
+      "accounts": [
+        "Gross Profit",
+        "OFS_Gross Profit",
+        "Gross Profit Variance from Base",
+        "Sales"
+      ]
+    },
+    {
+      "objective": "Operating Profit Conversion Rate",
+      "accounts": [
+        "Income After Taxes",
+        "Net Operating Profit",
+        "Operating Profit",
+        "Gross Profit"
+      ]
+    },
+    {
+      "objective": "Gross Profit to EBIT Conversion",
+      "accounts": [
+        "Operating Profit (Before D&A)",
+        "Operating Profit",
+        "Net Operating Revenues",
+        "Operating Expenses"
+      ]
+    },
+    {
+      "objective": "After-Tax Cash Earnings Efficiency",
+      "accounts": [
+        "Earnings Before Interest & Taxes",
+        "Earnings Before Taxes",
+        "Income After Taxes",
+        "Interest Expense"
+      ]
+    },
+    {
+      "objective": "Net Operating Profit Resilience",
+      "accounts": [
+        "Gross Profit",
+        "OFS_Gross Profit",
+        "Gross Profit Variance from Base",
+        "Sales"
+      ]
+    },
+    {
+      "objective": "Profitability Bridge Accuracy",
+      "accounts": [
+        "Income After Taxes",
+        "Net Operating Profit",
+        "Operating Profit",
+        "Gross Profit"
+      ]
+    },
+    {
+      "objective": "EBIT Margin Forecast Readiness",
+      "accounts": [
+        "Operating Profit (Before D&A)",
+        "Operating Profit",
+        "Net Operating Revenues",
+        "Operating Expenses"
+      ]
+    },
+    {
+      "objective": "Earnings Trend Quality",
+      "accounts": [
+        "Earnings Before Interest & Taxes",
+        "Earnings Before Taxes",
+        "Income After Taxes",
+        "Interest Expense"
+      ]
+    },
+    {
+      "objective": "Earnings Recovery Readiness",
+      "accounts": [
+        "Gross Profit",
+        "OFS_Gross Profit",
+        "Gross Profit Variance from Base",
+        "Sales"
+      ]
+    },
+    {
+      "objective": "Earnings Sensitivity Analysis",
+      "accounts": [
+        "Income After Taxes",
+        "Net Operating Profit",
+        "Operating Profit",
+        "Gross Profit"
+      ]
+    },
+    {
+      "objective": "Net Revenue Growth Acceleration",
+      "accounts": [
+        "Sales",
+        "Net Revenue",
+        "Gross Profit",
+        "Cost of Goods Sold"
+      ]
+    },
+    {
+      "objective": "Net Revenue Retention",
+      "accounts": [
+        "Operating Revenues",
+        "Total Operating Revenues",
+        "Net Operating Revenues",
+        "Operating Profit"
+      ]
+    },
+    {
+      "objective": "Net Revenue Forecast Reliability",
+      "accounts": [
+        "Revenue Drivers",
+        "Cash Discounts Domestic $",
+        "Gross Profit",
+        "Net Revenue"
+      ]
+    },
+    {
+      "objective": "Gross-to-Net Revenue Conversion",
+      "accounts": [
+        "Other Revenue",
+        "Other Revenues",
+        "Misc. Other Revenues & Gains",
+        "Interest Income"
+      ]
+    },
+    {
+      "objective": "Revenue Price Realization",
+      "accounts": [
+        "Sales",
+        "Net Revenue",
+        "Gross Profit",
+        "Cost of Goods Sold"
+      ]
+    },
+    {
+      "objective": "Revenue Discount Discipline",
+      "accounts": [
+        "Operating Revenues",
+        "Total Operating Revenues",
+        "Net Operating Revenues",
+        "Operating Profit"
+      ]
+    },
+    {
+      "objective": "Revenue Mix Quality",
+      "accounts": [
+        "Revenue Drivers",
+        "Cash Discounts Domestic $",
+        "Gross Profit",
+        "Net Revenue"
+      ]
+    },
+    {
+      "objective": "Revenue Variance Reduction",
+      "accounts": [
+        "Other Revenue",
+        "Other Revenues",
+        "Misc. Other Revenues & Gains",
+        "Interest Income"
+      ]
+    },
+    {
+      "objective": "Revenue Yield Enhancement",
+      "accounts": [
+        "Sales",
+        "Net Revenue",
+        "Gross Profit",
+        "Cost of Goods Sold"
+      ]
+    },
+    {
+      "objective": "Operating Revenue Growth",
+      "accounts": [
+        "Operating Revenues",
+        "Total Operating Revenues",
+        "Net Operating Revenues",
+        "Operating Profit"
+      ]
+    },
+    {
+      "objective": "Operating Revenue Stability",
+      "accounts": [
+        "Revenue Drivers",
+        "Cash Discounts Domestic $",
+        "Gross Profit",
+        "Net Revenue"
+      ]
+    },
+    {
+      "objective": "Total Revenue Growth",
+      "accounts": [
+        "Other Revenue",
+        "Other Revenues",
+        "Misc. Other Revenues & Gains",
+        "Interest Income"
+      ]
+    },
+    {
+      "objective": "Revenue Driver Efficiency",
+      "accounts": [
+        "Sales",
+        "Net Revenue",
+        "Gross Profit",
+        "Cost of Goods Sold"
+      ]
+    },
+    {
+      "objective": "Sales Growth Quality",
+      "accounts": [
+        "Operating Revenues",
+        "Total Operating Revenues",
+        "Net Operating Revenues",
+        "Operating Profit"
+      ]
+    },
+    {
+      "objective": "Sales-to-Gross-Profit Conversion",
+      "accounts": [
+        "Revenue Drivers",
+        "Cash Discounts Domestic $",
+        "Gross Profit",
+        "Net Revenue"
+      ]
+    },
+    {
+      "objective": "Revenue Concentration Resilience",
+      "accounts": [
+        "Other Revenue",
+        "Other Revenues",
+        "Misc. Other Revenues & Gains",
+        "Interest Income"
+      ]
+    },
+    {
+      "objective": "Revenue Diversification",
+      "accounts": [
+        "Sales",
+        "Net Revenue",
+        "Gross Profit",
+        "Cost of Goods Sold"
+      ]
+    },
+    {
+      "objective": "Nonoperating Revenue Optimization",
+      "accounts": [
+        "Operating Revenues",
+        "Total Operating Revenues",
+        "Net Operating Revenues",
+        "Operating Profit"
+      ]
+    },
+    {
+      "objective": "Interest Income Optimization",
+      "accounts": [
+        "Revenue Drivers",
+        "Cash Discounts Domestic $",
+        "Gross Profit",
+        "Net Revenue"
+      ]
+    },
+    {
+      "objective": "Other Revenue Growth",
+      "accounts": [
+        "Other Revenue",
+        "Other Revenues",
+        "Misc. Other Revenues & Gains",
+        "Interest Income"
+      ]
+    },
+    {
+      "objective": "Revenue Timing Optimization",
+      "accounts": [
+        "Sales",
+        "Net Revenue",
+        "Gross Profit",
+        "Cost of Goods Sold"
+      ]
+    },
+    {
+      "objective": "Revenue Per Unit Improvement",
+      "accounts": [
+        "Operating Revenues",
+        "Total Operating Revenues",
+        "Net Operating Revenues",
+        "Operating Profit"
+      ]
+    },
+    {
+      "objective": "Revenue Cost Recovery",
+      "accounts": [
+        "Revenue Drivers",
+        "Cash Discounts Domestic $",
+        "Gross Profit",
+        "Net Revenue"
+      ]
+    },
+    {
+      "objective": "Revenue-to-Cash Conversion",
+      "accounts": [
+        "Other Revenue",
+        "Other Revenues",
+        "Misc. Other Revenues & Gains",
+        "Interest Income"
+      ]
+    },
+    {
+      "objective": "Revenue Forecast Bias Reduction",
+      "accounts": [
+        "Sales",
+        "Net Revenue",
+        "Gross Profit",
+        "Cost of Goods Sold"
+      ]
+    },
+    {
+      "objective": "Gross Revenue Conversion",
+      "accounts": [
+        "Operating Revenues",
+        "Total Operating Revenues",
+        "Net Operating Revenues",
+        "Operating Profit"
+      ]
+    },
+    {
+      "objective": "Revenue Margin Preservation",
+      "accounts": [
+        "Revenue Drivers",
+        "Cash Discounts Domestic $",
+        "Gross Profit",
+        "Net Revenue"
+      ]
+    },
+    {
+      "objective": "Revenue Quality by Channel",
+      "accounts": [
+        "Other Revenue",
+        "Other Revenues",
+        "Misc. Other Revenues & Gains",
+        "Interest Income"
+      ]
+    },
+    {
+      "objective": "Revenue Expansion Readiness",
+      "accounts": [
+        "Sales",
+        "Net Revenue",
+        "Gross Profit",
+        "Cost of Goods Sold"
+      ]
+    },
+    {
+      "objective": "Revenue Realization Stability",
+      "accounts": [
+        "Operating Revenues",
+        "Total Operating Revenues",
+        "Net Operating Revenues",
+        "Operating Profit"
+      ]
+    },
+    {
+      "objective": "Revenue Value Capture",
+      "accounts": [
+        "Revenue Drivers",
+        "Cash Discounts Domestic $",
+        "Gross Profit",
+        "Net Revenue"
+      ]
+    },
+    {
+      "objective": "Cash Conversion Velocity",
+      "accounts": [
+        "Net Cash From Operations",
+        "Adj. to Cash",
+        "Cash",
+        "Cash/Cash Equivalents"
+      ]
+    },
+    {
+      "objective": "Operating Cash Flow Growth",
+      "accounts": [
+        "Change in Net Accounts Receivable due to Non-Cash Activity",
+        "Allowance for Doubtful Accounts",
+        "Bad Debt",
+        "Cash"
+      ]
+    },
+    {
+      "objective": "Operating Cash Flow Reliability",
+      "accounts": [
+        "Change in Inventory",
+        "Inventory",
+        "Prepaid Expenses",
+        "Current Liabilities"
+      ]
+    },
+    {
+      "objective": "Cash Flow Forecast Reliability",
+      "accounts": [
+        "Interest on Marketable Securities",
+        "Investments:/Cash",
+        "Cash/Cash Equivalents",
+        "Funding"
+      ]
+    },
+    {
+      "objective": "Cash Reserve Adequacy",
+      "accounts": [
+        "Net Cash From Operations",
+        "Adj. to Cash",
+        "Cash",
+        "Cash/Cash Equivalents"
+      ]
+    },
+    {
+      "objective": "Cash Buffer Resilience",
+      "accounts": [
+        "Change in Net Accounts Receivable due to Non-Cash Activity",
+        "Allowance for Doubtful Accounts",
+        "Bad Debt",
+        "Cash"
+      ]
+    },
+    {
+      "objective": "Short-Term Investment Yield",
+      "accounts": [
+        "Change in Inventory",
+        "Inventory",
+        "Prepaid Expenses",
+        "Current Liabilities"
+      ]
+    },
+    {
+      "objective": "Marketable Securities Liquidity",
+      "accounts": [
+        "Interest on Marketable Securities",
+        "Investments:/Cash",
+        "Cash/Cash Equivalents",
+        "Funding"
+      ]
+    },
+    {
+      "objective": "Working Capital Release",
+      "accounts": [
+        "Net Cash From Operations",
+        "Adj. to Cash",
+        "Cash",
+        "Cash/Cash Equivalents"
+      ]
+    },
+    {
+      "objective": "Working Capital Stability",
+      "accounts": [
+        "Change in Net Accounts Receivable due to Non-Cash Activity",
+        "Allowance for Doubtful Accounts",
+        "Bad Debt",
+        "Cash"
+      ]
+    },
+    {
+      "objective": "Current Liability Coverage",
+      "accounts": [
+        "Change in Inventory",
+        "Inventory",
+        "Prepaid Expenses",
+        "Current Liabilities"
+      ]
+    },
+    {
+      "objective": "Receivables Cash Conversion",
+      "accounts": [
+        "Interest on Marketable Securities",
+        "Investments:/Cash",
+        "Cash/Cash Equivalents",
+        "Funding"
+      ]
+    },
+    {
+      "objective": "Receivables Quality Improvement",
+      "accounts": [
+        "Net Cash From Operations",
+        "Adj. to Cash",
+        "Cash",
+        "Cash/Cash Equivalents"
+      ]
+    },
+    {
+      "objective": "Inventory Cash Efficiency",
+      "accounts": [
+        "Change in Net Accounts Receivable due to Non-Cash Activity",
+        "Allowance for Doubtful Accounts",
+        "Bad Debt",
+        "Cash"
+      ]
+    },
+    {
+      "objective": "Prepaid Expense Discipline",
+      "accounts": [
+        "Change in Inventory",
+        "Inventory",
+        "Prepaid Expenses",
+        "Current Liabilities"
+      ]
+    },
+    {
+      "objective": "Non-Cash Adjustment Control",
+      "accounts": [
+        "Interest on Marketable Securities",
+        "Investments:/Cash",
+        "Cash/Cash Equivalents",
+        "Funding"
+      ]
+    },
+    {
+      "objective": "Cash Reconciliation Quality",
+      "accounts": [
+        "Net Cash From Operations",
+        "Adj. to Cash",
+        "Cash",
+        "Cash/Cash Equivalents"
+      ]
+    },
+    {
+      "objective": "Cash Acquisition Impact Management",
+      "accounts": [
+        "Change in Net Accounts Receivable due to Non-Cash Activity",
+        "Allowance for Doubtful Accounts",
+        "Bad Debt",
+        "Cash"
+      ]
+    },
+    {
+      "objective": "Cash Redeployment Capacity",
+      "accounts": [
+        "Change in Inventory",
+        "Inventory",
+        "Prepaid Expenses",
+        "Current Liabilities"
+      ]
+    },
+    {
+      "objective": "Liquidity Stress Readiness",
+      "accounts": [
+        "Interest on Marketable Securities",
+        "Investments:/Cash",
+        "Cash/Cash Equivalents",
+        "Funding"
+      ]
+    },
+    {
+      "objective": "Short-Term Funding Resilience",
+      "accounts": [
+        "Net Cash From Operations",
+        "Adj. to Cash",
+        "Cash",
+        "Cash/Cash Equivalents"
+      ]
+    },
+    {
+      "objective": "Cash Availability Forecasting",
+      "accounts": [
+        "Change in Net Accounts Receivable due to Non-Cash Activity",
+        "Allowance for Doubtful Accounts",
+        "Bad Debt",
+        "Cash"
+      ]
+    },
+    {
+      "objective": "Liquidity Buffer Sustainability",
+      "accounts": [
+        "Change in Inventory",
+        "Inventory",
+        "Prepaid Expenses",
+        "Current Liabilities"
+      ]
+    },
+    {
+      "objective": "Cash Flow Timing Optimization",
+      "accounts": [
+        "Interest on Marketable Securities",
+        "Investments:/Cash",
+        "Cash/Cash Equivalents",
+        "Funding"
+      ]
+    },
+    {
+      "objective": "Operating Cash Margin",
+      "accounts": [
+        "Net Cash From Operations",
+        "Adj. to Cash",
+        "Cash",
+        "Cash/Cash Equivalents"
+      ]
+    },
+    {
+      "objective": "Cash Preservation Discipline",
+      "accounts": [
+        "Change in Net Accounts Receivable due to Non-Cash Activity",
+        "Allowance for Doubtful Accounts",
+        "Bad Debt",
+        "Cash"
+      ]
+    },
+    {
+      "objective": "Working Capital Risk Reduction",
+      "accounts": [
+        "Change in Inventory",
+        "Inventory",
+        "Prepaid Expenses",
+        "Current Liabilities"
+      ]
+    },
+    {
+      "objective": "Receivables Reserve Accuracy",
+      "accounts": [
+        "Interest on Marketable Securities",
+        "Investments:/Cash",
+        "Cash/Cash Equivalents",
+        "Funding"
+      ]
+    },
+    {
+      "objective": "Inventory Liquidity Improvement",
+      "accounts": [
+        "Net Cash From Operations",
+        "Adj. to Cash",
+        "Cash",
+        "Cash/Cash Equivalents"
+      ]
+    },
+    {
+      "objective": "Current Asset Efficiency",
+      "accounts": [
+        "Change in Net Accounts Receivable due to Non-Cash Activity",
+        "Allowance for Doubtful Accounts",
+        "Bad Debt",
+        "Cash"
+      ]
+    },
+    {
+      "objective": "Cash and Investment Allocation",
+      "accounts": [
+        "Change in Inventory",
+        "Inventory",
+        "Prepaid Expenses",
+        "Current Liabilities"
+      ]
+    },
+    {
+      "objective": "Fixed Cost Leverage",
+      "accounts": [
+        "Operating Expenses",
+        "Administrative Expenses",
+        "SG & A Expense",
+        "Operating Profit"
+      ]
+    },
+    {
+      "objective": "Variable Cost Efficiency",
+      "accounts": [
+        "Cost of Goods Sold",
+        "Fuel & Purchases",
+        "Cash Discounts Domestic $",
+        "Gross Profit"
+      ]
+    },
+    {
+      "objective": "Operating Expense Ratio Reduction",
+      "accounts": [
+        "Freight- Capitalization",
+        "Freight- DC",
+        "Freight- Stores",
+        "Distribution Service Center"
+      ]
+    },
+    {
+      "objective": "Cost of Goods Sold Discipline",
+      "accounts": [
+        "OFS_Labor Expense",
+        "Salary Expense",
+        "Benefits",
+        "Payroll Taxes"
+      ]
+    },
+    {
+      "objective": "Purchase Price Variance Control",
+      "accounts": [
+        "OFS_Total Marketing Expense",
+        "OFS_Selling Expense",
+        "OFS_Office and General Expense",
+        "OFS_Total Travel and Entertainment Expense"
+      ]
+    },
+    {
+      "objective": "Supplier Discount Capture",
+      "accounts": [
+        "Operating Expenses",
+        "Administrative Expenses",
+        "SG & A Expense",
+        "Operating Profit"
+      ]
+    },
+    {
+      "objective": "Freight Cost Containment",
+      "accounts": [
+        "Cost of Goods Sold",
+        "Fuel & Purchases",
+        "Cash Discounts Domestic $",
+        "Gross Profit"
+      ]
+    },
+    {
+      "objective": "Distribution Center Cost Efficiency",
+      "accounts": [
+        "Freight- Capitalization",
+        "Freight- DC",
+        "Freight- Stores",
+        "Distribution Service Center"
+      ]
+    },
+    {
+      "objective": "Store Logistics Cost Efficiency",
+      "accounts": [
+        "OFS_Labor Expense",
+        "Salary Expense",
+        "Benefits",
+        "Payroll Taxes"
+      ]
+    },
+    {
+      "objective": "Warehouse Loss Cost Control",
+      "accounts": [
+        "OFS_Total Marketing Expense",
+        "OFS_Selling Expense",
+        "OFS_Office and General Expense",
+        "OFS_Total Travel and Entertainment Expense"
+      ]
+    },
+    {
+      "objective": "Energy Cost Intensity Reduction",
+      "accounts": [
+        "Operating Expenses",
+        "Administrative Expenses",
+        "SG & A Expense",
+        "Operating Profit"
+      ]
+    },
+    {
+      "objective": "Fuel Purchase Efficiency",
+      "accounts": [
+        "Cost of Goods Sold",
+        "Fuel & Purchases",
+        "Cash Discounts Domestic $",
+        "Gross Profit"
+      ]
+    },
+    {
+      "objective": "Utility Cost Predictability",
+      "accounts": [
+        "Freight- Capitalization",
+        "Freight- DC",
+        "Freight- Stores",
+        "Distribution Service Center"
+      ]
+    },
+    {
+      "objective": "Administrative Cost Productivity",
+      "accounts": [
+        "OFS_Labor Expense",
+        "Salary Expense",
+        "Benefits",
+        "Payroll Taxes"
+      ]
+    },
+    {
+      "objective": "SG&A Cost Leverage",
+      "accounts": [
+        "OFS_Total Marketing Expense",
+        "OFS_Selling Expense",
+        "OFS_Office and General Expense",
+        "OFS_Total Travel and Entertainment Expense"
+      ]
+    },
+    {
+      "objective": "Office Cost Discipline",
+      "accounts": [
+        "Operating Expenses",
+        "Administrative Expenses",
+        "SG & A Expense",
+        "Operating Profit"
+      ]
+    },
+    {
+      "objective": "Marketing Return Efficiency",
+      "accounts": [
+        "Cost of Goods Sold",
+        "Fuel & Purchases",
+        "Cash Discounts Domestic $",
+        "Gross Profit"
+      ]
+    },
+    {
+      "objective": "Selling Cost Productivity",
+      "accounts": [
+        "Freight- Capitalization",
+        "Freight- DC",
+        "Freight- Stores",
+        "Distribution Service Center"
+      ]
+    },
+    {
+      "objective": "Travel Expense Optimization",
+      "accounts": [
+        "OFS_Labor Expense",
+        "Salary Expense",
+        "Benefits",
+        "Payroll Taxes"
+      ]
+    },
+    {
+      "objective": "Labor Cost Ratio Improvement",
+      "accounts": [
+        "OFS_Total Marketing Expense",
+        "OFS_Selling Expense",
+        "OFS_Office and General Expense",
+        "OFS_Total Travel and Entertainment Expense"
+      ]
+    },
+    {
+      "objective": "Salary Cost Optimization",
+      "accounts": [
+        "Operating Expenses",
+        "Administrative Expenses",
+        "SG & A Expense",
+        "Operating Profit"
+      ]
+    },
+    {
+      "objective": "Benefits Cost Burden Management",
+      "accounts": [
+        "Cost of Goods Sold",
+        "Fuel & Purchases",
+        "Cash Discounts Domestic $",
+        "Gross Profit"
+      ]
+    },
+    {
+      "objective": "Payroll Tax Efficiency",
+      "accounts": [
+        "Freight- Capitalization",
+        "Freight- DC",
+        "Freight- Stores",
+        "Distribution Service Center"
+      ]
+    },
+    {
+      "objective": "Insurance Cost Prevention",
+      "accounts": [
+        "OFS_Labor Expense",
+        "Salary Expense",
+        "Benefits",
+        "Payroll Taxes"
+      ]
+    },
+    {
+      "objective": "Claims Cost Discipline",
+      "accounts": [
+        "OFS_Total Marketing Expense",
+        "OFS_Selling Expense",
+        "OFS_Office and General Expense",
+        "OFS_Total Travel and Entertainment Expense"
+      ]
+    },
+    {
+      "objective": "Bad Debt Cost Management",
+      "accounts": [
+        "Operating Expenses",
+        "Administrative Expenses",
+        "SG & A Expense",
+        "Operating Profit"
+      ]
+    },
+    {
+      "objective": "Cash Short Loss Prevention",
+      "accounts": [
+        "Cost of Goods Sold",
+        "Fuel & Purchases",
+        "Cash Discounts Domestic $",
+        "Gross Profit"
+      ]
+    },
+    {
+      "objective": "Write-Off Prevention",
+      "accounts": [
+        "Freight- Capitalization",
+        "Freight- DC",
+        "Freight- Stores",
+        "Distribution Service Center"
+      ]
+    },
+    {
+      "objective": "Indirect Spend Control",
+      "accounts": [
+        "OFS_Labor Expense",
+        "Salary Expense",
+        "Benefits",
+        "Payroll Taxes"
+      ]
+    },
+    {
+      "objective": "Controllable Cost Forecasting",
+      "accounts": [
+        "OFS_Total Marketing Expense",
+        "OFS_Selling Expense",
+        "OFS_Office and General Expense",
+        "OFS_Total Travel and Entertainment Expense"
+      ]
+    },
+    {
+      "objective": "Expense Variance Reduction",
+      "accounts": [
+        "Operating Expenses",
+        "Administrative Expenses",
+        "SG & A Expense",
+        "Operating Profit"
+      ]
+    },
+    {
+      "objective": "Capital Expenditure Return",
+      "accounts": [
+        "Capital Expenditures",
+        "Fixed Capital Investment",
+        "Capital Projects",
+        "Net Fixed Assets"
+      ]
+    },
+    {
+      "objective": "Capital Project Payback",
+      "accounts": [
+        "Gross Fixed Assets",
+        "Accumulated Depreciation",
+        "Depreciation Expense",
+        "Project Depreciation"
+      ]
+    },
+    {
+      "objective": "Capital Addition Governance",
+      "accounts": [
+        "Capex - Leasehold Improvements",
+        "Intangible Assets - Current",
+        "Additions to Intangible Assets - Current",
+        "Amortization Expense"
+      ]
+    },
+    {
+      "objective": "Fixed Asset Turnover Improvement",
+      "accounts": [
+        "Long-Term Debt",
+        "Senior Debt",
+        "Equity",
+        "Funding"
+      ]
+    },
+    {
+      "objective": "Gross Asset Utilization",
+      "accounts": [
+        "Market Value of Debt",
+        "Market Value of Other Assets - DDM",
+        "Bond Issue Expense",
+        "Interest Expense"
+      ]
+    },
+    {
+      "objective": "Asset Renewal Planning",
+      "accounts": [
+        "Capital Expenditures",
+        "Fixed Capital Investment",
+        "Capital Projects",
+        "Net Fixed Assets"
+      ]
+    },
+    {
+      "objective": "Depreciation Burden Management",
+      "accounts": [
+        "Gross Fixed Assets",
+        "Accumulated Depreciation",
+        "Depreciation Expense",
+        "Project Depreciation"
+      ]
+    },
+    {
+      "objective": "Leasehold Improvement Return",
+      "accounts": [
+        "Capex - Leasehold Improvements",
+        "Intangible Assets - Current",
+        "Additions to Intangible Assets - Current",
+        "Amortization Expense"
+      ]
+    },
+    {
+      "objective": "Intangible Investment Governance",
+      "accounts": [
+        "Long-Term Debt",
+        "Senior Debt",
+        "Equity",
+        "Funding"
+      ]
+    },
+    {
+      "objective": "Intangible Amortization Management",
+      "accounts": [
+        "Market Value of Debt",
+        "Market Value of Other Assets - DDM",
+        "Bond Issue Expense",
+        "Interest Expense"
+      ]
+    },
+    {
+      "objective": "Asset Acquisition Value Realization",
+      "accounts": [
+        "Capital Expenditures",
+        "Fixed Capital Investment",
+        "Capital Projects",
+        "Net Fixed Assets"
+      ]
+    },
+    {
+      "objective": "Asset Base Growth Efficiency",
+      "accounts": [
+        "Gross Fixed Assets",
+        "Accumulated Depreciation",
+        "Depreciation Expense",
+        "Project Depreciation"
+      ]
+    },
+    {
+      "objective": "Debt Principal Optimization",
+      "accounts": [
+        "Capex - Leasehold Improvements",
+        "Intangible Assets - Current",
+        "Additions to Intangible Assets - Current",
+        "Amortization Expense"
+      ]
+    },
+    {
+      "objective": "Senior Debt Cost Management",
+      "accounts": [
+        "Long-Term Debt",
+        "Senior Debt",
+        "Equity",
+        "Funding"
+      ]
+    },
+    {
+      "objective": "Funding Mix Resilience",
+      "accounts": [
+        "Market Value of Debt",
+        "Market Value of Other Assets - DDM",
+        "Bond Issue Expense",
+        "Interest Expense"
+      ]
+    },
+    {
+      "objective": "Funding Option Efficiency",
+      "accounts": [
+        "Capital Expenditures",
+        "Fixed Capital Investment",
+        "Capital Projects",
+        "Net Fixed Assets"
+      ]
+    },
+    {
+      "objective": "Capital Structure Flexibility",
+      "accounts": [
+        "Gross Fixed Assets",
+        "Accumulated Depreciation",
+        "Depreciation Expense",
+        "Project Depreciation"
+      ]
+    },
+    {
+      "objective": "Equity Return Resilience",
+      "accounts": [
+        "Capex - Leasehold Improvements",
+        "Intangible Assets - Current",
+        "Additions to Intangible Assets - Current",
+        "Amortization Expense"
+      ]
+    },
+    {
+      "objective": "Long-Term Liability Control",
+      "accounts": [
+        "Long-Term Debt",
+        "Senior Debt",
+        "Equity",
+        "Funding"
+      ]
+    },
+    {
+      "objective": "Current Liability Sustainability",
+      "accounts": [
+        "Market Value of Debt",
+        "Market Value of Other Assets - DDM",
+        "Bond Issue Expense",
+        "Interest Expense"
+      ]
+    },
+    {
+      "objective": "Financial Leverage Management",
+      "accounts": [
+        "Capital Expenditures",
+        "Fixed Capital Investment",
+        "Capital Projects",
+        "Net Fixed Assets"
+      ]
+    },
+    {
+      "objective": "Balance Sheet Optionality",
+      "accounts": [
+        "Gross Fixed Assets",
+        "Accumulated Depreciation",
+        "Depreciation Expense",
+        "Project Depreciation"
+      ]
+    },
+    {
+      "objective": "Capital Market Value Management",
+      "accounts": [
+        "Capex - Leasehold Improvements",
+        "Intangible Assets - Current",
+        "Additions to Intangible Assets - Current",
+        "Amortization Expense"
+      ]
+    },
+    {
+      "objective": "Bond Issue Cost Control",
+      "accounts": [
+        "Long-Term Debt",
+        "Senior Debt",
+        "Equity",
+        "Funding"
+      ]
+    },
+    {
+      "objective": "Interest Capitalization Strategy",
+      "accounts": [
+        "Market Value of Debt",
+        "Market Value of Other Assets - DDM",
+        "Bond Issue Expense",
+        "Interest Expense"
+      ]
+    },
+    {
+      "objective": "Capital Recovery Planning",
+      "accounts": [
+        "Capital Expenditures",
+        "Fixed Capital Investment",
+        "Capital Projects",
+        "Net Fixed Assets"
+      ]
+    },
+    {
+      "objective": "Capital Deployment Timing",
+      "accounts": [
+        "Gross Fixed Assets",
+        "Accumulated Depreciation",
+        "Depreciation Expense",
+        "Project Depreciation"
+      ]
+    },
+    {
+      "objective": "Asset Financing Efficiency",
+      "accounts": [
+        "Capex - Leasehold Improvements",
+        "Intangible Assets - Current",
+        "Additions to Intangible Assets - Current",
+        "Amortization Expense"
+      ]
+    },
+    {
+      "objective": "Debt Capacity Readiness",
+      "accounts": [
+        "Long-Term Debt",
+        "Senior Debt",
+        "Equity",
+        "Funding"
+      ]
+    },
+    {
+      "objective": "Asset Reinvestment Discipline",
+      "accounts": [
+        "Market Value of Debt",
+        "Market Value of Other Assets - DDM",
+        "Bond Issue Expense",
+        "Interest Expense"
+      ]
+    },
+    {
+      "objective": "Capital Allocation Forecasting",
+      "accounts": [
+        "Capital Expenditures",
+        "Fixed Capital Investment",
+        "Capital Projects",
+        "Net Fixed Assets"
+      ]
+    },
+    {
+      "objective": "Tax Provision Forecast Reliability",
+      "accounts": [
+        "Provision for Income Taxes",
+        "Current Provision for Income Taxes",
+        "Deferred Provision for Income Taxes",
+        "Income After Taxes"
+      ]
+    },
+    {
+      "objective": "Current Tax Efficiency",
+      "accounts": [
+        "Current Deferred Tax Asset",
+        "Change in Current Deferred Tax Asset",
+        "Unrealized Tax Benefit of Losses",
+        "Total Deferred Taxes"
+      ]
+    },
+    {
+      "objective": "Deferred Tax Position Optimization",
+      "accounts": [
+        "Interest Expense",
+        "Total Interest Expense",
+        "Market Value of Debt",
+        "Long-Term Debt"
+      ]
+    },
+    {
+      "objective": "Tax Loss Utilization",
+      "accounts": [
+        "Allowance for Doubtful Accounts",
+        "Change in Allowance for Doubtful Accounts",
+        "OFS_Bad Debt",
+        "Bad Debts & Cash Short"
+      ]
+    },
+    {
+      "objective": "Tax Benefit Realization",
+      "accounts": [
+        "General Insurance",
+        "OFS_Insurance",
+        "Accident Claims",
+        "Other Liabilities"
+      ]
+    },
+    {
+      "objective": "Tax Cash Flow Planning",
+      "accounts": [
+        "Provision for Income Taxes",
+        "Current Provision for Income Taxes",
+        "Deferred Provision for Income Taxes",
+        "Income After Taxes"
+      ]
+    },
+    {
+      "objective": "Tax Expense Volatility Control",
+      "accounts": [
+        "Current Deferred Tax Asset",
+        "Change in Current Deferred Tax Asset",
+        "Unrealized Tax Benefit of Losses",
+        "Total Deferred Taxes"
+      ]
+    },
+    {
+      "objective": "Tax Compliance Cost Management",
+      "accounts": [
+        "Interest Expense",
+        "Total Interest Expense",
+        "Market Value of Debt",
+        "Long-Term Debt"
+      ]
+    },
+    {
+      "objective": "Tax Reporting Integrity",
+      "accounts": [
+        "Allowance for Doubtful Accounts",
+        "Change in Allowance for Doubtful Accounts",
+        "OFS_Bad Debt",
+        "Bad Debts & Cash Short"
+      ]
+    },
+    {
+      "objective": "Tax-Adjusted Profitability",
+      "accounts": [
+        "General Insurance",
+        "OFS_Insurance",
+        "Accident Claims",
+        "Other Liabilities"
+      ]
+    },
+    {
+      "objective": "Interest Cost Risk Management",
+      "accounts": [
+        "Provision for Income Taxes",
+        "Current Provision for Income Taxes",
+        "Deferred Provision for Income Taxes",
+        "Income After Taxes"
+      ]
+    },
+    {
+      "objective": "Financing Cost Predictability",
+      "accounts": [
+        "Current Deferred Tax Asset",
+        "Change in Current Deferred Tax Asset",
+        "Unrealized Tax Benefit of Losses",
+        "Total Deferred Taxes"
+      ]
+    },
+    {
+      "objective": "Market Debt Valuation Accuracy",
+      "accounts": [
+        "Interest Expense",
+        "Total Interest Expense",
+        "Market Value of Debt",
+        "Long-Term Debt"
+      ]
+    },
+    {
+      "objective": "Credit Allowance Governance",
+      "accounts": [
+        "Allowance for Doubtful Accounts",
+        "Change in Allowance for Doubtful Accounts",
+        "OFS_Bad Debt",
+        "Bad Debts & Cash Short"
+      ]
+    },
+    {
+      "objective": "Bad Debt Reserve Accuracy",
+      "accounts": [
+        "General Insurance",
+        "OFS_Insurance",
+        "Accident Claims",
+        "Other Liabilities"
+      ]
+    },
+    {
+      "objective": "Insurance Claims Reserve Management",
+      "accounts": [
+        "Provision for Income Taxes",
+        "Current Provision for Income Taxes",
+        "Deferred Provision for Income Taxes",
+        "Income After Taxes"
+      ]
+    },
+    {
+      "objective": "Pension Liability Funding Readiness",
+      "accounts": [
+        "Current Deferred Tax Asset",
+        "Change in Current Deferred Tax Asset",
+        "Unrealized Tax Benefit of Losses",
+        "Total Deferred Taxes"
+      ]
+    },
+    {
+      "objective": "Other Liability Governance",
+      "accounts": [
+        "Interest Expense",
+        "Total Interest Expense",
+        "Market Value of Debt",
+        "Long-Term Debt"
+      ]
+    },
+    {
+      "objective": "Contingent Liability Readiness",
+      "accounts": [
+        "Allowance for Doubtful Accounts",
+        "Change in Allowance for Doubtful Accounts",
+        "OFS_Bad Debt",
+        "Bad Debts & Cash Short"
+      ]
+    },
+    {
+      "objective": "Valuation Adjustment Accuracy",
+      "accounts": [
+        "General Insurance",
+        "OFS_Insurance",
+        "Accident Claims",
+        "Other Liabilities"
+      ]
+    },
+    {
+      "objective": "External Financing Risk Management",
+      "accounts": [
+        "Provision for Income Taxes",
+        "Current Provision for Income Taxes",
+        "Deferred Provision for Income Taxes",
+        "Income After Taxes"
+      ]
+    },
+    {
+      "objective": "Financial Covenant Readiness",
+      "accounts": [
+        "Current Deferred Tax Asset",
+        "Change in Current Deferred Tax Asset",
+        "Unrealized Tax Benefit of Losses",
+        "Total Deferred Taxes"
+      ]
+    },
+    {
+      "objective": "Interest Coverage Buffer Planning",
+      "accounts": [
+        "Interest Expense",
+        "Total Interest Expense",
+        "Market Value of Debt",
+        "Long-Term Debt"
+      ]
+    },
+    {
+      "objective": "Debt Service Risk Management",
+      "accounts": [
+        "Allowance for Doubtful Accounts",
+        "Change in Allowance for Doubtful Accounts",
+        "OFS_Bad Debt",
+        "Bad Debts & Cash Short"
+      ]
+    },
+    {
+      "objective": "Counterparty Exposure Management",
+      "accounts": [
+        "General Insurance",
+        "OFS_Insurance",
+        "Accident Claims",
+        "Other Liabilities"
+      ]
+    },
+    {
+      "objective": "Credit Risk Concentration Control",
+      "accounts": [
+        "Provision for Income Taxes",
+        "Current Provision for Income Taxes",
+        "Deferred Provision for Income Taxes",
+        "Income After Taxes"
+      ]
+    },
+    {
+      "objective": "Claims Volatility Control",
+      "accounts": [
+        "Current Deferred Tax Asset",
+        "Change in Current Deferred Tax Asset",
+        "Unrealized Tax Benefit of Losses",
+        "Total Deferred Taxes"
+      ]
+    },
+    {
+      "objective": "Financial Risk Forecasting",
+      "accounts": [
+        "Interest Expense",
+        "Total Interest Expense",
+        "Market Value of Debt",
+        "Long-Term Debt"
+      ]
+    },
+    {
+      "objective": "Tax Position Resilience",
+      "accounts": [
+        "Allowance for Doubtful Accounts",
+        "Change in Allowance for Doubtful Accounts",
+        "OFS_Bad Debt",
+        "Bad Debts & Cash Short"
+      ]
+    },
+    {
+      "objective": "Reserve Adequacy Monitoring",
+      "accounts": [
+        "General Insurance",
+        "OFS_Insurance",
+        "Accident Claims",
+        "Other Liabilities"
+      ]
+    },
+    {
+      "objective": "Liability Valuation Discipline",
+      "accounts": [
+        "Provision for Income Taxes",
+        "Current Provision for Income Taxes",
+        "Deferred Provision for Income Taxes",
+        "Income After Taxes"
+      ]
+    },
+    {
+      "objective": "Payer Margin Improvement",
+      "accounts": [
+        "IP Gross Revenue-Commercial",
+        "IP Gross Revenue-Medicare",
+        "IP Gross Revenue-Medicaid",
+        "Contractuals"
+      ]
+    },
+    {
+      "objective": "Commercial Payer Revenue Quality",
+      "accounts": [
+        "IP Gross Revenue-Commercial",
+        "Payer Mix % Commercial",
+        "Discharges-Commercial",
+        "Contractuals"
+      ]
+    },
+    {
+      "objective": "Medicare Payer Margin",
+      "accounts": [
+        "IP Gross Revenue-Medicare",
+        "Payer Mix % Medicare",
+        "Discharges-Medicare",
+        "Contractuals"
+      ]
+    },
+    {
+      "objective": "Medicaid Reimbursement Efficiency",
+      "accounts": [
+        "IP Gross Revenue-Medicaid",
+        "Payer Mix % Medicaid",
+        "Discharges-Medicaid",
+        "Contractuals"
+      ]
+    },
+    {
+      "objective": "Self-Pay Collection Economics",
+      "accounts": [
+        "IP Gross Revenue-Self-Pay",
+        "Payer Mix % Self-Pay",
+        "Discharges-Self-Pay",
+        "Bad Debt"
+      ]
+    },
+    {
+      "objective": "Inpatient Contribution Improvement",
+      "accounts": [
+        "Inpatient Gross Revenue",
+        "IP Gross Revenue",
+        "Fixed Expenses",
+        "Variable Expenses"
+      ]
+    },
+    {
+      "objective": "Outpatient Contribution Improvement",
+      "accounts": [
+        "OP Gross Revenue",
+        "Outpatient Revenue and Volumes",
+        "Fixed Expenses",
+        "Variable Expenses"
+      ]
+    },
+    {
+      "objective": "Case Mix Margin Optimization",
+      "accounts": [
+        "Payer Mix % Commercial",
+        "Payer Mix % Medicare",
+        "Payer Mix % Medicaid",
+        "Total Payer Mix %"
+      ]
+    }
+  ]
+}

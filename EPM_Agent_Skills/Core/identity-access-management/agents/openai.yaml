@@ -1,0 +1,6 @@
+interface:
+  display_name: "Identity & Access Management"
+  short_description: "Secure Identity & access management REST operations"
+  default_prompt: "Use $epm-core to route and safely run a Identity & Access Management REST operation."
+policy:
+  allow_implicit_invocation: false

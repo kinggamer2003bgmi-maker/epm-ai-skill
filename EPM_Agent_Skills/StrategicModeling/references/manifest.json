@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "product": "Oracle EPM Strategic Modeling",
+  "productVersion": "26.11",
+  "packageVersion": "1.0.0-rc.5",
+  "releaseStage": "RELEASE_CANDIDATE",
+  "requestInterface": "sm-client-library/invoke@0.1",
+  "runtime": "Maintained Node.js for SM; Python 3 for the sibling Auth runtime",
+  "authentication": "Shared sibling Auth skill; generated session registry and branded authenticated executor",
+  "pythonRequired": true,
+  "planningSkillBundled": true,
+  "businessConceptsIntegration": false,
+  "reservedCapabilities": [
+    {
+      "name": "SM Model Building",
+      "path": "skills/model-building",
+      "available": false
+    }
+  ],
+  "acceptance": {
+    "liveEpm": "PENDING",
+    "nativeWindows": "PENDING",
+    "nativeLinux": "PENDING",
+    "cleanClientCoexistenceWithPlanning": "PENDING",
+    "sharedAuthContractReview": "PENDING"
+  },
+  "entrySkill": {
+    "name": "epm-strategic-modeling",
+    "path": "StrategicModeling-SKILL.md"
+  },
+  "supportingGuides": [
+    {
+      "name": "data-exploration",
+      "path": "skills/data-exploration/WORKFLOW.md",
+      "sourceVersion": "1.0.0-rc.2"
+    },
+    {
+      "name": "scenario-automation",
+      "path": "skills/scenario-automation/WORKFLOW.md",
+      "sourceVersion": "1.0.0-rc.2"
+    },
+    {
+      "name": "eps-scenario-automation",
+      "path": "skills/eps-scenario-automation/WORKFLOW.md",
+      "sourceVersion": "1.0.0-rc.2"
+    }
+  ],
+  "dependencies": {
+    "authentication": "../Auth/Auth-SKILL.md",
+    "nodeAdapter": "../Auth/scripts/epm_auth_node.mjs"
+  },
+  "distribution": {
+    "root": "epm-agents-skills",
+    "domains": [
+      "Core",
+      "Platform",
+      "StrategicModeling",
+      "Auth"
+    ],
+    "archiveBuilder": "scripts/build-zip.js",
+    "sharedArchiveImplementation": "../Platform/scripts/bundle.js"
+  },
+  "sourceDistribution": {
+    "packageVersion": "1.0.0-rc.3",
+    "entrySkill": {
+      "name": "sm-modeler",
+      "path": "StrategicModeling-SKILL.md"
+    },
+    "supportingGuideVersion": "1.0.0-rc.2",
+    "integration": "Adapted to the shared Auth and Core-style layout; integrated domain name and regression tests retained."
+  }
+}

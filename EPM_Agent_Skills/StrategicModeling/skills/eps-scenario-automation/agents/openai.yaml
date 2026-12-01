@@ -1,0 +1,4 @@
+interface:
+  display_name: "SM EPS Scenario Alternatives"
+  short_description: "Compare and validate SM EPS alternatives"
+  default_prompt: "Use $epm-strategic-modeling with its eps-scenario-automation guide for my selected model."

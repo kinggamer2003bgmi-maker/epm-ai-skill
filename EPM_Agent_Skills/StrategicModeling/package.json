@@ -1,0 +1,12 @@
+{
+  "name": "oracle-epm-sm-skills",
+  "version": "1.0.0-rc.5",
+  "private": true,
+  "type": "module",
+  "description": "Strategic Modeling domain skill and Node.js client using sibling shared Auth",
+  "exports": "./scripts/epm_sm_core/index.js",
+  "scripts": {
+    "doctor": "node scripts/doctor.js",
+    "verify": "node scripts/verify-package.js"
+  }
+}

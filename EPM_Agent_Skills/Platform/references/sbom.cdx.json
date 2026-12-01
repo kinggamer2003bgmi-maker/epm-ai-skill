@@ -1,0 +1,26 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "library",
+      "name": "epm-planning",
+      "version": "0.1.15-shared-auth.3-rc.1",
+      "bom-ref": "epm-planning"
+    },
+    "properties": [
+      {
+        "name": "inventory:scope",
+        "value": "Node runtime dependencies for Planning data exploration only."
+      }
+    ]
+  },
+  "components": [],
+  "dependencies": [
+    {
+      "ref": "epm-planning",
+      "dependsOn": []
+    }
+  ]
+}

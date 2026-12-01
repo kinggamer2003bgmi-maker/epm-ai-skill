@@ -1,0 +1,690 @@
+openapi: 3.0.1
+info:
+  title: Oracle EPM PBCS Service Connections API
+  version: "2.0.0"
+  description: Service Administrator APIs for creating, listing, retrieving, updating, and deleting application service connections.
+servers:
+  - url: https://<server>:<port>/HyperionPlanning/rest/epm
+
+security:
+  - basicAuth: []
+tags:
+  - name: Service Connections
+    description: Service Administrator management of application service connections.
+paths:
+  /v2/applications/{application}/connections:
+    get:
+      tags:
+        - Service Connections
+      summary: Retrieve all service connections
+      description: |
+        Retrieves all persisted service connections in the specified application, including every supported provider and authentication type. This operation requires the Service Administrator role.
+
+        Passwords, encrypted passwords, OAuth details, certificates, private keys, tokens, and values of secured headers or query parameters are never returned.
+      operationId: getServiceConnections
+      parameters:
+        - $ref: '#/components/parameters/Application'
+      responses:
+        '200':
+          description: Service connections retrieved successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceConnectionCollection'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/ServiceAdministratorRequired'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - Service Connections
+      summary: Create a service connection
+      description: |
+        Creates a service connection in the specified application. This operation requires the Service Administrator role.
+
+        Allowed provider and authentication combinations are: `EPM` or `NSEPM` with `BASIC` or `OAUTH2`; `ERP` with `OAUTH2`; and `EXTERNAL` with `OTHER`. For OAuth2, send `epmOAuth2` for `EPM`/`NSEPM` and `erpOAuth2` for `ERP`. The server resolves the concrete provider type; clients must not send `providerType`.
+      operationId: createServiceConnection
+      parameters:
+        - $ref: '#/components/parameters/Application'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateServiceConnectionRequest'
+            examples:
+              externalConnection:
+                summary: External connection with a secured header
+                value:
+                  name: Currency API
+                  description: Retrieves exchange rates from the approved external service.
+                  url: https://api.example.com/v1/rates
+                  providerCategory: EXTERNAL
+                  authType: OTHER
+                  username: api-user
+                  password: <external-service-password>
+                  headers:
+                    - name: X-API-Key
+                      value: <external-api-key>
+                      isSecured: true
+                    - name: Accept
+                      value: application/json
+                      isSecured: false
+      responses:
+        '200':
+          description: Service connection created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceConnection'
+              examples:
+                createdExternalConnection:
+                  $ref: '#/components/examples/ExternalConnectionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/ServiceAdministratorRequired'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /v2/applications/{application}/connections/{connectionRef}:
+    get:
+      tags:
+        - Service Connections
+      summary: Retrieve a service connection
+      description: |
+        Retrieves a service connection by UUID or name. This operation requires the Service Administrator role; a non-admin caller receives `403 Forbidden` and no connection data.
+
+        Passwords, encrypted passwords, OAuth details, certificates, private keys, tokens, and values of secured headers or query parameters are never returned.
+      operationId: getServiceConnection
+      parameters:
+        - $ref: '#/components/parameters/Application'
+        - $ref: '#/components/parameters/ConnectionRef'
+      responses:
+        '200':
+          description: Service connection retrieved successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceConnection'
+              examples:
+                externalConnection:
+                  $ref: '#/components/examples/ExternalConnectionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/ServiceAdministratorRequired'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    put:
+      tags:
+        - Service Connections
+      summary: Update a service connection
+      description: |
+        Updates only fields supplied in the request. This operation requires the Service Administrator role.
+
+        The supplied `providerCategory`, when present, must match the existing connection category; clients must not send `providerType`. Authentication type changes are supported only for existing `EPM` and `NSEPM` connections. Remote validation is performed when connection configuration changes, not for a name or description-only update.
+      operationId: updateServiceConnection
+      parameters:
+        - $ref: '#/components/parameters/Application'
+        - $ref: '#/components/parameters/ConnectionRef'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateServiceConnectionRequest'
+            examples:
+              updateDescription:
+                summary: Metadata-only update
+                value:
+                  description: Updated description for the external currency API.
+              replaceSecuredHeader:
+                summary: Replace a secured header value
+                value:
+                  headers:
+                    - name: X-API-Key
+                      value: <replacement-external-api-key>
+                      isSecured: true
+      responses:
+        '200':
+          description: Service connection updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceConnection'
+              examples:
+                updatedExternalConnection:
+                  $ref: '#/components/examples/ExternalConnectionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/ServiceAdministratorRequired'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - Service Connections
+      summary: Delete a service connection
+      description: Deletes a service connection by UUID or name. This operation requires the Service Administrator role and is rejected when a Data Map references the connection.
+      operationId: deleteServiceConnection
+      parameters:
+        - $ref: '#/components/parameters/Application'
+        - $ref: '#/components/parameters/ConnectionRef'
+      responses:
+        '204':
+          description: Service connection deleted successfully. The response has no body.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/ServiceAdministratorRequired'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  parameters:
+    Application:
+      name: application
+      in: path
+      required: true
+      description: The application that owns the service connection.
+      schema:
+        type: string
+        example: Vision
+    ConnectionRef:
+      name: connectionRef
+      in: path
+      required: true
+      description: The service connection UUID or name. UUID is the preferred stable identifier; raw database IDs are not accepted.
+      schema:
+        type: string
+        example: 4f37506d-83e7-4a81-8593-52e5d3fa0311
+
+  responses:
+    BadRequest:
+      description: The request is malformed, contains an unsupported provider/authentication combination, or fails connection validation.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          examples:
+            invalidOAuthField:
+              value:
+                status: 400
+                detail: The parameter epmOAuth2 is invalid.
+                message: The parameter epmOAuth2 is invalid.
+                localizedMessage: The parameter epmOAuth2 is invalid.
+    Unauthorized:
+      description: Authentication credentials are missing, invalid, or expired.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    ServiceAdministratorRequired:
+      description: The authenticated caller is not a Service Administrator. This response applies to GET as well as create, update, and delete operations.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          examples:
+            nonAdminGet:
+              value:
+                status: 403
+                detail: Service Administrator access is required.
+                message: Service Administrator access is required.
+                localizedMessage: Service Administrator access is required.
+    NotFound:
+      description: The application or requested service connection does not exist.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    InternalServerError:
+      description: An unexpected server-side failure prevented completion of the operation.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  examples:
+    ExternalConnectionResponse:
+      summary: Sanitized external service connection response
+      value:
+        id: 4f37506d-83e7-4a81-8593-52e5d3fa0311
+        name: Currency API
+        description: Retrieves exchange rates from the approved external service.
+        url: https://api.example.com/v1/rates
+        providerType: EXTERNAL
+        authType: OTHER
+        username: api-user
+        headers:
+          - name: X-API-Key
+            isSecured: true
+          - name: Accept
+            value: application/json
+            isSecured: false
+        modified: 2026-09-10T14:30:00Z
+        modifiedBy: service.admin
+        links:
+          - href: https://<server>:<port>/HyperionPlanning/rest/epm/v2/applications/Vision/connections/4f37506d-83e7-4a81-8593-52e5d3fa0311
+            action: GET
+            rel: self
+
+  schemas:
+    CreateServiceConnectionRequest:
+      allOf:
+        - $ref: '#/components/schemas/ServiceConnectionRequestFields'
+        - type: object
+          description: Request body used to create a service connection.
+          required:
+            - name
+            - url
+            - providerCategory
+            - authType
+
+    UpdateServiceConnectionRequest:
+      allOf:
+        - $ref: '#/components/schemas/ServiceConnectionRequestFields'
+        - type: object
+          description: Partial request body used to update a service connection. Omitted fields retain their existing values.
+
+    ServiceConnectionRequestFields:
+      type: object
+      description: |
+        Fields accepted for service connection create and update requests. `providerType` is server-resolved and is not accepted from clients.
+
+        Provider/authentication combinations are `EPM` or `NSEPM` with `BASIC` or `OAUTH2`, `ERP` with `OAUTH2`, and `EXTERNAL` with `OTHER`. Headers and query parameters are accepted only for `EXTERNAL` connections.
+      properties:
+        name:
+          type: string
+          maxLength: 25
+          description: Unique service connection name. Required for create; optional for update.
+          example: Currency API
+        description:
+          type: string
+          maxLength: 255
+          nullable: true
+          description: Optional human-readable service connection description.
+          example: Retrieves exchange rates from the approved external service.
+        url:
+          type: string
+          format: uri
+          maxLength: 512
+          description: HTTPS target URL. EPM and NetSuite EPM URLs must end in an EPM Connect context such as `/HyperionPlanning`, `/epm`, or `/arm`.
+          example: https://api.example.com/v1/rates
+        providerCategory:
+          type: string
+          enum:
+            - EPM
+            - NSEPM
+            - ERP
+            - EXTERNAL
+          description: Target provider category. Values are normalized case-insensitively to the listed uppercase values. Required for create; if supplied for update, it must equal the existing category.
+          example: EXTERNAL
+        authType:
+          type: string
+          enum:
+            - BASIC
+            - OAUTH2
+            - OTHER
+          description: Authentication type permitted by the selected provider category.
+          example: OTHER
+        username:
+          type: string
+          maxLength: 255
+          nullable: true
+          description: Username for Basic authentication, or an optional username for Other authentication. It is not accepted for OAuth2.
+          example: api-user
+        domain:
+          type: string
+          nullable: true
+          description: Optional authentication domain for Basic authentication only. If omitted on create, the server derives it from the URL.
+          example: example.com
+        password:
+          type: string
+          writeOnly: true
+          maxLength: 255
+          nullable: true
+          description: Plain-text password for Basic or Other authentication. It is encrypted before persistence and is never returned.
+          example: <service-password>
+        encryptedPassword:
+          type: string
+          writeOnly: true
+          maxLength: 255
+          nullable: true
+          description: EPM Automate encrypted password alternative to `password`. Do not send both password fields. It is never returned.
+          example: <epm-automate-encrypted-password>
+        headers:
+          type: array
+          nullable: true
+          description: Complete replacement list of external service HTTP headers. Omit this property to retain existing headers on update.
+          items:
+            $ref: '#/components/schemas/ConnectionParameterInput'
+        queryParameters:
+          type: array
+          nullable: true
+          description: Complete replacement list of external service query parameters. Omit this property to retain existing query parameters on update.
+          items:
+            $ref: '#/components/schemas/ConnectionParameterInput'
+        epmOAuth2:
+          $ref: '#/components/schemas/EpmOAuth2Input'
+        erpOAuth2:
+          $ref: '#/components/schemas/ErpOAuth2Input'
+
+    ConnectionParameterInput:
+      type: object
+      description: Header or query parameter supplied for an external connection.
+      required:
+        - name
+        - isSecured
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Header or query parameter name. Special characters are not permitted.
+          example: X-API-Key
+        value:
+          type: string
+          nullable: true
+          description: Parameter value. A secure parameter must provide a non-null value unless updating a same-named existing secure parameter whose value is being retained.
+          example: <external-api-key>
+        isSecured:
+          type: boolean
+          description: Whether the server encrypts the value and omits it from all responses.
+          example: true
+
+    EpmOAuth2Input:
+      type: object
+      description: OAuth2 material for an EPM or NetSuite EPM connection. Required for an EPM/NSEPM OAuth2 create and optional as a partial OAuth2 update.
+      properties:
+        accessTokenUrl:
+          type: string
+          format: uri
+          maxLength: 512
+          description: HTTPS OAuth token endpoint URL.
+          example: https://identity.example.com/oauth2/v1/token
+        clientId:
+          type: string
+          maxLength: 512
+          description: OAuth client identifier.
+          example: epm-integration-client
+        scope:
+          type: string
+          maxLength: 512
+          description: OAuth scope requested when obtaining an access token.
+          example: https://example.com/epm/.default
+        certificate:
+          type: string
+          writeOnly: true
+          description: Certificate content used to sign the OAuth assertion. Required for an EPM/NSEPM OAuth2 create, limited to 10 MiB UTF-8, encrypted before persistence, and never returned.
+          example: <pem-certificate-content>
+        certificateFileName:
+          type: string
+          nullable: true
+          description: Original certificate file name retained with the OAuth definition.
+          example: epm-oauth-certificate.pem
+        privateKey:
+          type: string
+          writeOnly: true
+          description: Private key content used to sign the OAuth assertion. Required for an EPM/NSEPM OAuth2 create, limited to 10 MiB UTF-8, encrypted before persistence, and never returned.
+          example: <pem-private-key-content>
+        privateKeyFileName:
+          type: string
+          nullable: true
+          description: Original private key file name retained with the OAuth definition.
+          example: epm-oauth-private-key.pem
+
+    ErpOAuth2Input:
+      type: object
+      description: OAuth2 material for an ERP connection. Required for an ERP OAuth2 create and optional as a partial OAuth2 update.
+      properties:
+        accessTokenUrl:
+          type: string
+          format: uri
+          maxLength: 512
+          description: HTTPS OAuth token endpoint URL.
+          example: https://identity.example.com/oauth2/v1/token
+        clientId:
+          type: string
+          maxLength: 512
+          description: OAuth client identifier.
+          example: erp-integration-client
+        scope:
+          type: string
+          maxLength: 512
+          description: OAuth scope requested when obtaining an access token.
+          example: https://example.com/erp/.default
+        certificate:
+          type: string
+          writeOnly: true
+          description: Certificate content used to sign the OAuth assertion. Required for an ERP OAuth2 create, limited to 10 MiB UTF-8, encrypted before persistence, and never returned.
+          example: <pem-certificate-content>
+        certificateFileName:
+          type: string
+          nullable: true
+          description: Original certificate file name retained with the OAuth definition.
+          example: erp-oauth-certificate.pem
+        privateKey:
+          type: string
+          writeOnly: true
+          description: Private key content used to sign the OAuth assertion. Required for an ERP OAuth2 create, limited to 10 MiB UTF-8, encrypted before persistence, and never returned.
+          example: <pem-private-key-content>
+        privateKeyFileName:
+          type: string
+          nullable: true
+          description: Original private key file name retained with the OAuth definition.
+          example: erp-oauth-private-key.pem
+
+    ServiceConnectionCollection:
+      type: object
+      description: Sanitized collection of service connections returned only to a Service Administrator.
+      required:
+        - items
+        - totalResults
+      properties:
+        items:
+          type: array
+          description: Service connections for the application, including all supported provider and authentication types.
+          items:
+            $ref: '#/components/schemas/ServiceConnection'
+        totalResults:
+          type: integer
+          format: int32
+          readOnly: true
+          description: Number of service connections in the response.
+          example: 2
+        links:
+          type: array
+          readOnly: true
+          description: Hypermedia links for the collection.
+          items:
+            $ref: '#/components/schemas/EpmLink'
+
+    ServiceConnection:
+      type: object
+      description: Sanitized service connection representation returned only to a Service Administrator.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+          description: Server-generated service connection UUID. Raw database IDs are never returned.
+          example: 4f37506d-83e7-4a81-8593-52e5d3fa0311
+        name:
+          type: string
+          readOnly: true
+          description: Service connection name.
+          example: Currency API
+        description:
+          type: string
+          nullable: true
+          readOnly: true
+          description: Human-readable service connection description.
+          example: Retrieves exchange rates from the approved external service.
+        url:
+          type: string
+          format: uri
+          readOnly: true
+          description: Target service URL.
+          example: https://api.example.com/v1/rates
+        providerType:
+          type: string
+          readOnly: true
+          description: Concrete provider type resolved and stored by the server.
+          example: EXTERNAL
+        authType:
+          type: string
+          enum:
+            - BASIC
+            - OAUTH2
+            - OTHER
+          readOnly: true
+          description: Authentication type configured for the connection.
+          example: OTHER
+        applicationName:
+          type: string
+          nullable: true
+          readOnly: true
+          description: Target application name when discovered for the provider.
+          example: Vision
+        businessProcess:
+          type: string
+          nullable: true
+          readOnly: true
+          description: Localized target business process when available.
+          example: Planning
+        applicationType:
+          type: string
+          nullable: true
+          readOnly: true
+          description: Localized target application type when available.
+          example: Planning Modules
+        username:
+          type: string
+          nullable: true
+          readOnly: true
+          description: Configured username when the authentication type uses one.
+          example: api-user
+        headers:
+          type: array
+          nullable: true
+          readOnly: true
+          description: Configured HTTP headers. Values are omitted for secured headers.
+          items:
+            $ref: '#/components/schemas/ConnectionParameterResponse'
+        queryParameters:
+          type: array
+          nullable: true
+          readOnly: true
+          description: Configured query parameters. Values are omitted for secured query parameters.
+          items:
+            $ref: '#/components/schemas/ConnectionParameterResponse'
+        created:
+          type: string
+          nullable: true
+          readOnly: true
+          description: Connection creation timestamp when supplied by the response.
+          example: 2026-09-10T13:00:00Z
+        modified:
+          type: string
+          nullable: true
+          readOnly: true
+          description: Last modification timestamp.
+          example: 2026-09-10T14:30:00Z
+        modifiedBy:
+          type: string
+          nullable: true
+          readOnly: true
+          description: User that last modified the connection.
+          example: service.admin
+        links:
+          type: array
+          readOnly: true
+          description: Hypermedia links for the returned connection.
+          items:
+            $ref: '#/components/schemas/EpmLink'
+
+    ConnectionParameterResponse:
+      type: object
+      description: Sanitized header or query parameter returned with an external service connection.
+      properties:
+        name:
+          type: string
+          readOnly: true
+          description: Header or query parameter name.
+          example: X-API-Key
+        value:
+          type: string
+          nullable: true
+          readOnly: true
+          description: Parameter value only when `isSecured` is false. The property is omitted for secured parameters.
+          example: application/json
+        isSecured:
+          type: boolean
+          readOnly: true
+          description: Whether the parameter value is encrypted and withheld from the response.
+          example: true
+
+    EpmLink:
+      type: object
+      description: Hypermedia link returned with a service connection.
+      properties:
+        href:
+          type: string
+          format: uri
+          description: Absolute URI for the linked operation.
+          example: https://<server>:<port>/HyperionPlanning/rest/epm/v2/applications/Vision/connections/4f37506d-83e7-4a81-8593-52e5d3fa0311
+        action:
+          type: string
+          description: HTTP method for the linked operation.
+          example: GET
+        rel:
+          type: string
+          description: Link relation.
+          example: self
+
+    ErrorResponse:
+      type: object
+      description: Localized error response returned when a service connection operation cannot be completed.
+      properties:
+        status:
+          type: integer
+          format: int32
+          description: HTTP status code returned for the failed operation.
+          example: 400
+        detail:
+          type: string
+          nullable: true
+          description: Detailed localized failure information.
+          example: The parameter epmOAuth2 is invalid.
+        message:
+          type: string
+          nullable: true
+          description: Localized failure message.
+          example: The parameter epmOAuth2 is invalid.
+        localizedMessage:
+          type: string
+          nullable: true
+          description: Localized variant of the failure message when supplied by the REST exception mapper.
+          example: The parameter epmOAuth2 is invalid.

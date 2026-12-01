@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "environments": {
+    "session-00000000000000000000000000000000": {
+      "base_url": "https://epm-example.epm.us-ashburn-1.ocs.oraclecloud.com",
+      "business": "Planning",
+      "auth_method": "oauth2"
+    }
+  }
+}

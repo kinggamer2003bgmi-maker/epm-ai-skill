@@ -1,0 +1,4 @@
+interface:
+  display_name: "SM Scenario Automation"
+  short_description: "Review and execute inherited SM scenarios"
+  default_prompt: "Use $epm-strategic-modeling with its scenario-automation guide for my selected model."
